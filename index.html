@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SeeSign — GIF Companion for Speech-to-Text & BISINDO | Team CoralX</title>
+  <title>SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language | Team CoralX</title>
   <!-- Favicon menggunakan logo fix.jpg -->
   <link rel="icon" type="image/jpeg" href="fix.jpg" />
   <!-- Tailwind CSS -->
@@ -223,7 +223,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-950 relative">
 
-  <!-- BACKGROUND HIASAN VISUAL: LAUT & TERUMBU KARANG -->
+  <!-- HIASAN VISUAL LATAR BELAKANG -->
   <div id="oceanBackdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
     <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
       <defs>
@@ -297,7 +297,7 @@
                 BISINDO GIF
               </span>
             </div>
-            <p class="text-xs text-slate-600 mt-1 hidden sm:block">Tim CoralX • Universitas Tanjungpura • GDGoC ITB STACK 2026</p>
+            <p class="text-xs text-slate-600 mt-1 hidden sm:block">Team CoralX • Google Developer Group Bandung Institute of Technology</p>
           </div>
         </div>
 
@@ -331,7 +331,7 @@
             <div class="flex flex-col">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-[#042f49]">
                 <i data-lucide="award" class="w-3.5 h-3.5 text-[#f46049]"></i>
-                <span>Kosakata Dikuasai: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
+                <span>Kosakata Dipelajari: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
               </div>
               <div class="flex items-center gap-2 mt-1">
                 <div class="w-20 sm:w-24 h-1.5 bg-[#cdebfb] rounded-full overflow-hidden">
@@ -389,7 +389,7 @@
     <!-- ========================================================= -->
     <section id="view-companion" class="space-y-6">
 
-      <!-- Hero Banner (Sesuai Abstrak Case 2: Stronger Communities and Services) -->
+      <!-- Hero Banner (100% sesuai Abstract_2.pdf) -->
       <div class="relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);">
 
@@ -428,16 +428,16 @@
               <span class="w-2 h-2 rounded-full bg-[#ff7b5c]"></span>
               Case 2: Stronger Communities and Services
             </div>
-            <h1 class="text-lg sm:text-xl font-bold text-white">Kompanion Suara-ke-Teks & Animasi GIF BISINDO</h1>
+            <h1 class="text-lg sm:text-xl font-bold text-white">GIF Companion for Speech-to-Text and BISINDO Sign Language</h1>
             <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
-              Menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan disertai peragaan GIF BISINDO untuk mempermudah komunikasi mahasiswa dengar, teman Tuli, dan staf kampus.
+              Aplikasi web ramah seluler yang menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan dan menampilkan animasi GIF BISINDO berdasarkan kata kunci untuk membantu komunikasi mahasiswa dengar dan mahasiswa Tuli saat kerja kelompok.
             </p>
           </div>
 
           <button onclick="runAbstractDemo()"
             class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#f46049] hover:bg-[#e04f38] text-white font-bold text-xs sm:text-sm transition-all shadow-md active:scale-[0.99] shrink-0 border border-[#fda4af]/40">
             <i data-lucide="play-circle" class="w-4 h-4 text-white shrink-0"></i>
-            <span>Coba Contoh Abstrak: "Mau ngerjain tugas jam berapa?"</span>
+            <span>"Mau ngerjain tugas jam berapa?"</span>
           </button>
         </div>
       </div>
@@ -465,7 +465,7 @@
             </div>
 
             <p id="micStatusTitle" class="text-sm font-bold text-[#042f49] mt-2.5">Ketuk untuk Bicara (Bahasa Indonesia)</p>
-            <p id="micStatusSub" class="text-xs text-slate-600 mt-0.5">Google Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)</p>
+            <p id="micStatusSub" class="text-xs text-slate-600 mt-0.5">Google Chrome Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)</p>
           </div>
 
           <!-- Manual Text Input Box -->
@@ -474,9 +474,9 @@
               <div class="flex items-center justify-between mb-2">
                 <label for="manualInput" class="text-xs font-bold uppercase tracking-wider text-[#004b70] flex items-center gap-1.5">
                   <i data-lucide="keyboard" class="w-3.5 h-3.5 text-[#f46049]"></i>
-                  Input Teks Manual (Mitigasi Kebisingan)
+                  Input Teks Manual
                 </label>
-                <span class="text-xs text-slate-500">30 kosakata + sinonim</span>
+                <span class="text-xs text-slate-500">30 kosakata BISINDO</span>
               </div>
               <textarea id="manualInput" rows="2"
                 placeholder="Ketik kalimat di sini (misal: Kapan kita diskusi kelompok di perpustakaan?)..."
@@ -503,7 +503,7 @@
           <div class="flex items-center justify-between mb-2.5">
             <span class="text-xs font-bold text-[#042f49] flex items-center gap-1.5">
               <i data-lucide="zap" class="w-3.5 h-3.5 text-[#f46049]"></i>
-              Tombol Kata Kunci Cepat (Ruangan Bising / Tap Instan):
+              Kata Kunci:
             </span>
             <span class="text-xs text-slate-500 hidden sm:inline">Ketuk untuk langsung menampilkan GIF BISINDO</span>
           </div>
@@ -516,14 +516,14 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#f46049]"></span>
-            <h2 class="text-sm font-bold text-[#042f49] uppercase tracking-wide">Hasil Transkripsi & Deteksi Kata Kunci</h2>
+            <h2 class="text-sm font-bold text-[#042f49] uppercase tracking-wide">Hasil Transkripsi & Pencocokan Kata Kunci</h2>
           </div>
           <div class="flex items-center gap-2 text-xs">
             <span id="matchStatsBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] font-semibold border border-[#fecdd3]">
               3 Kata Kunci Ditemukan
             </span>
             <span id="latencyBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#f0f9ff] text-slate-600 border border-[#bfe3f7] font-medium">
-              Pencocokan Relasional: 0.02s
+              Database Relasional: 0.02s
             </span>
           </div>
         </div>
@@ -541,7 +541,7 @@
               <i data-lucide="film" class="w-5 h-5 text-[#f46049]"></i>
               <span>Peragaan Animasi GIF BISINDO</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Postur jari tangan dan ekspresi non-manual disesuaikan akurat dengan setiap instruksi kosakata.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Membantu pengguna dengar mempelajari dasar isyarat dan teman Tuli memvisualisasikan informasi.</p>
           </div>
 
           <div id="sequenceControlsBar" class="flex flex-wrap items-center gap-2">
@@ -589,11 +589,11 @@
           </div>
           <h3 class="text-base font-bold text-[#042f49]">Belum Ada Kata Kunci BISINDO Terdeteksi</h3>
           <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1">
-            Coba gunakan kata dari 30 kosakata kerja kelompok seperti <strong>Tugas, Jam, Berapa, Kelompok, Diskusi, Kapan,</strong> atau ketuk tombol cepat di atas.
+            Coba gunakan kata dari 30 kosakata kerja kelompok seperti <strong>Tugas, Jam, Berapa, Kelompok, Diskusi, Kapan,</strong> atau ketuk kata kunci di atas.
           </p>
           <button onclick="runAbstractDemo()" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f46049] text-white text-xs font-semibold hover:bg-[#d94832] transition-colors">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            Muat Contoh Abstrak
+            "Mau ngerjain tugas jam berapa?"
           </button>
         </div>
       </div>
@@ -607,10 +607,10 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span class="hc-subpanel inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold mb-1.5">
-              Database Relasional (30 Item Kosakata)
+              Edisi Pertama • Situasi Kerja Kelompok
             </span>
-            <h2 class="text-xl font-bold text-[#042f49]">Kamus Visual 30 Kosakata BISINDO Kerja Kelompok</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Klik kartu mana saja untuk memperbesar animasi GIF, mempelajari gerakan tangan, dan menandai kosakata yang sudah dikuasai.</p>
+            <h2 class="text-xl font-bold text-[#042f49]">Kamus 30 Kosakata BISINDO</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Klik kartu mana saja untuk memperbesar peragaan animasi GIF dan menandai isyarat dasar yang telah dipelajari.</p>
           </div>
 
           <div class="relative w-full md:w-72 shrink-0">
@@ -644,13 +644,13 @@
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-3">
             <span>Case 2: Stronger Communities and Services</span>
             <span>•</span>
-            <span>GDGoC ITB STACK 2026</span>
+            <span>Google Developer Group Bandung Institute of Technology</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
             SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language
           </h2>
           <p class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
-            Aplikasi web ramah seluler yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
+            Aplikasi web ramah seluler yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk membantu komunikasi mahasiswa dengar dan mahasiswa Tuli selama kegiatan kampus, khususnya kerja kelompok.
           </p>
         </div>
       </div>
@@ -661,12 +661,12 @@
             <div class="w-10 h-10 rounded-2xl bg-[#fff1ee] text-[#f46049] border border-[#fecdd3] flex items-center justify-center mb-4">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-bold text-[#042f49]">1. Latar Belakang & Target Pengguna</h3>
+            <h3 class="text-base font-bold text-[#042f49]">1. Masalah & Target Pengguna</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020) sehingga sering mengandalkan isyarat tangan sederhana atau catatan ponsel yang kurang efektif secara visual.
+              Karena banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020), komunikasi dengan mahasiswa Tuli saat kerja kelompok masih sulit dan sering hanya mengandalkan isyarat tangan sederhana atau catatan ponsel.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-xs text-slate-700 space-y-1">
-              <p><strong>Pengguna Utama:</strong> Mahasiswa dengar & mahasiswa Tuli yang berkolaborasi dalam tugas akademik.</p>
+              <p><strong>Pengguna Utama:</strong> Mahasiswa dengar dan mahasiswa Tuli yang berkolaborasi dalam tugas akademik.</p>
               <p><strong>Pengguna Sekunder:</strong> Staf universitas yang berinteraksi dengan tamu Tuli.</p>
             </div>
           </div>
@@ -677,22 +677,22 @@
             <div class="w-10 h-10 rounded-2xl bg-[#ccf2ff] text-[#006494] flex items-center justify-center mb-4">
               <i data-lucide="cpu" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-bold text-[#042f49]">2. Teknologi & Mitigasi Kebisingan</h3>
+            <h3 class="text-base font-bold text-[#042f49]">2. Teknologi & Perbedaan Solusi</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Menggabungkan transkripsi suara-ke-teks dan peragaan animasi BISINDO otomatis dalam satu platform tanpa memerlukan model AI berat pada edisi pertama:
+              Menggabungkan transkripsi suara-ke-teks dan peragaan animasi BISINDO otomatis dalam satu platform, berbeda dari aplikasi catatan yang hanya menampilkan teks maupun kamus isyarat yang memerlukan pencarian manual:
             </p>
             <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
-                <span><strong>Google Chrome Web Speech API:</strong> Pengenalan suara Bahasa Indonesia instan.</span>
+                <span><strong>Google Chrome Web Speech API:</strong> Untuk pengenalan ucapan Bahasa Indonesia.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
-                <span><strong>Relational Keyword Matching:</strong> Pemetaan cepat ke 30 GIF BISINDO.</span>
+                <span><strong>Database Relasional:</strong> Pencocokan kata kunci sederhana yang terhubung ke 30 GIF BISINDO tanpa memerlukan AI pada edisi pertama.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#14b8a6] shrink-0 mt-0.5"></i>
-                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual & tombol kata kunci yang sering digunakan.</span>
+                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual dan tombol kata kunci yang sering digunakan.</span>
               </li>
             </ul>
           </div>
@@ -703,14 +703,14 @@
             <div class="w-10 h-10 rounded-2xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center mb-4">
               <i data-lucide="trending-up" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-bold text-[#042f49]">3. Studi Awal & Rencana Pengembangan</h3>
+            <h3 class="text-base font-bold text-[#042f49]">3. Manfaat & Rencana Pengembangan</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Berdasarkan studi pendahuluan 2 minggu dengan <strong>20 mahasiswa</strong>, pengguna dengar berhasil mempelajari minimal <strong>5 isyarat dasar</strong> dan menyampaikan pertanyaan umum dalam <strong>&lt; 10 detik</strong>.
+              Berdasarkan studi pendahuluan selama 2 minggu dengan <strong>20 mahasiswa</strong>, pengguna dengar berhasil mempelajari minimal <strong>5 isyarat dasar</strong> dan menyampaikan pertanyaan umum dalam waktu kurang dari <strong>10 detik</strong>.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#eefaff] border border-[#93c5fd] text-xs text-[#042f49] space-y-1">
-              <p><strong>Minggu 1:</strong> Pengumpulan GIF & pembuatan database 30 kata kunci.</p>
-              <p><strong>Minggu 2:</strong> Implementasi pengenalan suara & pencocokan kata kunci.</p>
-              <p><strong>Minggu 3:</strong> Pengujian pengguna & penyempurnaan sistem.</p>
+              <p><strong>Minggu 1:</strong> Mengumpulkan GIF dan membangun database kata kunci.</p>
+              <p><strong>Minggu 2:</strong> Menerapkan pengenalan suara dan pencocokan kata kunci.</p>
+              <p><strong>Minggu 3:</strong> Melakukan pengujian pengguna dan penyempurnaan sistem.</p>
             </div>
           </div>
         </div>
@@ -720,10 +720,10 @@
       <div class="ocean-card rounded-3xl border p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sky-100">
           <div>
-            <h3 class="text-lg font-bold text-[#042f49]">Tim CoralX — Universitas Tanjungpura</h3>
+            <h3 class="text-lg font-bold text-[#042f49]">Team CoralX</h3>
             <p class="text-xs text-slate-600">Case 2: Stronger Communities and Services</p>
           </div>
-          <span class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">GDGoC Bandung Institute of Technology</span>
+          <span class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">Google Developer Group Bandung Institute of Technology</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
@@ -731,7 +731,7 @@
             <div class="w-10 h-10 rounded-full bg-[#f46049] text-white font-bold flex items-center justify-center shrink-0">UT</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Utin Tria Oktari Ramadhani</p>
-              <span class="inline-block text-xs font-semibold text-[#d94832] mt-0.5">Team Leader</span>
+              <span class="inline-block text-xs font-semibold text-[#d94832] mt-0.5">Leader</span>
             </div>
           </div>
 
@@ -739,7 +739,7 @@
             <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">AP</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Ariel Pratama</p>
-              <span class="text-xs text-slate-600">Backend & Database</span>
+              <span class="text-xs text-slate-600">Member</span>
             </div>
           </div>
 
@@ -747,7 +747,7 @@
             <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">CD</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Cinta Dela Puspita</p>
-              <span class="text-xs text-slate-600">UI/UX & Speech API</span>
+              <span class="text-xs text-slate-600">Member</span>
             </div>
           </div>
 
@@ -755,13 +755,13 @@
             <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">RP</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Rahmadyah Puspitaloka</p>
-              <span class="text-xs text-slate-600">BISINDO Curation</span>
+              <span class="text-xs text-slate-600">Member</span>
             </div>
           </div>
         </div>
 
         <div class="mt-6 pt-4 border-t border-sky-100">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-[#006494] mb-2">Referensi Ilmiah (Source Acknowledgments)</h4>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#006494] mb-2">Source Acknowledgments</h4>
           <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
             <li>Yohans, J. A., Suka Arjawa, I. G. P. B., &amp; Punia, I. N. (2019). Bahasa Isyarat Indonesia dalam proses interaksi sosial Tuli dan masyarakat dengar di Kota Denpasar. <em>Jurnal Ilmiah Sosiologi: Sorot</em>, 1(2).</li>
             <li>Ratih, D. (2020). Evaluasi pelatihan BISINDO di Program Studi Pendidikan Khusus. <em>Pedagogia: Jurnal Ilmu Pendidikan</em>, 18(1), 13-25. https://doi.org/10.17509/pdgia.v18i1.23392</li>
@@ -821,13 +821,14 @@
         <span class="w-2 h-2 rounded-full bg-[#f46049]"></span>
         <span><strong class="text-[#042f49]">SeeSign</strong> • GIF Companion for Speech-to-Text and BISINDO Sign Language</span>
       </p>
-      <p>Dikembangkan oleh <strong class="text-[#006494]">Tim CoralX</strong> (Universitas Tanjungpura — GDGoC ITB)</p>
+      <p>Dikembangkan oleh <strong class="text-[#006494]">Team CoralX</strong> • Google Developer Group Bandung Institute of Technology</p>
     </div>
   </footer>
 
   <script>
     // =========================================================================
     // 1. RELATIONAL DATABASE: 30 BISINDO STUDY-GROUP VOCABULARY ITEMS
+    //    Dilengkapi orientasi arah telapak & jari (up / down / side_left / side_right / palm_up)
     // =========================================================================
     const BISINDO_DB = [
       {
@@ -836,13 +837,15 @@
         english: 'Assignment',
         category: 'Contoh Abstrak',
         aliases: ['tugas', 'tugasku', 'tugasnya', 'pr', 'pekerjaan', 'ngerjain', 'kerjain'],
-        handDesc: 'Telapak tangan kiri terbuka menghadap atas seperti kertas, ujung jari tangan kanan mengetuk & menulis di atasnya.',
+        handDesc: 'Telapak tangan kiri terbuka menghadap ke atas seperti kertas, ujung jari tangan kanan mengarah ke bawah mengetuk & menulis di atasnya.',
         faceDesc: 'Tatapan fokus ke arah telapak tangan dengan anggukan ringan.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'write_palm',
         rightShape: 'pinch',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'down',
+        leftDir: 'palm_up'
       },
       {
         id: 'jam',
@@ -850,13 +853,15 @@
         english: 'Time / Hour',
         category: 'Contoh Abstrak',
         aliases: ['jam', 'pukul', 'waktu'],
-        handDesc: 'Jari telunjuk kanan mengetuk-ngetuk pergelangan tangan kiri (posisi jam tangan) sebanyak dua kali.',
+        handDesc: 'Jari telunjuk kanan mengarah ke samping (pergelangan tangan kiri yang mengepal) dan mengetuk dua kali.',
         faceDesc: 'Ekspresi informatif atau bertanya menyesuaikan konteks waktu.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'tap_wrist',
         rightShape: 'point',
-        leftShape: 'fist'
+        leftShape: 'fist',
+        rightDir: 'side_left',
+        leftDir: 'side_right'
       },
       {
         id: 'berapa',
@@ -864,13 +869,15 @@
         english: 'How many / What',
         category: 'Contoh Abstrak',
         aliases: ['berapa', 'brp', 'jumlah'],
-        handDesc: 'Telapak tangan kanan terbuka menghadap atas, jari-jari digerakkan bergantian seperti menghitung cepat.',
+        handDesc: 'Telapak tangan kanan terbuka menghadap ke atas, jari-jari digerakkan bergantian seperti menghitung cepat.',
         faceDesc: 'Alis sedikit berkerut dan kepala sedikit miring (ekspresi kata tanya BISINDO).',
         brow: 'furrowed',
         mouth: 'o',
         motion: 'count_fingers',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'palm_up',
+        leftDir: 'down'
       },
       {
         id: 'halo',
@@ -878,13 +885,15 @@
         english: 'Hello',
         category: 'Interaksi & Respon',
         aliases: ['halo', 'hai', 'hei', 'assalamualaikum', 'selamat'],
-        handDesc: 'Tangan kanan terbuka di samping dahi/pelipis, melambai ramah ke samping luar.',
+        handDesc: 'Tangan kanan terbuka dengan jari menghadap ke atas di samping dahi, melambai ramah ke samping luar.',
         faceDesc: 'Senyum hangat dan kontak mata terbuka untuk menyapa.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'wave_hello',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'nama',
@@ -892,13 +901,15 @@
         english: 'Name',
         category: 'Interaksi & Respon',
         aliases: ['nama', 'namaku', 'namamu', 'namanya', 'panggil'],
-        handDesc: 'Jari telunjuk dan tengah kanan mengetuk menyilang di atas jari telunjuk dan tengah kiri.',
+        handDesc: 'Jari telunjuk dan tengah kedua tangan mengarah ke samping saling menyilang dan mengetuk di tengah.',
         faceDesc: 'Senyum sopan dengan kontak mata ke lawan bicara.',
         brow: 'neutral',
         mouth: 'smile',
         motion: 'tap_fingers_cross',
         rightShape: 'two_fingers',
-        leftShape: 'two_fingers'
+        leftShape: 'two_fingers',
+        rightDir: 'side_left',
+        leftDir: 'side_right'
       },
       {
         id: 'kelompok',
@@ -906,13 +917,15 @@
         english: 'Group',
         category: 'Akademik & Tugas',
         aliases: ['kelompok', 'sekelompok', 'tim', 'grup', 'bersama'],
-        handDesc: 'Kedua tangan melengkung (bentuk C) bergerak melingkar dari luar menyatu ke depan dada.',
+        handDesc: 'Kedua tangan melengkung (bentuk C) menghadap ke samping saling berhadapan, bergerak melingkar menyatu ke depan dada.',
         faceDesc: 'Ekspresi inklusif dan kooperatif.',
         brow: 'neutral',
         mouth: 'smile',
         motion: 'circle_together',
         rightShape: 'c_shape',
-        leftShape: 'c_shape'
+        leftShape: 'c_shape',
+        rightDir: 'side_left',
+        leftDir: 'side_right'
       },
       {
         id: 'diskusi',
@@ -926,7 +939,9 @@
         mouth: 'open',
         motion: 'alternate_index',
         rightShape: 'point',
-        leftShape: 'point'
+        leftShape: 'point',
+        rightDir: 'up',
+        leftDir: 'up'
       },
       {
         id: 'belajar',
@@ -934,13 +949,15 @@
         english: 'Study',
         category: 'Akademik & Tugas',
         aliases: ['belajar', 'mempelajari', 'pelajari', 'studi'],
-        handDesc: 'Jari-jari tangan kanan menguncup dari telapak tangan kiri (buku) lalu diangkat menuju dahi.',
+        handDesc: 'Jari-jari tangan kanan menguncup dari telapak tangan kiri yang menghadap ke atas (buku) lalu diangkat menuju dahi.',
         faceDesc: 'Tatapan fokus menyerap informasi.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'palm_to_forehead',
         rightShape: 'pinch',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'palm_up'
       },
       {
         id: 'kampus',
@@ -948,13 +965,15 @@
         english: 'Campus',
         category: 'Waktu & Tempat',
         aliases: ['kampus', 'universitas', 'institut', 'itb', 'untan', 'fakultas'],
-        handDesc: 'Tangan kanan membentuk isyarat huruf K, digerakkan melengkung membentuk area gedung di depan.',
+        handDesc: 'Jari tangan kanan membentuk isyarat K mengarah ke atas, digerakkan melengkung membentuk area gedung di depan.',
         faceDesc: 'Ekspresi netral-terbuka.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'arc_campus',
         rightShape: 'two_fingers',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'kelas',
@@ -962,13 +981,15 @@
         english: 'Class',
         category: 'Waktu & Tempat',
         aliases: ['kelas', 'ruang', 'ruangan', 'kuliah'],
-        handDesc: 'Kedua tangan membentuk huruf C di depan dada, berputar melingkar membentuk ruang kelas.',
+        handDesc: 'Kedua tangan membentuk huruf C menghadap ke samping di depan dada, berputar melingkar membentuk ruang kelas.',
         faceDesc: 'Ekspresi netral informatif.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'circle_class',
         rightShape: 'c_shape',
-        leftShape: 'c_shape'
+        leftShape: 'c_shape',
+        rightDir: 'side_left',
+        leftDir: 'side_right'
       },
       {
         id: 'dosen',
@@ -976,13 +997,15 @@
         english: 'Lecturer',
         category: 'Akademik & Tugas',
         aliases: ['dosen', 'pengajar', 'guru', 'profesor', 'asisten'],
-        handDesc: 'Tangan terbuka bergerak dari pelipis ke depan dengan sikap hormat.',
+        handDesc: 'Tangan terbuka menghadap ke samping di pelipis lalu bergerak ke depan dengan sikap hormat.',
         faceDesc: 'Ekspresi sopan dan menghormati.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'lecturer_salute',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'side_left',
+        leftDir: 'down'
       },
       {
         id: 'presentasi',
@@ -990,13 +1013,15 @@
         english: 'Presentation',
         category: 'Akademik & Tugas',
         aliases: ['presentasi', 'mempresentasikan', 'tampil', 'slide', 'paparan'],
-        handDesc: 'Kedua telapak tangan terbuka didorong maju ke depan mengarah ke audiens.',
+        handDesc: 'Kedua telapak tangan terbuka menghadap ke atas/depan didorong maju ke arah audiens.',
         faceDesc: 'Ekspresi percaya diri dan komunikatif.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'present_forward',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'palm_up',
+        leftDir: 'palm_up'
       },
       {
         id: 'deadline',
@@ -1004,13 +1029,15 @@
         english: 'Batas Waktu',
         category: 'Waktu & Tempat',
         aliases: ['deadline', 'batas', 'tenggat', 'terakhir', 'kumpul', 'dikumpulkan'],
-        handDesc: 'Telapak tangan kanan bergerak maju dan berhenti tegas menabrak telapak tangan kiri yang tegak.',
+        handDesc: 'Telapak tangan kanan mengarah ke samping bergerak maju dan berhenti tegas menyentuh telapak tangan kiri yang tegak.',
         faceDesc: 'Alis sedikit naik menegaskan batas akhir.',
         brow: 'raised',
         mouth: 'neutral',
         motion: 'stop_wall',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'side_left',
+        leftDir: 'up'
       },
       {
         id: 'besok',
@@ -1018,13 +1045,15 @@
         english: 'Tomorrow',
         category: 'Waktu & Tempat',
         aliases: ['besok', 'bsk', 'esok', 'lusa'],
-        handDesc: 'Jari telunjuk kanan menyentuh pipi lalu diayunkan melengkung ke arah depan.',
+        handDesc: 'Jari telunjuk kanan mengarah ke samping menyentuh pipi lalu diayunkan melengkung ke arah depan.',
         faceDesc: 'Pandangan mengarah sedikit ke depan.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'cheek_forward',
         rightShape: 'point',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'side_left',
+        leftDir: 'down'
       },
       {
         id: 'hari_ini',
@@ -1032,13 +1061,15 @@
         english: 'Today',
         category: 'Waktu & Tempat',
         aliases: ['hari ini', 'sekarang', 'skrg', 'saat ini', 'kini'],
-        handDesc: 'Kedua telapak tangan terbuka menghadap atas/depan, diturunkan perlahan di depan tubuh.',
+        handDesc: 'Kedua telapak tangan terbuka menghadap ke bawah, diturunkan perlahan di depan tubuh menegaskan waktu sekarang.',
         faceDesc: 'Anggukan kecil menegaskan waktu saat ini.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'press_now',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'down',
+        leftDir: 'down'
       },
       {
         id: 'kapan',
@@ -1046,13 +1077,15 @@
         english: 'When',
         category: 'Kata Tanya',
         aliases: ['kapan', 'kapankah', 'bilamana'],
-        handDesc: 'Jari telunjuk kanan memutar kecil di depan lalu menunjuk telapak kiri.',
+        handDesc: 'Jari telunjuk kanan mengarah ke atas memutar kecil di depan lalu menunjuk telapak tangan kiri.',
         faceDesc: 'Alis berkerut dan bahu sedikit terangkat menandakan kalimat tanya.',
         brow: 'furrowed',
         mouth: 'o',
         motion: 'question_when',
         rightShape: 'point',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'palm_up'
       },
       {
         id: 'di_mana',
@@ -1060,13 +1093,15 @@
         english: 'Where',
         category: 'Kata Tanya',
         aliases: ['di mana', 'dimana', 'mana', 'kemana', 'tempat'],
-        handDesc: 'Jari telunjuk kanan tegak dan digoyangkan ke kiri dan ke kanan secara cepat.',
+        handDesc: 'Jari telunjuk kanan tegak mengarah ke atas dan digoyangkan ke kiri dan ke kanan secara cepat.',
         faceDesc: 'Alis berkerut dengan pandangan mencari lokasi.',
         brow: 'furrowed',
         mouth: 'o',
         motion: 'wave_where',
         rightShape: 'point',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'siapa',
@@ -1074,13 +1109,15 @@
         english: 'Who',
         category: 'Kata Tanya',
         aliases: ['siapa', 'siapakah', 'orangnya'],
-        handDesc: 'Jari telunjuk kanan melingkar kecil di dekat dagu/bibir.',
+        handDesc: 'Jari telunjuk kanan mengarah ke samping melingkar kecil di dekat dagu/bibir.',
         faceDesc: 'Alis berkerut dan tatapan bertanya kepada lawan bicara.',
         brow: 'furrowed',
         mouth: 'o',
         motion: 'circle_chin',
         rightShape: 'point',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'side_left',
+        leftDir: 'down'
       },
       {
         id: 'apa',
@@ -1094,7 +1131,9 @@
         mouth: 'open',
         motion: 'palms_up_what',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'palm_up',
+        leftDir: 'palm_up'
       },
       {
         id: 'bagaimana',
@@ -1108,7 +1147,9 @@
         mouth: 'o',
         motion: 'rotate_how',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'palm_up',
+        leftDir: 'palm_up'
       },
       {
         id: 'setuju',
@@ -1116,13 +1157,15 @@
         english: 'Agree',
         category: 'Interaksi & Respon',
         aliases: ['setuju', 'oke', 'ok', 'baik', 'siap', 'iya', 'ya', 'sepakat'],
-        handDesc: 'Tangan kanan mengepal dengan ibu jari teracung mengangguk mantap ke bawah.',
+        handDesc: 'Tangan kanan mengepal dengan ibu jari teracung ke atas mengangguk mantap ke bawah.',
         faceDesc: 'Anggukan kepala yang jelas disertai senyum.',
         brow: 'neutral',
         mouth: 'smile',
         motion: 'nod_agree',
         rightShape: 'thumb_up',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'tidak',
@@ -1130,13 +1173,15 @@
         english: 'No / Not',
         category: 'Interaksi & Respon',
         aliases: ['tidak', 'nggak', 'enggak', 'gak', 'bukan', 'belum', 'jangan'],
-        handDesc: 'Telapak tangan kanan digerakkan ke kiri dan ke kanan menolak.',
+        handDesc: 'Telapak tangan kanan terbuka dengan jari ke atas digerakkan ke kiri dan ke kanan menolak.',
         faceDesc: 'Gelengan kepala ringan dengan alis sedikit berkerut.',
         brow: 'furrowed',
         mouth: 'neutral',
         motion: 'shake_no',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'bisa',
@@ -1144,13 +1189,15 @@
         english: 'Can / Able',
         category: 'Interaksi & Respon',
         aliases: ['bisa', 'dapat', 'mampu', 'sanggup', 'boleh'],
-        handDesc: 'Kedua tangan mengepal di depan dada lalu dihentakkan turun bersamaan.',
+        handDesc: 'Kedua tangan mengepal menghadap ke bawah di depan dada lalu dihentakkan turun bersamaan.',
         faceDesc: 'Anggukan yakin dan ekspresi optimis.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'fists_can',
         rightShape: 'fist',
-        leftShape: 'fist'
+        leftShape: 'fist',
+        rightDir: 'down',
+        leftDir: 'down'
       },
       {
         id: 'bantu',
@@ -1158,13 +1205,15 @@
         english: 'Help',
         category: 'Interaksi & Respon',
         aliases: ['bantu', 'bantuan', 'tolong', 'membantu', 'dibantu'],
-        handDesc: 'Telapak tangan kiri terbuka menopang kepalan tangan kanan dan mengangkatnya ke atas.',
+        handDesc: 'Telapak tangan kiri terbuka menghadap ke atas menopang kepalan tangan kanan dan mengangkatnya ke atas.',
         faceDesc: 'Ekspresi peduli dan siap menolong.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'lift_help',
         rightShape: 'fist',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'palm_up'
       },
       {
         id: 'baca',
@@ -1172,13 +1221,15 @@
         english: 'Read',
         category: 'Akademik & Tugas',
         aliases: ['baca', 'membaca', 'bacakan', 'referensi', 'jurnal'],
-        handDesc: 'Jari telunjuk dan tengah kanan mengarah ke telapak tangan kiri dan bergerak turun seperti membaca baris teks.',
+        handDesc: 'Jari telunjuk dan tengah kanan mengarah ke bawah menuju telapak tangan kiri yang menghadap ke atas seperti membaca baris teks.',
         faceDesc: 'Tatapan mata mengikuti arah jari membaca.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'scan_read',
         rightShape: 'two_fingers',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'down',
+        leftDir: 'palm_up'
       },
       {
         id: 'tulis',
@@ -1186,13 +1237,15 @@
         english: 'Write',
         category: 'Akademik & Tugas',
         aliases: ['tulis', 'menulis', 'catat', 'mencatat', 'catatan', 'ketik'],
-        handDesc: 'Ibu jari dan telunjuk kanan menjepit seperti memegang pena dan menulis di atas telapak tangan kiri.',
+        handDesc: 'Ibu jari dan telunjuk kanan menjepit mengarah ke bawah seperti memegang pena dan menulis di atas telapak tangan kiri yang menghadap ke atas.',
         faceDesc: 'Fokus melihat ke telapak tangan.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'pinch_write',
         rightShape: 'pinch',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'down',
+        leftDir: 'palm_up'
       },
       {
         id: 'laptop',
@@ -1200,13 +1253,15 @@
         english: 'Laptop',
         category: 'Akademik & Tugas',
         aliases: ['laptop', 'komputer', 'pc', 'file', 'dokumen'],
-        handDesc: 'Kedua telapak tangan merapat lalu tangan kanan diangkat membuka ke atas seperti layar laptop.',
+        handDesc: 'Telapak tangan kiri menghadap ke atas sebagai alas, sementara tangan kanan mengarah ke samping membuka ke atas seperti layar laptop.',
         faceDesc: 'Ekspresi netral.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'open_laptop',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'side_left',
+        leftDir: 'palm_up'
       },
       {
         id: 'perpustakaan',
@@ -1214,13 +1269,15 @@
         english: 'Library',
         category: 'Waktu & Tempat',
         aliases: ['perpustakaan', 'perpus', 'buku', 'rak'],
-        handDesc: 'Tangan kanan membentuk huruf L/P bergerak melingkar menggambarkan deretan rak buku.',
+        handDesc: 'Tangan kanan membentuk huruf L/P mengarah ke atas bergerak melingkar menggambarkan deretan rak buku.',
         faceDesc: 'Ekspresi tenang dan informatif.',
         brow: 'neutral',
         mouth: 'neutral',
         motion: 'library_circle',
         rightShape: 'two_fingers',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       },
       {
         id: 'selesai',
@@ -1228,13 +1285,15 @@
         english: 'Finished / Done',
         category: 'Interaksi & Respon',
         aliases: ['selesai', 'beres', 'kelar', 'sudah', 'tamat'],
-        handDesc: 'Kedua telapak tangan terbuka menghadap ke dalam lalu dibalik cepat menghadap ke luar.',
+        handDesc: 'Kedua telapak tangan terbuka menghadap ke dalam lalu dibalik cepat menghadap ke luar/atas.',
         faceDesc: 'Ekspresi lega dan senyum puas.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'flip_done',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'palm_up',
+        leftDir: 'palm_up'
       },
       {
         id: 'terima_kasih',
@@ -1242,13 +1301,15 @@
         english: 'Thank You',
         category: 'Interaksi & Respon',
         aliases: ['terima kasih', 'terimakasih', 'makasih', 'thanks', 'syukur'],
-        handDesc: 'Ujung jari tangan kanan menyentuh dagu lalu digerakkan maju ke arah lawan bicara.',
+        handDesc: 'Ujung jari tangan kanan mengarah ke atas menyentuh dagu lalu digerakkan maju ke arah lawan bicara.',
         faceDesc: 'Senyum tulus disertai anggukan ringan.',
         brow: 'raised',
         mouth: 'smile',
         motion: 'chin_thankyou',
         rightShape: 'open',
-        leftShape: 'open'
+        leftShape: 'open',
+        rightDir: 'up',
+        leftDir: 'down'
       }
     ];
 
@@ -1392,7 +1453,10 @@
     }
 
     // =========================================================================
-    // 5. DYNAMIC HAND SHAPE GENERATOR
+    // 5. DYNAMIC HAND SHAPE & FINGER DIRECTION GENERATOR
+    //    Mendukung arah jari: up (ke atas), down (ke bawah),
+    //    side_left (ke samping kiri), side_right (ke samping kanan),
+    //    dan palm_up (telapak menghadap atas)
     // =========================================================================
     function renderFingerLine(x1, y1, x2, y2, outerWidth = 3.6, innerWidth = 2.1) {
       return `
@@ -1407,7 +1471,23 @@
       `).join('');
     }
 
-    function buildHandMarkup(side, shape = 'open') {
+    function getDirectionTransform(dir) {
+      switch (dir) {
+        case 'down':
+          return 'rotate(180)';
+        case 'side_left':
+          return 'rotate(90)';
+        case 'side_right':
+          return 'rotate(-90)';
+        case 'palm_up':
+          return 'scale(1.05, 0.52)';
+        case 'up':
+        default:
+          return '';
+      }
+    }
+
+    function buildHandMarkup(side, shape = 'open', dir = 'up') {
       const isRight = side === 'right';
       const pinkyX = isRight ? -7.5 : 7.5;
       const ringX = isRight ? -2.5 : 2.5;
@@ -1416,57 +1496,65 @@
       const thumbStartX = isRight ? 10 : -10;
       const thumbEndX = isRight ? 16.5 : -16.5;
 
+      let innerSVG = '';
+
       switch (shape) {
         case 'point':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderFingerLine(indexX, -6, indexX, -19.5, 4.0, 2.4)}
             ${renderCurledKnuckles([pinkyX, ringX, middleX], -4.5)}
             <line x1="${isRight ? 3 : -3}" y1="-1" x2="${isRight ? 9 : -9}" y2="-1" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" />
           `;
+          break;
 
         case 'two_fingers':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderFingerLine(indexX, -6, indexX, -18.5, 3.8, 2.2)}
             ${renderFingerLine(middleX, -6, middleX, -19.0, 3.8, 2.2)}
             ${renderCurledKnuckles([pinkyX, ringX], -4.5)}
             <line x1="${isRight ? 2 : -2}" y1="-1" x2="${isRight ? 8 : -8}" y2="-1" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" />
           `;
+          break;
 
         case 'thumb_up':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderFingerLine(isRight ? 8 : -8, -5, isRight ? 11 : -11, -17.5, 4.4, 2.7)}
             ${renderCurledKnuckles([pinkyX, ringX, middleX, indexX], -3)}
           `;
+          break;
 
         case 'fist':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7.5" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderCurledKnuckles([pinkyX, ringX, middleX, indexX], -3.5)}
             <line x1="${isRight ? -4 : 4}" y1="1" x2="${isRight ? 6 : -6}" y2="1" stroke="#EA580C" stroke-width="2.8" stroke-linecap="round" />
           `;
+          break;
 
         case 'pinch':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderFingerLine(indexX, -6, isRight ? 11 : -11, -15, 3.6, 2.1)}
             ${renderFingerLine(thumbStartX, -1, isRight ? 12 : -12, -14, 3.8, 2.2)}
             ${renderCurledKnuckles([pinkyX, ringX, middleX], -4.5)}
           `;
+          break;
 
         case 'c_shape':
-          return `
+          innerSVG = `
             <rect x="-10" y="-6" width="20" height="15" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             <path d="M ${isRight ? -4 : 4} -6 Q ${isRight ? 14 : -14} -15 ${isRight ? 13 : -13} -6" fill="none" stroke="#EA580C" stroke-width="4.2" stroke-linecap="round" />
             <path d="M ${isRight ? -4 : 4} -6 Q ${isRight ? 14 : -14} -15 ${isRight ? 13 : -13} -6" fill="none" stroke="#FED7AA" stroke-width="2.5" stroke-linecap="round" />
             ${renderFingerLine(thumbStartX, 1, isRight ? 14 : -14, -2, 3.8, 2.2)}
           `;
+          break;
 
         case 'open':
         default:
-          return `
+          innerSVG = `
             <rect x="-11" y="-8" width="22" height="17" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
             ${renderFingerLine(pinkyX, -8, pinkyX, -14.5, 3.4, 2.0)}
             ${renderFingerLine(ringX, -8, ringX, -17.0, 3.6, 2.2)}
@@ -1474,7 +1562,15 @@
             ${renderFingerLine(indexX, -8, indexX, -16.5, 3.6, 2.2)}
             ${renderFingerLine(thumbStartX, 0, thumbEndX, -4.5, 4.0, 2.4)}
           `;
+          break;
       }
+
+      if (dir === 'palm_up') {
+        innerSVG += `<ellipse cx="0" cy="0" rx="7" ry="4.5" fill="#FDBA74" opacity="0.65" />`;
+      }
+
+      const dirTransform = getDirectionTransform(dir);
+      return dirTransform ? `<g transform="${dirTransform}">${innerSVG}</g>` : innerSVG;
     }
 
     // =========================================================================
@@ -1501,8 +1597,8 @@
             ? '<path d="M 95 63 Q 100 68 105 63 Z" fill="#0F172A" />'
             : '<line x1="95" y1="65" x2="105" y2="65" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />';
 
-      const leftHandMarkup = buildHandMarkup('left', sign.leftShape || 'open');
-      const rightHandMarkup = buildHandMarkup('right', sign.rightShape || 'open');
+      const leftHandMarkup = buildHandMarkup('left', sign.leftShape || 'open', sign.leftDir || 'down');
+      const rightHandMarkup = buildHandMarkup('right', sign.rightShape || 'open', sign.rightDir || 'up');
 
       return `
         <div class="relative w-full ${sizeClass} flex items-center justify-center select-none overflow-hidden" data-sign-motion="${sign.motion}" data-avatar-id="${uniqueId}">
@@ -1526,7 +1622,7 @@
               </marker>
             </defs>
 
-            <!-- Hiasan Visual Lingkaran & Terumbu Karang -->
+            <!-- Hiasan Visual Lingkaran -->
             <circle cx="100" cy="96" r="68" fill="#cdebfb" opacity="0.6" />
             <circle cx="34" cy="54" r="3" fill="#38bdf8" opacity="0.45" />
             <circle cx="28" cy="70" r="2" fill="#f46049" opacity="0.4" />
@@ -1619,39 +1715,39 @@
 
         switch (motion) {
           case 'write_palm':
-            lx = 112; ly = 138; lRot = -15;
-            rx = 104 + wave * 6; ry = 123 - bounce * 7; rRot = 15 + wave * 10;
+            lx = 112; ly = 140; lRot = -8;
+            rx = 104 + wave * 6; ry = 122 - bounce * 7; rRot = wave * 8;
             headY = bounce * 1.5;
-            arcPath = 'M 94 112 L 116 112';
+            arcPath = 'M 94 110 L 116 110';
             break;
           case 'tap_wrist':
-            lx = 114; ly = 136; lRot = -25;
-            rx = 105; ry = 122 - bounce * 10; rRot = 25;
-            arcPath = 'M 105 104 L 105 118';
+            lx = 114; ly = 134; lRot = -10;
+            rx = 94 + bounce * 8; ry = 128 - bounce * 4; rRot = 0;
+            arcPath = 'M 88 118 L 106 124';
             break;
           case 'count_fingers':
             lx = 136; ly = 148;
-            rx = 96 + wave * 8; ry = 122 - bounce * 5; rRot = wave * 18;
+            rx = 94 + wave * 8; ry = 124 - bounce * 5; rRot = wave * 16;
             headRot = -3 + wave * 2;
-            arcPath = 'M 80 105 Q 98 96 116 105';
+            arcPath = 'M 80 108 Q 98 98 116 108';
             break;
           case 'wave_hello':
             lx = 136; ly = 148;
-            rx = 58 + wave * 11; ry = 76; rRot = -20 + wave * 28;
+            rx = 58 + wave * 11; ry = 76; rRot = -15 + wave * 25;
             headRot = wave * 3;
             arcPath = 'M 44 62 Q 60 52 76 62';
             break;
           case 'tap_fingers_cross':
-            lx = 110; ly = 132; lRot = -20;
-            rx = 94; ry = 122 - bounce * 9; rRot = 25;
-            arcPath = 'M 94 106 L 94 118';
+            lx = 108; ly = 128; lRot = -8;
+            rx = 92; ry = 122 - bounce * 8; rRot = 10;
+            arcPath = 'M 92 108 L 92 120';
             break;
           case 'circle_together':
-            rx = 74 + Math.cos(phase * Math.PI * 2) * 12;
-            ry = 126 + Math.sin(phase * Math.PI * 2) * 8;
-            lx = 126 - Math.cos(phase * Math.PI * 2) * 12;
-            ly = 126 + Math.sin(phase * Math.PI * 2) * 8;
-            arcPath = 'M 68 118 Q 100 102 132 118';
+            rx = 78 + Math.cos(phase * Math.PI * 2) * 11;
+            ry = 126 + Math.sin(phase * Math.PI * 2) * 7;
+            lx = 122 - Math.cos(phase * Math.PI * 2) * 11;
+            ly = 126 + Math.sin(phase * Math.PI * 2) * 7;
+            arcPath = 'M 72 118 Q 100 102 128 118';
             break;
           case 'alternate_index':
             rx = 82; ry = 122 + wave * 10;
@@ -1661,36 +1757,36 @@
             break;
           case 'palm_to_forehead':
             lx = 114; ly = 140;
-            rx = 96 - bounce * 16; ry = 132 - bounce * 56; rRot = -15;
+            rx = 96 - bounce * 16; ry = 132 - bounce * 56; rRot = -10;
             arcPath = 'M 102 125 Q 82 100 84 74';
             break;
           case 'arc_campus':
           case 'circle_class':
-            rx = 78 + Math.cos(phase * Math.PI * 2) * 14;
+            rx = 78 + Math.cos(phase * Math.PI * 2) * 13;
             ry = 120 + Math.sin(phase * Math.PI * 2) * 7;
-            lx = 122 - Math.cos(phase * Math.PI * 2) * 14;
+            lx = 122 - Math.cos(phase * Math.PI * 2) * 13;
             ly = 120 + Math.sin(phase * Math.PI * 2) * 7;
-            arcPath = 'M 64 112 Q 100 96 136 112';
+            arcPath = 'M 66 112 Q 100 96 134 112';
             break;
           case 'lecturer_salute':
             lx = 136; ly = 148;
-            rx = 74 - bounce * 10; ry = 76 + bounce * 6; rRot = -15;
-            arcPath = 'M 78 72 L 58 80';
+            rx = 74 - bounce * 12; ry = 76 + bounce * 6; rRot = -10;
+            arcPath = 'M 78 72 L 56 80';
             break;
           case 'present_forward':
-            rx = 76 - bounce * 8; ry = 124 - bounce * 6; rRot = -12;
-            lx = 124 + bounce * 8; ly = 124 - bounce * 6; lRot = 12;
+            rx = 76 - bounce * 8; ry = 124 - bounce * 6; rRot = -8;
+            lx = 124 + bounce * 8; ly = 124 - bounce * 6; lRot = 8;
             arcPath = 'M 68 112 L 54 104';
             break;
           case 'stop_wall':
-            lx = 118; ly = 124; lRot = 0;
-            rx = 72 + bounce * 26; ry = 124; rRot = 0;
-            arcPath = 'M 68 110 L 104 110';
+            lx = 116; ly = 122; lRot = 0;
+            rx = 72 + bounce * 24; ry = 124; rRot = 0;
+            arcPath = 'M 68 110 L 102 110';
             break;
           case 'cheek_forward':
             lx = 136; ly = 148;
-            rx = 74 - bounce * 16; ry = 72 + bounce * 12; rRot = -20;
-            arcPath = 'M 76 70 Q 60 76 54 88';
+            rx = 76 - bounce * 16; ry = 72 + bounce * 12; rRot = -15;
+            arcPath = 'M 78 70 Q 60 76 54 88';
             break;
           case 'press_now':
             rx = 80; ry = 122 + bounce * 12;
@@ -1699,7 +1795,7 @@
             arcPath = 'M 80 112 L 80 132';
             break;
           case 'question_when':
-            lx = 114; ly = 136;
+            lx = 114; ly = 138;
             rx = 88 + Math.cos(phase * Math.PI * 2) * 8;
             ry = 116 + Math.sin(phase * Math.PI * 2) * 8;
             headRot = -3 + wave * 2;
@@ -1707,33 +1803,33 @@
             break;
           case 'wave_where':
             lx = 136; ly = 148;
-            rx = 82 + wave * 14; ry = 116; rRot = wave * 22;
+            rx = 82 + wave * 14; ry = 116; rRot = wave * 20;
             headRot = wave * 3;
             arcPath = 'M 66 102 L 102 102';
             break;
           case 'circle_chin':
             lx = 136; ly = 148;
-            rx = 92 + Math.cos(phase * Math.PI * 2) * 6;
+            rx = 90 + Math.cos(phase * Math.PI * 2) * 6;
             ry = 86 + Math.sin(phase * Math.PI * 2) * 6;
             headRot = -2;
-            arcPath = 'M 84 78 Q 96 72 104 82';
+            arcPath = 'M 82 78 Q 94 72 102 82';
             break;
           case 'palms_up_what':
           case 'rotate_how':
-            rx = 76; ry = 126; rRot = wave * 25;
-            lx = 124; ly = 126; lRot = -wave * 25;
+            rx = 76; ry = 126; rRot = wave * 20;
+            lx = 124; ly = 126; lRot = -wave * 20;
             headRot = wave * 2;
             arcPath = 'M 62 114 Q 76 104 90 114';
             break;
           case 'nod_agree':
             lx = 136; ly = 148;
-            rx = 88; ry = 114 + bounce * 14; rRot = bounce * 18;
+            rx = 88; ry = 114 + bounce * 14; rRot = bounce * 16;
             headY = bounce * 3.5;
             arcPath = 'M 88 102 L 88 126';
             break;
           case 'shake_no':
             lx = 136; ly = 148;
-            rx = 88 + wave * 15; ry = 116; rRot = wave * 20;
+            rx = 88 + wave * 15; ry = 116; rRot = wave * 18;
             headX = -wave * 3;
             arcPath = 'M 70 102 L 108 102';
             break;
@@ -1744,25 +1840,25 @@
             arcPath = 'M 82 104 L 82 126';
             break;
           case 'lift_help':
-            lx = 104; ly = 134 - bounce * 12;
+            lx = 104; ly = 136 - bounce * 12;
             rx = 98; ry = 120 - bounce * 12;
             arcPath = 'M 100 132 L 100 110';
             break;
           case 'scan_read':
-            lx = 112; ly = 136; lRot = -15;
-            rx = 102; ry = 116 + bounce * 14;
+            lx = 112; ly = 138; lRot = -8;
+            rx = 102; ry = 116 + bounce * 12;
             headY = bounce * 2;
             arcPath = 'M 102 108 L 102 128';
             break;
           case 'pinch_write':
-            lx = 112; ly = 138; lRot = -15;
-            rx = 100 + wave * 9; ry = 124; rRot = 12;
-            arcPath = 'M 90 112 L 114 112';
+            lx = 112; ly = 140; lRot = -8;
+            rx = 100 + wave * 9; ry = 122; rRot = 8;
+            arcPath = 'M 90 110 L 114 110';
             break;
           case 'open_laptop':
-            lx = 106; ly = 136;
-            rx = 96; ry = 132 - bounce * 16; rRot = -bounce * 35;
-            arcPath = 'M 96 130 Q 86 116 96 106';
+            lx = 108; ly = 138;
+            rx = 94; ry = 128 - bounce * 14; rRot = -bounce * 35;
+            arcPath = 'M 94 128 Q 84 114 94 104';
             break;
           case 'library_circle':
             lx = 136; ly = 148;
@@ -1771,13 +1867,13 @@
             arcPath = 'M 68 110 Q 86 96 104 110';
             break;
           case 'flip_done':
-            rx = 78 - bounce * 8; ry = 124; rRot = -wave * 30;
-            lx = 122 + bounce * 8; ly = 124; lRot = wave * 30;
+            rx = 78 - bounce * 8; ry = 124; rRot = -wave * 24;
+            lx = 122 + bounce * 8; ly = 124; lRot = wave * 24;
             arcPath = 'M 64 110 L 86 110';
             break;
           case 'chin_thankyou':
             lx = 136; ly = 148;
-            rx = 94 - bounce * 14; ry = 76 + bounce * 24; rRot = -15;
+            rx = 94 - bounce * 14; ry = 76 + bounce * 24; rRot = -12;
             headY = bounce * 2.5;
             arcPath = 'M 94 74 Q 82 88 76 104';
             break;
@@ -1892,10 +1988,10 @@
       const seqControls = document.getElementById('sequenceControlsBar');
 
       matchStatsBadge.textContent = `${state.matchedSigns.length} Kata Kunci Ditemukan`;
-      latencyBadge.textContent = `Pencocokan Relasional: ${elapsedSec}s`;
+      latencyBadge.textContent = `Database Relasional: ${elapsedSec}s`;
 
       if (!state.transcript) {
-        transcriptBox.innerHTML = `<span class="text-slate-400 text-sm italic">Belum ada teks. Tekan tombol mikrofon, ketik kalimat, atau pilih contoh abstrak di atas...</span>`;
+        transcriptBox.innerHTML = `<span class="text-slate-400 text-sm italic">Belum ada teks. Tekan tombol mikrofon, ketik kalimat, atau pilih contoh kalimat di atas...</span>`;
       } else {
         const aliasToSign = new Map();
         state.matchedSigns.forEach(sign => {
@@ -2135,7 +2231,7 @@
       if (!state.recognition) {
         showToast(
           'Browser Tidak Mendukung Speech API',
-          'Gunakan Google Chrome untuk suara-ke-teks, atau gunakan Input Teks Manual & Tombol Cepat.'
+          'Gunakan Google Chrome untuk suara-ke-teks, atau gunakan Input Teks Manual & Kata Kunci.'
         );
         return;
       }
@@ -2182,7 +2278,7 @@
         wave.classList.remove('flex');
         title.textContent = 'Ketuk untuk Bicara (Bahasa Indonesia)';
         title.classList.remove('text-[#d94832]');
-        sub.innerHTML = 'Google Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)';
+        sub.innerHTML = 'Google Chrome Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)';
       }
     }
 
@@ -2191,7 +2287,7 @@
       document.getElementById('manualInput').value = demoSentence;
       analyzeText(demoSentence);
       showToast(
-        'Contoh Abstrak Dimuat',
+        'Kalimat Dimuat',
         'Mendeteksi 3 kata kunci BISINDO: "Tugas", "Jam", dan "Berapa".'
       );
     }
@@ -2320,7 +2416,7 @@
         if (state.learnedIds.size === 5) {
           showToast(
             'Target 5 Kosakata Tercapai!',
-            'Selamat! Anda telah menguasai 5 isyarat dasar BISINDO sesuai target studi pendahuluan.'
+            'Selamat! Anda telah mempelajari 5 isyarat dasar BISINDO sesuai target studi pendahuluan.'
           );
         }
       }
