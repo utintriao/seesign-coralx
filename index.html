@@ -389,7 +389,7 @@
     <!-- ========================================================= -->
     <section id="view-companion" class="space-y-6">
 
-      <!-- Hero Banner (100% sesuai Abstract_2.pdf) -->
+      <!-- Hero Banner -->
       <div class="relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);">
 
@@ -430,7 +430,7 @@
             </div>
             <h1 class="text-lg sm:text-xl font-bold text-white">GIF Companion for Speech-to-Text and BISINDO Sign Language</h1>
             <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
-              Aplikasi web ramah seluler yang menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan dan menampilkan animasi GIF BISINDO berdasarkan kata kunci untuk membantu komunikasi mahasiswa dengar dan mahasiswa Tuli saat kerja kelompok.
+              Aplikasi web yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
             </p>
           </div>
 
@@ -650,7 +650,7 @@
             SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language
           </h2>
           <p class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
-            Aplikasi web ramah seluler yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk membantu komunikasi mahasiswa dengar dan mahasiswa Tuli selama kegiatan kampus, khususnya kerja kelompok.
+            Aplikasi web yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
           </p>
         </div>
       </div>
@@ -828,7 +828,6 @@
   <script>
     // =========================================================================
     // 1. RELATIONAL DATABASE: 30 BISINDO STUDY-GROUP VOCABULARY ITEMS
-    //    Dilengkapi orientasi arah telapak & jari (up / down / side_left / side_right / palm_up)
     // =========================================================================
     const BISINDO_DB = [
       {
@@ -1454,9 +1453,6 @@
 
     // =========================================================================
     // 5. DYNAMIC HAND SHAPE & FINGER DIRECTION GENERATOR
-    //    Mendukung arah jari: up (ke atas), down (ke bawah),
-    //    side_left (ke samping kiri), side_right (ke samping kanan),
-    //    dan palm_up (telapak menghadap atas)
     // =========================================================================
     function renderFingerLine(x1, y1, x2, y2, outerWidth = 3.6, innerWidth = 2.1) {
       return `
