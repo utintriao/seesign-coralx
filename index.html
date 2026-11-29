@@ -223,7 +223,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-950 relative">
 
-  <!-- BACKGROUND PALING BELAKANG: LAUT & TERUMBU KARANG -->
+  <!-- BACKGROUND HIASAN VISUAL: LAUT & TERUMBU KARANG -->
   <div id="oceanBackdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
     <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
       <defs>
@@ -286,7 +286,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#bae6fd] shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Logo (fix.jpg) & Subtitle (tanpa teks SeeSign ganda) -->
+        <!-- Brand Logo (fix.jpg) & Subtitle -->
         <div class="flex items-center gap-3">
           <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-[#7dd3fc] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
             <img src="fix.jpg" alt="Logo SeeSign BISINDO" class="w-full h-full object-cover scale-[1.03]" />
@@ -301,7 +301,7 @@
           </div>
         </div>
 
-        <!-- Right Controls: Accessibility & Coral Reef Learning Progress -->
+        <!-- Right Controls: Accessibility & Vocabulary Progress -->
         <div class="flex flex-wrap items-center gap-2.5">
           <div id="a11yToolbar" class="flex items-center gap-1.5 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl p-1.5" role="group" aria-label="Pengaturan Aksesibilitas Tampilan">
             <span class="text-xs font-bold text-[#042f49] px-1.5 hidden md:inline">Ukuran Teks:</span>
@@ -330,8 +330,8 @@
           <div id="progressPillBox" class="flex items-center gap-2 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl px-3 py-1.5">
             <div class="flex flex-col">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-[#042f49]">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#f46049]"></i>
-                <span>Karang Kosakata: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
+                <i data-lucide="award" class="w-3.5 h-3.5 text-[#f46049]"></i>
+                <span>Kosakata Dikuasai: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
               </div>
               <div class="flex items-center gap-2 mt-1">
                 <div class="w-20 sm:w-24 h-1.5 bg-[#cdebfb] rounded-full overflow-hidden">
@@ -354,7 +354,7 @@
         <button onclick="switchTab('dictionary')" id="tab-btn-dictionary" role="tab" aria-selected="false"
           class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:bg-sky-50 hover:text-[#006494]">
           <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Taman 30 Kosakata</span>
+          <span>Kamus 30 Kosakata</span>
         </button>
         <button onclick="switchTab('about')" id="tab-btn-about" role="tab" aria-selected="false"
           class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:bg-sky-50 hover:text-[#006494]">
@@ -389,10 +389,11 @@
     <!-- ========================================================= -->
     <section id="view-companion" class="space-y-6">
 
-      <!-- Deep Ocean & Coral Reef Ecosystem Hero Banner -->
+      <!-- Hero Banner (Sesuai Abstrak Case 2: Stronger Communities and Services) -->
       <div class="relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);">
 
+        <!-- Hiasan Visual Ilustrasi Laut -->
         <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
           <polygon points="140,0 240,0 320,220 90,220" fill="#7dd3fc" opacity="0.06" />
           <polygon points="520,0 640,0 740,220 450,220" fill="#bae6fd" opacity="0.05" />
@@ -425,11 +426,11 @@
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-2 backdrop-blur-xs">
               <span class="w-2 h-2 rounded-full bg-[#ff7b5c]"></span>
-              Ekosistem Komunikasi Inklusif • Tema Terumbu Karang (CoralX)
+              Case 2: Stronger Communities and Services
             </div>
             <h1 class="text-lg sm:text-xl font-bold text-white">Kompanion Suara-ke-Teks & Animasi GIF BISINDO</h1>
             <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
-              Seperti terumbu karang yang menyatukan beragam kehidupan laut, SeeSign menjembatani percakapan mahasiswa dengar dan teman Tuli secara instan.
+              Menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan disertai peragaan GIF BISINDO untuk mempermudah komunikasi mahasiswa dengar, teman Tuli, dan staf kampus.
             </p>
           </div>
 
@@ -475,7 +476,7 @@
                   <i data-lucide="keyboard" class="w-3.5 h-3.5 text-[#f46049]"></i>
                   Input Teks Manual (Mitigasi Kebisingan)
                 </label>
-                <span class="text-xs text-slate-500">30 kosakata terumbu + sinonim</span>
+                <span class="text-xs text-slate-500">30 kosakata + sinonim</span>
               </div>
               <textarea id="manualInput" rows="2"
                 placeholder="Ketik kalimat di sini (misal: Kapan kita diskusi kelompok di perpustakaan?)..."
@@ -579,7 +580,7 @@
           <div class="flex items-center gap-1.5" id="seqDotsContainer"></div>
         </div>
 
-        <!-- Matched Sign Cards Grid (Beralih menjadi 1 frame tunggal saat Putar Berurutan aktif) -->
+        <!-- Matched Sign Cards Grid -->
         <div id="matchedSignsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
 
         <div id="emptySignsState" class="hidden py-12 px-4 text-center">
@@ -599,17 +600,17 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: TAMAN 30 KOSAKATA BISINDO                          -->
+    <!-- TAB 2: KAMUS 30 KOSAKATA BISINDO                          -->
     <!-- ========================================================= -->
     <section id="view-dictionary" class="hidden space-y-5">
       <div class="ocean-card rounded-3xl border p-4 sm:p-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <span class="hc-subpanel inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold mb-1.5">
-              Ekosistem Database Relasional (30 Item)
+              Database Relasional (30 Item Kosakata)
             </span>
-            <h2 class="text-xl font-bold text-[#042f49]">Taman Visual 30 Kosakata BISINDO Kerja Kelompok</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Klik kartu mana saja untuk memperbesar animasi GIF, mempelajari gerakan tangan, dan menumbuhkan terumbu kosakata yang sudah dikuasai.</p>
+            <h2 class="text-xl font-bold text-[#042f49]">Kamus Visual 30 Kosakata BISINDO Kerja Kelompok</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Klik kartu mana saja untuk memperbesar animasi GIF, mempelajari gerakan tangan, dan menandai kosakata yang sudah dikuasai.</p>
           </div>
 
           <div class="relative w-full md:w-72 shrink-0">
@@ -632,6 +633,7 @@
     <section id="view-about" class="hidden space-y-6">
       <div class="text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 56%, #0096c7 100%);">
+        <!-- Hiasan Visual Ilustrasi Laut -->
         <svg class="absolute bottom-0 right-0 w-72 h-36 pointer-events-none opacity-30" viewBox="0 0 300 150" aria-hidden="true">
           <path d="M220,150 C190,115 185,65 220,38 C255,65 250,115 220,150 Z" fill="#f46049" />
           <path d="M135,150 L135,95 Q135,72 115,56 M135,108 Q155,90 164,66" fill="none" stroke="#ff9e8a" stroke-width="8" stroke-linecap="round" />
@@ -640,7 +642,7 @@
 
         <div class="relative z-10 max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-3">
-            <span>Filosofi Terumbu Karang • Tim CoralX</span>
+            <span>Case 2: Stronger Communities and Services</span>
             <span>•</span>
             <span>GDGoC ITB STACK 2026</span>
           </div>
@@ -648,7 +650,7 @@
             SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language
           </h2>
           <p class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
-            Terinspirasi oleh <strong>terumbu karang</strong>—rumah bagi ribuan spesies yang saling terhubung dan menopang kehidupan laut—SeeSign merawat ekosistem kampus yang inklusif agar mahasiswa dengar, mahasiswa Tuli, dan staf universitas dapat berkomunikasi tanpa sekat.
+            Aplikasi web ramah seluler yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
           </p>
         </div>
       </div>
@@ -661,10 +663,10 @@
             </div>
             <h3 class="text-base font-bold text-[#042f49]">1. Latar Belakang & Target Pengguna</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020) sehingga sering mengandalkan catatan ponsel yang kurang efektif secara visual.
+              Banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020) sehingga sering mengandalkan isyarat tangan sederhana atau catatan ponsel yang kurang efektif secara visual.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-xs text-slate-700 space-y-1">
-              <p><strong>Pengguna Utama:</strong> Mahasiswa dengar & mahasiswa Tuli saat kerja kelompok akademik.</p>
+              <p><strong>Pengguna Utama:</strong> Mahasiswa dengar & mahasiswa Tuli yang berkolaborasi dalam tugas akademik.</p>
               <p><strong>Pengguna Sekunder:</strong> Staf universitas yang berinteraksi dengan tamu Tuli.</p>
             </div>
           </div>
@@ -675,14 +677,14 @@
             <div class="w-10 h-10 rounded-2xl bg-[#ccf2ff] text-[#006494] flex items-center justify-center mb-4">
               <i data-lucide="cpu" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-bold text-[#042f49]">2. Arsitektur Ringan & Anti-Bising</h3>
+            <h3 class="text-base font-bold text-[#042f49]">2. Teknologi & Mitigasi Kebisingan</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Menggabungkan pengenalan suara real-time dan kamus visual dalam satu platform tanpa latensi model AI berat pada edisi pertama:
+              Menggabungkan transkripsi suara-ke-teks dan peragaan animasi BISINDO otomatis dalam satu platform tanpa memerlukan model AI berat pada edisi pertama:
             </p>
             <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
-                <span><strong>Google Chrome Web Speech API:</strong> Transkripsi Bahasa Indonesia instan.</span>
+                <span><strong>Google Chrome Web Speech API:</strong> Pengenalan suara Bahasa Indonesia instan.</span>
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
@@ -690,7 +692,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-[#14b8a6] shrink-0 mt-0.5"></i>
-                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual & tombol kata kunci cepat.</span>
+                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual & tombol kata kunci yang sering digunakan.</span>
               </li>
             </ul>
           </div>
@@ -701,13 +703,13 @@
             <div class="w-10 h-10 rounded-2xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center mb-4">
               <i data-lucide="trending-up" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-bold text-[#042f49]">3. Studi Awal & Pengembangan</h3>
+            <h3 class="text-base font-bold text-[#042f49]">3. Studi Awal & Rencana Pengembangan</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               Berdasarkan studi pendahuluan 2 minggu dengan <strong>20 mahasiswa</strong>, pengguna dengar berhasil mempelajari minimal <strong>5 isyarat dasar</strong> dan menyampaikan pertanyaan umum dalam <strong>&lt; 10 detik</strong>.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#eefaff] border border-[#93c5fd] text-xs text-[#042f49] space-y-1">
-              <p><strong>Minggu 1:</strong> Pengumpulan GIF & database 30 kata kunci.</p>
-              <p><strong>Minggu 2:</strong> Implementasi Speech-to-Text & pencocokan kata.</p>
+              <p><strong>Minggu 1:</strong> Pengumpulan GIF & pembuatan database 30 kata kunci.</p>
+              <p><strong>Minggu 2:</strong> Implementasi pengenalan suara & pencocokan kata kunci.</p>
               <p><strong>Minggu 3:</strong> Pengujian pengguna & penyempurnaan sistem.</p>
             </div>
           </div>
@@ -719,7 +721,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sky-100">
           <div>
             <h3 class="text-lg font-bold text-[#042f49]">Tim CoralX — Universitas Tanjungpura</h3>
-            <p class="text-xs text-slate-600">Merawat Ekosistem Komunikasi Inklusif Laksana Terumbu Karang</p>
+            <p class="text-xs text-slate-600">Case 2: Stronger Communities and Services</p>
           </div>
           <span class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">GDGoC Bandung Institute of Technology</span>
         </div>
@@ -762,8 +764,8 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-[#006494] mb-2">Referensi Ilmiah (Source Acknowledgments)</h4>
           <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
             <li>Yohans, J. A., Suka Arjawa, I. G. P. B., &amp; Punia, I. N. (2019). Bahasa Isyarat Indonesia dalam proses interaksi sosial Tuli dan masyarakat dengar di Kota Denpasar. <em>Jurnal Ilmiah Sosiologi: Sorot</em>, 1(2).</li>
-            <li>Ratih, D. (2020). Evaluasi pelatihan BISINDO di Program Studi Pendidikan Khusus. <em>Pedagogia: Jurnal Ilmu Pendidikan</em>, 18(1), 13-25.</li>
-            <li>Putri, H. M., Fadlisyah, &amp; Fuadi, W. (2022). Pendeteksian Bahasa Isyarat Indonesia secara real-time menggunakan Long Short-Term Memory (LSTM). <em>Jurnal Teknologi Terapan dan Sains</em>, 3(1).</li>
+            <li>Ratih, D. (2020). Evaluasi pelatihan BISINDO di Program Studi Pendidikan Khusus. <em>Pedagogia: Jurnal Ilmu Pendidikan</em>, 18(1), 13-25. https://doi.org/10.17509/pdgia.v18i1.23392</li>
+            <li>Putri, H. M., Fadlisyah, &amp; Fuadi, W. (2022). Pendeteksian Bahasa Isyarat Indonesia secara real-time menggunakan Long Short-Term Memory (LSTM). <em>Jurnal Teknologi Terapan dan Sains</em>, 3(1). https://doi.org/10.29103/tts.v3i1.6853</li>
           </ol>
         </div>
       </div>
@@ -1524,15 +1526,12 @@
               </marker>
             </defs>
 
-            <!-- Lingkaran Cahaya Laguna -->
+            <!-- Hiasan Visual Lingkaran & Terumbu Karang -->
             <circle cx="100" cy="96" r="68" fill="#cdebfb" opacity="0.6" />
-
-            <!-- Gelembung Laut Kecil -->
             <circle cx="34" cy="54" r="3" fill="#38bdf8" opacity="0.45" />
             <circle cx="28" cy="70" r="2" fill="#f46049" opacity="0.4" />
             <circle cx="168" cy="48" r="3.2" fill="#38bdf8" opacity="0.45" />
 
-            <!-- Siluet Terumbu Karang Kiri & Kanan di Dasar Panggung -->
             <g opacity="0.72">
               <path d="M26,166 L26,142 Q26,132 16,125 M26,148 Q36,139 40,128 M26,137 Q19,132 13,134"
                     fill="none" stroke="#f46049" stroke-width="4.2" stroke-linecap="round" />
@@ -1546,7 +1545,6 @@
                     fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" />
             </g>
 
-            <!-- Pasir & Dasar Laut -->
             <ellipse cx="100" cy="167" rx="86" ry="5.5" fill="#7dd3fc" opacity="0.6" />
 
             <!-- Baju Karakter Polos -->
@@ -2217,7 +2215,7 @@
     }
 
     // =========================================================================
-    // 10. TAB 2: TAMAN 30 KOSAKATA BISINDO
+    // 10. TAB 2: KAMUS 30 KOSAKATA BISINDO
     // =========================================================================
     function renderCategoryFilters() {
       const bar = document.getElementById('categoryFilterBar');
@@ -2321,8 +2319,8 @@
         state.learnedIds.add(signId);
         if (state.learnedIds.size === 5) {
           showToast(
-            'Target Terumbu Kosakata Tercapai!',
-            'Selamat! Anda telah menguasai 5 isyarat dasar BISINDO sesuai target studi pendahuluan Tim CoralX.'
+            'Target 5 Kosakata Tercapai!',
+            'Selamat! Anda telah menguasai 5 isyarat dasar BISINDO sesuai target studi pendahuluan.'
           );
         }
       }
