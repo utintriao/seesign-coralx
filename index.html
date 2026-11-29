@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeeSign — GIF Companion for Speech-to-Text & BISINDO | Team CoralX</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#dff4fc',
+              surface: '#FFFFFF',
+              ink: '#042f49',
+              ocean: '#006494',
+              oceanDark: '#004b70',
+              coral: '#f46049',
+              coralDark: '#d94832',
+              coralLight: '#fff1ee',
+              aqua: '#00b4d8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Skala Font Global Konsisten */
+    html {
+      font-size: 16px;
+      transition: font-size 0.2s ease;
+    }
+    html.font-scale-lg {
+      font-size: 18.5px;
+    }
+    html.font-scale-xl {
+      font-size: 21px;
+    }
+
+    body {
+      background: linear-gradient(180deg, #dcf3fc 0%, #bfe8f9 52%, #9ad9f4 100%);
+      color: #042f49;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Panggung Animasi GIF bernuansa Dasar Laut & Terumbu Karang */
+    .gif-stage-bg {
+      background: linear-gradient(180deg, #f0faff 0%, #d9f2fc 78%, #ffe9e4 100%);
+      background-image:
+        radial-gradient(#7dd3fc 1px, transparent 1px),
+        linear-gradient(180deg, #f0faff 0%, #d9f2fc 78%, #ffe9e4 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+
+    /* Kartu dengan bayangan laguna lembut */
+    .ocean-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border-color: #93c5fd;
+      box-shadow: 0 10px 26px -4px rgba(3, 62, 94, 0.10);
+    }
+
+    /* =====================================================================
+       HIGH-CONTRAST MODE (WCAG AAA — KONSISTEN & SELARAS TEMA CORAL REEF)
+       ===================================================================== */
+    body.high-contrast {
+      background: #020617 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast #oceanBackdrop {
+      opacity: 0.22;
+    }
+    body.high-contrast header,
+    body.high-contrast footer {
+      background-color: #0f172a !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .ocean-card,
+    body.high-contrast article,
+    body.high-contrast #signModal > div {
+      background-color: #0f172a !important;
+      border: 2px solid #38bdf8 !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    /* Lencana BISINDO GIF di samping logo */
+    body.high-contrast #brandPillBadge {
+      background-color: #1e293b !important;
+      border: 1.5px solid #38bdf8 !important;
+      color: #38bdf8 !important;
+    }
+    /* Sub-permukaan, box input, dan bar aksesibilitas */
+    body.high-contrast .hc-subpanel,
+    body.high-contrast #highlightedTranscriptBox,
+    body.high-contrast #a11yToolbar,
+    body.high-contrast #progressPillBox,
+    body.high-contrast textarea,
+    body.high-contrast input[type="text"] {
+      background-color: #1e293b !important;
+      border: 1.5px solid #7dd3fc !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast textarea::placeholder,
+    body.high-contrast input::placeholder {
+      color: #cbd5e1 !important;
+    }
+    /* Teks gelap agar berubah terang terbaca */
+    body.high-contrast .text-\[\#042f49\],
+    body.high-contrast .text-slate-700,
+    body.high-contrast .text-slate-600,
+    body.high-contrast .text-slate-500,
+    body.high-contrast .text-\[\#004b70\],
+    body.high-contrast .text-\[\#006494\],
+    body.high-contrast .text-\[\#005f8d\] {
+      color: #f8fafc !important;
+    }
+    body.high-contrast .text-\[\#0096c7\] {
+      color: #38bdf8 !important;
+    }
+    body.high-contrast .text-\[\#f46049\],
+    body.high-contrast .text-\[\#d94832\] {
+      color: #fda4af !important;
+    }
+    /* Tombol sekunder & quick keyword */
+    body.high-contrast .hc-btn-secondary,
+    body.high-contrast #quickKeywordContainer button,
+    body.high-contrast #categoryFilterBar button:not(.bg-\[\#006494\]) {
+      background-color: #1e293b !important;
+      border: 1.5px solid #38bdf8 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .hc-btn-secondary:hover,
+    body.high-contrast #quickKeywordContainer button:hover {
+      background-color: #0369a1 !important;
+    }
+    /* Highlight kata kunci di transkrip — kontras tinggi tema laut & koral */
+    body.high-contrast .kw-highlight-btn {
+      background-color: #0369a1 !important;
+      color: #ffffff !important;
+      border: 1.5px solid #38bdf8 !important;
+      border-bottom-width: 3px !important;
+    }
+    body.high-contrast .kw-highlight-btn:hover {
+      background-color: #0284c7 !important;
+    }
+    body.high-contrast .kw-highlight-btn > span:first-child {
+      color: #ffffff !important;
+    }
+    body.high-contrast .kw-highlight-btn .kw-tag {
+      background-color: #020617 !important;
+      color: #fda4af !important;
+      border: 1px solid #fb7185 !important;
+    }
+    /* Panggung GIF tetap terang bersih agar tangan avatar & terumbu karang kontras jelas */
+    body.high-contrast .gif-stage-bg {
+      background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 85%, #ffe4e6 100%) !important;
+      border-color: #38bdf8 !important;
+    }
+    body.high-contrast .border-sky-100,
+    body.high-contrast .border-\[\#bfe3f7\],
+    body.high-contrast .border-\[\#bae6fd\] {
+      border-color: #334155 !important;
+    }
+
+    /* Audio wave animation */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: soundWave 0.9s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.25s; }
+
+    /* Mic pulse ring */
+    @keyframes micPulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .mic-ring {
+      animation: micPulse 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Floating sea bubbles */
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); opacity: 0.65; }
+      50% { transform: translateY(-7px); opacity: 1; }
+    }
+    .sea-bubble {
+      animation: bubbleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7dd3fc;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f46049;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-950 relative">
+
+  <!-- BACKGROUND PALING BELAKANG: LAUT & TERUMBU KARANG (FIXED CORAL REEF BACKDROP) -->
+  <div id="oceanBackdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sunRayGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="seabedBackGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#033e5e" stop-opacity="0.38" />
+        </linearGradient>
+        <linearGradient id="seabedFrontGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#005f8d" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#021e3a" stop-opacity="0.52" />
+        </linearGradient>
+      </defs>
+
+      <!-- Berkas Cahaya Matahari Menembus Air Laut -->
+      <polygon points="180,0 360,0 520,900 80,900" fill="url(#sunRayGrad)" />
+      <polygon points="680,0 880,0 1060,900 560,900" fill="url(#sunRayGrad)" />
+      <polygon points="1120,0 1280,0 1420,900 1020,900" fill="url(#sunRayGrad)" />
+
+      <!-- Gelembung Air Laut -->
+      <circle cx="140" cy="240" r="7" fill="#ffffff" opacity="0.45" class="sea-bubble" />
+      <circle cx="164" cy="290" r="4" fill="#ffffff" opacity="0.35" />
+      <circle cx="1290" cy="210" r="8" fill="#ffffff" opacity="0.4" class="sea-bubble" />
+      <circle cx="1315" cy="265" r="4.5" fill="#ffffff" opacity="0.3" />
+      <circle cx="740" cy="180" r="5" fill="#ffffff" opacity="0.3" />
+
+      <!-- Kontur Bukit Dasar Laut Lapis Belakang -->
+      <path d="M0,760 C260,715 480,795 760,745 C1040,695 1240,775 1440,735 L1440,900 L0,900 Z" fill="url(#seabedBackGrad)" />
+
+      <!-- Terumbu Karang Kiri (Staghorn Coral, Sea Fan & Kelp) -->
+      <g transform="translate(30, 620)" opacity="0.58">
+        <!-- Rumput Laut Tinggi -->
+        <path d="M40,280 Q22,220 44,165 Q64,110 38,55" fill="none" stroke="#0d9488" stroke-width="11" stroke-linecap="round" />
+        <path d="M68,280 Q84,230 65,180 Q48,135 72,85" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round" />
+        <!-- Karang Tanduk Rusa (Coral Pink) -->
+        <path d="M135,280 L135,175 Q135,135 98,105 M135,195 Q172,165 188,122 M135,155 Q110,132 86,140 M162,165 Q192,155 212,170"
+              fill="none" stroke="#f46049" stroke-width="14" stroke-linecap="round" />
+        <!-- Karang Bulat (Brain Coral) -->
+        <path d="M210,280 C210,225 295,225 295,280 Z" fill="#fb7185" />
+        <path d="M226,262 Q252,244 278,262" fill="none" stroke="#ffe4e6" stroke-width="3.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Terumbu Karang Tengah-Kiri -->
+      <g transform="translate(470, 690)" opacity="0.42">
+        <path d="M60,210 C25,165 20,100 60,65 C100,100 95,165 60,210 Z" fill="#ff7b5c" />
+        <path d="M60,210 L60,70 M60,170 L36,130 M60,170 L84,130 M60,135 L42,102 M60,135 L78,102"
+              fill="none" stroke="#fff1ee" stroke-width="3" stroke-linecap="round" />
+      </g>
+
+      <!-- Terumbu Karang Kanan (Sea Fan, Staghorn & Anemone) -->
+      <g transform="translate(1060, 610)" opacity="0.6">
+        <!-- Karang Kipas Besar -->
+        <path d="M235,290 C180,235 172,145 235,95 C298,145 290,235 235,290 Z" fill="#f46049" />
+        <path d="M235,290 L235,102 M235,235 L198,178 M235,235 L272,178 M235,185 L205,138 M235,185 L265,138"
+              fill="none" stroke="#ffe4e6" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Karang Bercabang -->
+        <path d="M115,290 L115,185 Q115,145 82,115 M115,205 Q148,175 162,132 M115,168 Q92,146 70,152"
+              fill="none" stroke="#ff8a75" stroke-width="13" stroke-linecap="round" />
+        <!-- Rumput Laut Kanan -->
+        <path d="M325,290 Q308,230 330,172 Q348,118 322,64" fill="none" stroke="#0d9488" stroke-width="11" stroke-linecap="round" />
+        <path d="M352,290 Q368,242 350,192" fill="none" stroke="#14b8a6" stroke-width="9" stroke-linecap="round" />
+      </g>
+
+      <!-- Gelombang Dasar Laut Depan -->
+      <path d="M0,805 C320,765 640,845 960,795 C1180,760 1330,810 1440,795 L1440,900 L0,900 Z" fill="url(#seabedFrontGrad)" />
+    </svg>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#bae6fd] shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo & BISINDO GIF Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white shadow-sm shrink-0"
+               style="background: linear-gradient(135deg, #005f8d 0%, #0096c7 62%, #f46049 100%);">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#042f49]">SeeSign</span>
+              <span id="brandPillBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e0f4fc] text-[#005f8d] border border-[#bae6fd]">
+                BISINDO GIF
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 hidden sm:block">Tim CoralX • Universitas Tanjungpura • GDGoC ITB STACK 2026</p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Accessibility & Coral Reef Learning Progress -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Accessibility Controls -->
+          <div id="a11yToolbar" class="flex items-center gap-1.5 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl p-1.5" role="group" aria-label="Pengaturan Aksesibilitas Tampilan">
+            <span class="text-xs font-bold text-[#042f49] px-1.5 hidden md:inline">Ukuran Teks:</span>
+            <button onclick="setFontScale('normal')" id="font-btn-normal" title="Ukuran Teks Normal (100%)"
+              class="px-2.5 py-1 rounded-xl text-xs font-bold bg-[#006494] text-white transition-colors">
+              A
+            </button>
+            <button onclick="setFontScale('lg')" id="font-btn-lg" title="Ukuran Teks Besar (115%)"
+              class="px-2.5 py-1 rounded-xl text-sm font-bold text-[#042f49] hover:bg-sky-100 transition-colors">
+              A+
+            </button>
+            <button onclick="setFontScale('xl')" id="font-btn-xl" title="Ukuran Teks Ekstra Besar (130%)"
+              class="px-2.5 py-1 rounded-xl text-base font-bold text-[#042f49] hover:bg-sky-100 transition-colors">
+              A++
+            </button>
+
+            <div class="w-px h-5 bg-[#bae6fd] mx-0.5"></div>
+
+            <button onclick="toggleHighContrast()" id="contrastBtn" title="Mode Kontras Tinggi"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold text-[#042f49] hover:bg-sky-100 transition-colors">
+              <i data-lucide="contrast" class="w-3.5 h-3.5"></i>
+              <span id="contrastBtnLabel">Kontras</span>
+            </button>
+          </div>
+
+          <!-- Learning Progress Pill -->
+          <div id="progressPillBox" class="flex items-center gap-2 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl px-3 py-1.5">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-[#042f49]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#f46049]"></i>
+                <span>Karang Kosakata: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="w-20 sm:w-24 h-1.5 bg-[#cdebfb] rounded-full overflow-hidden">
+                  <div id="learnedProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #006494, #00b4d8, #f46049);"></div>
+                </div>
+                <span id="targetBadge" class="text-[11px] font-medium text-slate-600">Target: 5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 mt-3 pt-2 border-t border-sky-100 overflow-x-auto no-scrollbar" role="tablist">
+        <button onclick="switchTab('companion')" id="tab-btn-companion" role="tab" aria-selected="true"
+          class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-[#006494] text-white shadow-xs">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>Penerjemah & Isyarat</span>
+        </button>
+        <button onclick="switchTab('dictionary')" id="tab-btn-dictionary" role="tab" aria-selected="false"
+          class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:bg-sky-50 hover:text-[#006494]">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Taman 30 Kosakata</span>
+        </button>
+        <button onclick="switchTab('about')" id="tab-btn-about" role="tab" aria-selected="false"
+          class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-600 hover:bg-sky-50 hover:text-[#006494]">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span>Tentang SeeSign & CoralX</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Notification Toast Banner -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="bg-[#022c43] text-white rounded-2xl p-4 shadow-xl border border-[#38bdf8] flex items-start gap-3">
+      <div id="toastIcon" class="w-8 h-8 rounded-xl bg-[#f46049]/25 text-[#fda4af] flex items-center justify-center shrink-0 mt-0.5">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p id="toastTitle" class="text-sm font-semibold text-white">Notifikasi</p>
+        <p id="toastMessage" class="text-xs text-sky-100 mt-0.5 leading-relaxed">Pesan sistem.</p>
+      </div>
+      <button onclick="hideToast()" class="text-sky-300 hover:text-white p-1" aria-label="Tutup notifikasi">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: PENERJEMAH & ISYARAT (MAIN COMPANION)              -->
+    <!-- ========================================================= -->
+    <section id="view-companion" class="space-y-6">
+
+      <!-- Deep Ocean & Coral Reef Ecosystem Hero Banner -->
+      <div class="relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
+           style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);">
+
+        <!-- Dekorasi Vektor Gelombang Laut & Siluet Terumbu Karang -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+          <polygon points="140,0 240,0 320,220 90,220" fill="#7dd3fc" opacity="0.06" />
+          <polygon points="520,0 640,0 740,220 450,220" fill="#bae6fd" opacity="0.05" />
+
+          <circle cx="960" cy="48" r="5" fill="#bae6fd" opacity="0.35" class="sea-bubble" />
+          <circle cx="982" cy="74" r="3.5" fill="#7dd3fc" opacity="0.4" />
+          <circle cx="1110" cy="40" r="6" fill="#fecdd3" opacity="0.3" />
+          <circle cx="840" cy="36" r="4" fill="#bae6fd" opacity="0.3" />
+
+          <!-- Cabang Terumbu Karang Kiri -->
+          <g opacity="0.32" transform="translate(20, 95)">
+            <path d="M35,125 L35,75 Q35,55 18,42 M35,88 Q52,72 60,52 M35,68 Q22,58 12,62 M48,72 Q62,68 72,76"
+                  fill="none" stroke="#ff8a75" stroke-width="7" stroke-linecap="round" />
+            <path d="M92,125 Q86,95 96,70 Q104,52 94,35 M94,85 Q112,75 118,58 M90,95 Q74,82 70,66"
+                  fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" />
+          </g>
+
+          <!-- Cabang Terumbu Karang Kanan -->
+          <g opacity="0.36" transform="translate(940, 72)">
+            <path d="M165,148 C135,115 130,65 165,38 C200,65 195,115 165,148 Z" fill="#f46049" opacity="0.55" />
+            <path d="M165,148 L165,42 M165,118 L144,86 M165,118 L186,86 M165,92 L148,64 M165,92 L182,64"
+                  fill="none" stroke="#fecdd3" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M75,148 L75,92 Q75,70 55,54 M75,105 Q95,88 104,64 M75,82 Q60,70 46,74 M90,88 Q106,82 118,90"
+                  fill="none" stroke="#ff9e8a" stroke-width="8" stroke-linecap="round" />
+            <path d="M225,148 Q215,118 228,92 Q238,68 224,44" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" />
+          </g>
+
+          <path fill="#021e3a" opacity="0.45" d="M0,188 C280,164 560,210 860,184 C1040,168 1130,192 1200,186 L1200,220 L0,220 Z" />
+        </svg>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-2 backdrop-blur-xs">
+              <span class="w-2 h-2 rounded-full bg-[#ff7b5c]"></span>
+              Ekosistem Komunikasi Inklusif • Tema Terumbu Karang (CoralX)
+            </div>
+            <h1 class="text-lg sm:text-xl font-bold text-white">Kompanion Suara-ke-Teks & Animasi GIF BISINDO</h1>
+            <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
+              Seperti terumbu karang yang menyatukan beragam kehidupan laut, SeeSign menjembatani percakapan mahasiswa dengar dan teman Tuli secara instan.
+            </p>
+          </div>
+
+          <button onclick="runAbstractDemo()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#f46049] hover:bg-[#e04f38] text-white font-bold text-xs sm:text-sm transition-all shadow-md active:scale-[0.99] shrink-0 border border-[#fda4af]/40">
+            <i data-lucide="play-circle" class="w-4 h-4 text-white shrink-0"></i>
+            <span>Coba Contoh Abstrak: "Mau ngerjain tugas jam berapa?"</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Input & Speech-to-Text Panel -->
+      <div class="ocean-card rounded-3xl border p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Microphone Box (Web Speech API id-ID) -->
+          <div class="hc-subpanel lg:col-span-5 bg-[#f0f9ff] rounded-2xl border border-[#bfe3f7] p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
+            <div class="relative flex items-center justify-center my-1">
+              <span id="micPulseRing" class="hidden absolute w-16 h-16 rounded-full bg-[#f46049] mic-ring"></span>
+              <button id="micButton" onclick="toggleSpeechRecognition()"
+                class="relative z-10 w-16 h-16 rounded-2xl bg-[#006494] hover:bg-[#004b70] text-white flex items-center justify-center shadow-md transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-sky-200"
+                aria-label="Mulai rekam suara Bahasa Indonesia">
+                <i id="micIcon" data-lucide="mic" class="w-7 h-7"></i>
+              </button>
+            </div>
+
+            <div id="audioWaveBars" class="hidden items-center justify-center gap-1 h-5 mt-2">
+              <span class="w-1 h-4 bg-[#f46049] rounded-full wave-bar"></span>
+              <span class="w-1 h-5 bg-[#006494] rounded-full wave-bar"></span>
+              <span class="w-1 h-3 bg-[#00b4d8] rounded-full wave-bar"></span>
+              <span class="w-1 h-5 bg-[#f46049] rounded-full wave-bar"></span>
+              <span class="w-1 h-4 bg-[#0096c7] rounded-full wave-bar"></span>
+            </div>
+
+            <p id="micStatusTitle" class="text-sm font-bold text-[#042f49] mt-2.5">Ketuk untuk Bicara (Bahasa Indonesia)</p>
+            <p id="micStatusSub" class="text-xs text-slate-600 mt-0.5">Google Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)</p>
+          </div>
+
+          <!-- Manual Text Input Box (Mitigasi Kebisingan) -->
+          <div class="hc-subpanel lg:col-span-7 bg-[#f0f9ff] rounded-2xl border border-[#bfe3f7] p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="manualInput" class="text-xs font-bold uppercase tracking-wider text-[#004b70] flex items-center gap-1.5">
+                  <i data-lucide="keyboard" class="w-3.5 h-3.5 text-[#f46049]"></i>
+                  Input Teks Manual (Mitigasi Kebisingan)
+                </label>
+                <span class="text-xs text-slate-500">30 kosakata terumbu + sinonim</span>
+              </div>
+              <textarea id="manualInput" rows="2"
+                placeholder="Ketik kalimat di sini (misal: Kapan kita diskusi kelompok di perpustakaan?)..."
+                class="w-full rounded-xl bg-white border border-[#93c5fd] px-3.5 py-2.5 text-sm text-[#042f49] placeholder:text-slate-400 focus:outline-none focus:border-[#006494] focus:ring-2 focus:ring-sky-200 resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <button onclick="clearTranscript()"
+                class="hc-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-slate-600 hover:text-[#006494] border border-[#bfe3f7] text-xs font-semibold transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Bersihkan</span>
+              </button>
+              <button onclick="handleManualSubmit()"
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all active:scale-98">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#ff9e8a]"></i>
+                <span>Terjemahkan ke BISINDO</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frequently Used Keyword Buttons -->
+        <div class="mt-5 pt-4 border-t border-sky-100">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold text-[#042f49] flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-[#f46049]"></i>
+              Tombol Kata Kunci Cepat (Ruangan Bising / Tap Instan):
+            </span>
+            <span class="text-xs text-slate-500 hidden sm:inline">Ketuk untuk langsung menampilkan GIF BISINDO</span>
+          </div>
+          <div id="quickKeywordContainer" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Transcribed Text & Keyword Highlighting Output -->
+      <div class="ocean-card rounded-3xl border p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#f46049]"></span>
+            <h2 class="text-sm font-bold text-[#042f49] uppercase tracking-wide">Hasil Transkripsi & Deteksi Kata Kunci</h2>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="matchStatsBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] font-semibold border border-[#fecdd3]">
+              3 Kata Kunci Ditemukan
+            </span>
+            <span id="latencyBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#f0f9ff] text-slate-600 border border-[#bfe3f7] font-medium">
+              Pencocokan Relasional: 0.02s
+            </span>
+          </div>
+        </div>
+
+        <!-- Highlighted Sentence Display -->
+        <div id="highlightedTranscriptBox"
+             class="p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] text-base sm:text-lg leading-relaxed font-medium text-[#042f49] min-h-[64px] flex flex-wrap items-center gap-x-1.5 gap-y-2">
+        </div>
+      </div>
+
+      <!-- BISINDO Animated GIF Companion Stage -->
+      <div class="ocean-card rounded-3xl border p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-100">
+          <div>
+            <h2 class="text-lg font-bold text-[#042f49] flex items-center gap-2">
+              <i data-lucide="film" class="w-5 h-5 text-[#f46049]"></i>
+              <span>Peragaan Animasi GIF BISINDO</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Visualisasi gerakan tangan & ekspresi non-manual berlatar dasar laut terumbu karang.</p>
+          </div>
+
+          <!-- Sequence Player Controls & Speed Toggle -->
+          <div id="sequenceControlsBar" class="flex flex-wrap items-center gap-2">
+            <button id="seqPlayBtn" onclick="toggleSequenceMode()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs font-semibold transition-all shadow-2xs">
+              <i id="seqPlayIcon" data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="seqPlayLabel">Putar Berurutan</span>
+            </button>
+
+            <button onclick="stepSequence(-1)" title="Isyarat Sebelumnya"
+              class="hc-btn-secondary inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold">
+              <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="stepSequence(1)" title="Isyarat Berikutnya"
+              class="hc-btn-secondary inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold">
+              <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+            </button>
+
+            <button id="speedToggleBtn" onclick="togglePlaybackSpeed()"
+              class="hc-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold transition-colors">
+              <i data-lucide="gauge" class="w-3.5 h-3.5 text-[#f46049]"></i>
+              <span id="speedLabel">Kecepatan: 1.0x Normal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Sequence Banner -->
+        <div id="sequenceBanner" class="hidden mt-4 p-3.5 rounded-2xl text-white flex flex-wrap items-center justify-between gap-3 shadow-sm"
+             style="background: linear-gradient(135deg, #005f8d 0%, #0096c7 70%, #f46049 100%);">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-bold tracking-wide" id="seqStepCounter">1 / 3</span>
+            <div>
+              <p class="text-xs text-sky-100 font-medium">Mode Kalimat Isyarat Berurutan</p>
+              <p class="text-base font-bold" id="seqCurrentWordTitle">TUGAS (Assignment)</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5" id="seqDotsContainer"></div>
+        </div>
+
+        <!-- Matched Sign Cards Grid -->
+        <div id="matchedSignsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+
+        <!-- Empty State -->
+        <div id="emptySignsState" class="hidden py-12 px-4 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-[#fff1ee] text-[#f46049] flex items-center justify-center mx-auto mb-3 border border-[#fecdd3]">
+            <i data-lucide="hand" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#042f49]">Belum Ada Kata Kunci BISINDO Terdeteksi</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1">
+            Coba gunakan kata dari 30 kosakata kerja kelompok seperti <strong>Tugas, Jam, Berapa, Kelompok, Diskusi, Kapan,</strong> atau ketuk tombol cepat di atas.
+          </p>
+          <button onclick="runAbstractDemo()" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f46049] text-white text-xs font-semibold hover:bg-[#d94832] transition-colors">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Muat Contoh Abstrak
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: TAMAN 30 KOSAKATA BISINDO                          -->
+    <!-- ========================================================= -->
+    <section id="view-dictionary" class="hidden space-y-5">
+      <div class="ocean-card rounded-3xl border p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="hc-subpanel inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold mb-1.5">
+              Ekosistem Database Relasional (30 Item)
+            </span>
+            <h2 class="text-xl font-bold text-[#042f49]">Taman Visual 30 Kosakata BISINDO Kerja Kelompok</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Klik kartu mana saja untuk memperbesar animasi GIF, mempelajari gerakan tangan, dan menumbuhkan terumbu kosakata yang sudah dikuasai.</p>
+          </div>
+
+          <div class="relative w-full md:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-[#f46049] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="dictSearchInput" type="text" oninput="renderDictionary()"
+              placeholder="Cari kosakata (misal: Tugas, Dosen)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-sm text-[#042f49] focus:outline-none focus:bg-white focus:border-[#006494] focus:ring-2 focus:ring-sky-200" />
+          </div>
+        </div>
+
+        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 mt-4 pt-4 border-t border-sky-100"></div>
+      </div>
+
+      <div id="dictionaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: TENTANG SEESIGN & TIM CORALX                       -->
+    <!-- ========================================================= -->
+    <section id="view-about" class="hidden space-y-6">
+      <div class="text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden"
+           style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 56%, #0096c7 100%);">
+        <!-- Coral Reef Decorative SVG -->
+        <svg class="absolute bottom-0 right-0 w-72 h-36 pointer-events-none opacity-30" viewBox="0 0 300 150" aria-hidden="true">
+          <path d="M220,150 C190,115 185,65 220,38 C255,65 250,115 220,150 Z" fill="#f46049" />
+          <path d="M135,150 L135,95 Q135,72 115,56 M135,108 Q155,90 164,66" fill="none" stroke="#ff9e8a" stroke-width="8" stroke-linecap="round" />
+          <path d="M270,150 Q260,118 272,90 Q282,66 268,42" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" />
+        </svg>
+
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-3">
+            <span>Filosofi Terumbu Karang • Tim CoralX</span>
+            <span>•</span>
+            <span>GDGoC ITB STACK 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language
+          </h2>
+          <p class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
+            Terinspirasi oleh <strong>terumbu karang</strong>—rumah bagi ribuan spesies yang saling terhubung dan menopang kehidupan laut—SeeSign merawat ekosistem kampus yang inklusif agar mahasiswa dengar, mahasiswa Tuli, dan staf universitas dapat berkomunikasi tanpa sekat.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-[#fff1ee] text-[#f46049] border border-[#fecdd3] flex items-center justify-center mb-4">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#042f49]">1. Latar Belakang & Target Pengguna</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020) sehingga sering mengandalkan catatan ponsel yang kurang efektif secara visual.
+            </p>
+            <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-xs text-slate-700 space-y-1">
+              <p><strong>Pengguna Utama:</strong> Mahasiswa dengar & mahasiswa Tuli saat kerja kelompok akademik.</p>
+              <p><strong>Pengguna Sekunder:</strong> Staf universitas yang berinteraksi dengan tamu Tuli.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-[#ccf2ff] text-[#006494] flex items-center justify-center mb-4">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#042f49]">2. Arsitektur Ringan & Anti-Bising</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Menggabungkan pengenalan suara real-time dan kamus visual dalam satu platform tanpa latensi model AI berat pada edisi pertama:
+            </p>
+            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
+                <span><strong>Google Chrome Web Speech API:</strong> Transkripsi Bahasa Indonesia instan.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
+                <span><strong>Relational Keyword Matching:</strong> Pemetaan cepat ke 30 GIF BISINDO.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#14b8a6] shrink-0 mt-0.5"></i>
+                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual & tombol kata kunci cepat.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-2xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center mb-4">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-[#042f49]">3. Studi Awal & Pengembangan</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+              Berdasarkan studi pendahuluan 2 minggu dengan <strong>20 mahasiswa</strong>, pengguna dengar berhasil mempelajari minimal <strong>5 isyarat dasar</strong> dan menyampaikan pertanyaan umum dalam <strong>&lt; 10 detik</strong>.
+            </p>
+            <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#eefaff] border border-[#93c5fd] text-xs text-[#042f49] space-y-1">
+              <p><strong>Minggu 1:</strong> Pengumpulan GIF & database 30 kata kunci.</p>
+              <p><strong>Minggu 2:</strong> Implementasi Speech-to-Text & pencocokan kata.</p>
+              <p><strong>Minggu 3:</strong> Pengujian pengguna & penyempurnaan sistem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team CoralX Section -->
+      <div class="ocean-card rounded-3xl border p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sky-100">
+          <div>
+            <h3 class="text-lg font-bold text-[#042f49]">Tim CoralX — Universitas Tanjungpura</h3>
+            <p class="text-xs text-slate-600">Merawat Ekosistem Komunikasi Inklusif Laksana Terumbu Karang</p>
+          </div>
+          <span class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">GDGoC Bandung Institute of Technology</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          <div class="hc-subpanel p-4 rounded-2xl bg-[#fff1ee] border border-[#f46049] flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#f46049] text-white font-bold flex items-center justify-center shrink-0">UT</div>
+            <div>
+              <p class="text-sm font-bold text-[#042f49]">Utin Tria Oktari Ramadhani</p>
+              <span class="inline-block text-xs font-semibold text-[#d94832] mt-0.5">Team Leader</span>
+            </div>
+          </div>
+
+          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">AP</div>
+            <div>
+              <p class="text-sm font-bold text-[#042f49]">Ariel Pratama</p>
+              <span class="text-xs text-slate-600">Backend & Database</span>
+            </div>
+          </div>
+
+          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">CD</div>
+            <div>
+              <p class="text-sm font-bold text-[#042f49]">Cinta Dela Puspita</p>
+              <span class="text-xs text-slate-600">UI/UX & Speech API</span>
+            </div>
+          </div>
+
+          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">RP</div>
+            <div>
+              <p class="text-sm font-bold text-[#042f49]">Rahmadyah Puspitaloka</p>
+              <span class="text-xs text-slate-600">BISINDO Curation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-sky-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#006494] mb-2">Referensi Ilmiah (Source Acknowledgments)</h4>
+          <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
+            <li>Yohans, J. A., Suka Arjawa, I. G. P. B., &amp; Punia, I. N. (2019). Bahasa Isyarat Indonesia dalam proses interaksi sosial Tuli dan masyarakat dengar di Kota Denpasar. <em>Jurnal Ilmiah Sosiologi: Sorot</em>, 1(2).</li>
+            <li>Ratih, D. (2020). Evaluasi pelatihan BISINDO di Program Studi Pendidikan Khusus. <em>Pedagogia: Jurnal Ilmu Pendidikan</em>, 18(1), 13-25.</li>
+            <li>Putri, H. M., Fadlisyah, &amp; Fuadi, W. (2022). Pendeteksian Bahasa Isyarat Indonesia secara real-time menggunakan Long Short-Term Memory (LSTM). <em>Jurnal Teknologi Terapan dan Sains</em>, 3(1).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Preview for Dictionary Item -->
+  <div id="signModal" class="hidden fixed inset-0 z-50 bg-[#021e3a]/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeSignModal()">
+    <div class="ocean-card rounded-3xl max-w-md w-full border overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-sky-100">
+        <div>
+          <span id="modalCategoryBadge" class="hc-subpanel text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3]">Kategori</span>
+          <h3 id="modalWordTitle" class="text-lg font-extrabold text-[#042f49] mt-1">TUGAS (Assignment)</h3>
+        </div>
+        <button onclick="closeSignModal()" class="hc-btn-secondary w-9 h-9 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#006494] flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="modalCanvasContainer" class="rounded-2xl gif-stage-bg border border-[#bfe3f7] overflow-hidden relative"></div>
+
+        <div class="hc-subpanel space-y-2.5 bg-[#f0f9ff] p-3.5 rounded-2xl border border-[#bfe3f7] text-xs sm:text-sm">
+          <div>
+            <span class="font-bold text-[#042f49] block">Cara Peragaan (Gerakan Tangan):</span>
+            <p id="modalHandDesc" class="text-slate-700 mt-0.5"></p>
+          </div>
+          <div class="pt-2 border-t border-sky-200/70">
+            <span class="font-bold text-[#042f49] block">Ekspresi Wajah (Isyarat Non-Manual):</span>
+            <p id="modalFaceDesc" class="text-slate-700 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button id="modalLearnBtn" onclick="toggleLearnedFromModal()"
+            class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
+          </button>
+          <button onclick="useWordInCompanionFromModal()"
+            class="py-2.5 px-4 rounded-xl bg-[#f46049] hover:bg-[#d94832] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Pakai</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 bg-white/95 border-t border-[#bae6fd] py-4 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+      <p class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#f46049]"></span>
+        <span><strong class="text-[#042f49]">SeeSign</strong> • GIF Companion for Speech-to-Text and BISINDO Sign Language</span>
+      </p>
+      <p>Dikembangkan oleh <strong class="text-[#006494]">Tim CoralX</strong> (Universitas Tanjungpura — GDGoC ITB)</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. RELATIONAL DATABASE: 30 BISINDO STUDY-GROUP VOCABULARY ITEMS
+    // =========================================================================
+    const BISINDO_DB = [
+      {
+        id: 'tugas',
+        word: 'Tugas',
+        english: 'Assignment',
+        category: 'Contoh Abstrak',
+        aliases: ['tugas', 'tugasku', 'tugasnya', 'pr', 'pekerjaan', 'ngerjain', 'kerjain'],
+        handDesc: 'Telapak tangan kiri terbuka menghadap atas seperti kertas, ujung jari tangan kanan mengetuk & menulis di atasnya.',
+        faceDesc: 'Tatapan fokus ke arah telapak tangan dengan anggukan ringan.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'write_palm'
+      },
+      {
+        id: 'jam',
+        word: 'Jam',
+        english: 'Time / Hour',
+        category: 'Contoh Abstrak',
+        aliases: ['jam', 'pukul', 'waktu'],
+        handDesc: 'Jari telunjuk kanan mengetuk-ngetuk pergelangan tangan kiri (posisi jam tangan) sebanyak dua kali.',
+        faceDesc: 'Ekspresi informatif atau bertanya menyesuaikan konteks waktu.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'tap_wrist'
+      },
+      {
+        id: 'berapa',
+        word: 'Berapa',
+        english: 'How many / What',
+        category: 'Contoh Abstrak',
+        aliases: ['berapa', 'brp', 'jumlah'],
+        handDesc: 'Telapak tangan kanan terbuka menghadap atas, jari-jari digerakkan bergantian seperti menghitung cepat.',
+        faceDesc: 'Alis sedikit berkerut dan kepala sedikit miring (ekspresi kata tanya BISINDO).',
+        brow: 'furrowed',
+        mouth: 'o',
+        motion: 'count_fingers'
+      },
+      {
+        id: 'halo',
+        word: 'Halo',
+        english: 'Hello',
+        category: 'Interaksi & Respon',
+        aliases: ['halo', 'hai', 'hei', 'assalamualaikum', 'selamat'],
+        handDesc: 'Tangan kanan terbuka di samping dahi/pelipis, melambai ramah ke samping luar.',
+        faceDesc: 'Senyum hangat dan kontak mata terbuka untuk menyapa.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'wave_hello'
+      },
+      {
+        id: 'nama',
+        word: 'Nama',
+        english: 'Name',
+        category: 'Interaksi & Respon',
+        aliases: ['nama', 'namaku', 'namamu', 'namanya', 'panggil'],
+        handDesc: 'Jari telunjuk dan tengah kanan mengetuk menyilang di atas jari telunjuk dan tengah kiri.',
+        faceDesc: 'Senyum sopan dengan kontak mata ke lawan bicara.',
+        brow: 'neutral',
+        mouth: 'smile',
+        motion: 'tap_fingers_cross'
+      },
+      {
+        id: 'kelompok',
+        word: 'Kelompok',
+        english: 'Group',
+        category: 'Akademik & Tugas',
+        aliases: ['kelompok', 'sekelompok', 'tim', 'grup', 'bersama'],
+        handDesc: 'Kedua tangan melengkung (bentuk C) bergerak melingkar dari luar menyatu ke depan dada.',
+        faceDesc: 'Ekspresi inklusif dan kooperatif.',
+        brow: 'neutral',
+        mouth: 'smile',
+        motion: 'circle_together'
+      },
+      {
+        id: 'diskusi',
+        word: 'Diskusi',
+        english: 'Discussion',
+        category: 'Akademik & Tugas',
+        aliases: ['diskusi', 'berdiskusi', 'ngobrol', 'bahas', 'membahas', 'rapat'],
+        handDesc: 'Kedua jari telunjuk menunjuk ke atas dan bergerak maju-mundur bergantian seperti saling bertukar pendapat.',
+        faceDesc: 'Ekspresi antusias dan memperhatikan lawan bicara.',
+        brow: 'raised',
+        mouth: 'open',
+        motion: 'alternate_index'
+      },
+      {
+        id: 'belajar',
+        word: 'Belajar',
+        english: 'Study',
+        category: 'Akademik & Tugas',
+        aliases: ['belajar', 'mempelajari', 'pelajari', 'studi'],
+        handDesc: 'Jari-jari tangan kanan menguncup dari telapak tangan kiri (buku) lalu diangkat menuju dahi.',
+        faceDesc: 'Tatapan fokus menyerap informasi.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'palm_to_forehead'
+      },
+      {
+        id: 'kampus',
+        word: 'Kampus',
+        english: 'Campus',
+        category: 'Waktu & Tempat',
+        aliases: ['kampus', 'universitas', 'institut', 'itb', 'untan', 'fakultas'],
+        handDesc: 'Tangan kanan membentuk isyarat huruf K, digerakkan melengkung membentuk area gedung di depan.',
+        faceDesc: 'Ekspresi netral-terbuka.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'arc_campus'
+      },
+      {
+        id: 'kelas',
+        word: 'Kelas',
+        english: 'Class',
+        category: 'Waktu & Tempat',
+        aliases: ['kelas', 'ruang', 'ruangan', 'kuliah'],
+        handDesc: 'Kedua tangan membentuk huruf C di depan dada, berputar melingkar membentuk ruang kelas.',
+        faceDesc: 'Ekspresi netral informatif.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'circle_class'
+      },
+      {
+        id: 'dosen',
+        word: 'Dosen',
+        english: 'Lecturer',
+        category: 'Akademik & Tugas',
+        aliases: ['dosen', 'pengajar', 'guru', 'profesor', 'asisten'],
+        handDesc: 'Tangan terbuka bergerak dari pelipis ke depan dengan sikap hormat.',
+        faceDesc: 'Ekspresi sopan dan menghormati.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'lecturer_salute'
+      },
+      {
+        id: 'presentasi',
+        word: 'Presentasi',
+        english: 'Presentation',
+        category: 'Akademik & Tugas',
+        aliases: ['presentasi', 'mempresentasikan', 'tampil', 'slide', 'paparan'],
+        handDesc: 'Kedua telapak tangan terbuka didorong maju ke depan mengarah ke audiens.',
+        faceDesc: 'Ekspresi percaya diri dan komunikatif.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'present_forward'
+      },
+      {
+        id: 'deadline',
+        word: 'Deadline',
+        english: 'Batas Waktu',
+        category: 'Waktu & Tempat',
+        aliases: ['deadline', 'batas', 'tenggat', 'terakhir', 'kumpul', 'dikumpulkan'],
+        handDesc: 'Telapak tangan kanan bergerak maju dan berhenti tegas menabrak telapak tangan kiri yang tegak.',
+        faceDesc: 'Alis sedikit naik menegaskan batas akhir.',
+        brow: 'raised',
+        mouth: 'neutral',
+        motion: 'stop_wall'
+      },
+      {
+        id: 'besok',
+        word: 'Besok',
+        english: 'Tomorrow',
+        category: 'Waktu & Tempat',
+        aliases: ['besok', 'bsk', 'esok', 'lusa'],
+        handDesc: 'Ibu jari/jari telunjuk kanan menyentuh pipi lalu diayunkan melengkung ke arah depan.',
+        faceDesc: 'Pandangan mengarah sedikit ke depan.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'cheek_forward'
+      },
+      {
+        id: 'hari_ini',
+        word: 'Hari Ini',
+        english: 'Today',
+        category: 'Waktu & Tempat',
+        aliases: ['hari ini', 'sekarang', 'skrg', 'saat ini', 'kini'],
+        handDesc: 'Kedua telapak tangan terbuka menghadap atas/depan, diturunkan perlahan di depan tubuh.',
+        faceDesc: 'Anggukan kecil menegaskan waktu saat ini.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'press_now'
+      },
+      {
+        id: 'kapan',
+        word: 'Kapan',
+        english: 'When',
+        category: 'Kata Tanya',
+        aliases: ['kapan', 'kapankah', 'bilamana'],
+        handDesc: 'Jari telunjuk kanan memutar kecil di depan lalu menunjuk telapak kiri.',
+        faceDesc: 'Alis berkerut dan bahu sedikit terangkat menandakan kalimat tanya.',
+        brow: 'furrowed',
+        mouth: 'o',
+        motion: 'question_when'
+      },
+      {
+        id: 'di_mana',
+        word: 'Di Mana',
+        english: 'Where',
+        category: 'Kata Tanya',
+        aliases: ['di mana', 'dimana', 'mana', 'kemana', 'tempat'],
+        handDesc: 'Jari telunjuk kanan tegak dan digoyangkan ke kiri dan ke kanan secara cepat.',
+        faceDesc: 'Alis berkerut dengan pandangan mencari lokasi.',
+        brow: 'furrowed',
+        mouth: 'o',
+        motion: 'wave_where'
+      },
+      {
+        id: 'siapa',
+        word: 'Siapa',
+        english: 'Who',
+        category: 'Kata Tanya',
+        aliases: ['siapa', 'siapakah', 'orangnya'],
+        handDesc: 'Jari telunjuk kanan melingkar kecil di dekat dagu/bibir.',
+        faceDesc: 'Alis berkerut dan tatapan bertanya kepada lawan bicara.',
+        brow: 'furrowed',
+        mouth: 'o',
+        motion: 'circle_chin'
+      },
+      {
+        id: 'apa',
+        word: 'Apa',
+        english: 'What',
+        category: 'Kata Tanya',
+        aliases: ['apa', 'apakah', 'kenapa', 'mengapa'],
+        handDesc: 'Kedua telapak tangan terbuka diputar menghadap ke atas secara bersamaan.',
+        faceDesc: 'Alis berkerut dan kedua bahu sedikit terangkat.',
+        brow: 'furrowed',
+        mouth: 'open',
+        motion: 'palms_up_what'
+      },
+      {
+        id: 'bagaimana',
+        word: 'Bagaimana',
+        english: 'How',
+        category: 'Kata Tanya',
+        aliases: ['bagaimana', 'gimana', 'cara', 'caranya'],
+        handDesc: 'Kedua punggung tangan saling bersentuhan lalu diputar terbuka menghadap ke atas.',
+        faceDesc: 'Alis berkerut menanyakan proses atau cara.',
+        brow: 'furrowed',
+        mouth: 'o',
+        motion: 'rotate_how'
+      },
+      {
+        id: 'setuju',
+        word: 'Setuju',
+        english: 'Agree',
+        category: 'Interaksi & Respon',
+        aliases: ['setuju', 'oke', 'ok', 'baik', 'siap', 'iya', 'ya', 'sepakat'],
+        handDesc: 'Tangan kanan mengepal dengan ibu jari teracung mengangguk mantap ke bawah.',
+        faceDesc: 'Anggukan kepala yang jelas disertai senyum.',
+        brow: 'neutral',
+        mouth: 'smile',
+        motion: 'nod_agree'
+      },
+      {
+        id: 'tidak',
+        word: 'Tidak',
+        english: 'No / Not',
+        category: 'Interaksi & Respon',
+        aliases: ['tidak', 'nggak', 'enggak', 'gak', 'bukan', 'belum', 'jangan'],
+        handDesc: 'Telapak tangan kanan digerakkan ke kiri dan ke kanan menolak.',
+        faceDesc: 'Gelengan kepala ringan dengan alis sedikit berkerut.',
+        brow: 'furrowed',
+        mouth: 'neutral',
+        motion: 'shake_no'
+      },
+      {
+        id: 'bisa',
+        word: 'Bisa',
+        english: 'Can / Able',
+        category: 'Interaksi & Respon',
+        aliases: ['bisa', 'dapat', 'mampu', 'sanggup', 'boleh'],
+        handDesc: 'Kedua tangan mengepal di depan dada lalu dihentakkan turun bersamaan.',
+        faceDesc: 'Anggukan yakin dan ekspresi optimis.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'fists_can'
+      },
+      {
+        id: 'bantu',
+        word: 'Bantu',
+        english: 'Help',
+        category: 'Interaksi & Respon',
+        aliases: ['bantu', 'bantuan', 'tolong', 'membantu', 'dibantu'],
+        handDesc: 'Telapak tangan kiri terbuka menopang kepalan tangan kanan dan mengangkatnya ke atas.',
+        faceDesc: 'Ekspresi peduli dan siap menolong.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'lift_help'
+      },
+      {
+        id: 'baca',
+        word: 'Baca',
+        english: 'Read',
+        category: 'Akademik & Tugas',
+        aliases: ['baca', 'membaca', 'bacakan', 'referensi', 'jurnal'],
+        handDesc: 'Jari telunjuk dan tengah kanan mengarah ke telapak tangan kiri dan bergerak turun seperti membaca baris teks.',
+        faceDesc: 'Tatapan mata mengikuti arah jari membaca.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'scan_read'
+      },
+      {
+        id: 'tulis',
+        word: 'Tulis',
+        english: 'Write',
+        category: 'Akademik & Tugas',
+        aliases: ['tulis', 'menulis', 'catat', 'mencatat', 'catatan', 'ketik'],
+        handDesc: 'Ibu jari dan telunjuk kanan menjepit seperti memegang pena dan menulis di atas telapak tangan kiri.',
+        faceDesc: 'Fokus melihat ke telapak tangan.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'pinch_write'
+      },
+      {
+        id: 'laptop',
+        word: 'Laptop',
+        english: 'Laptop',
+        category: 'Akademik & Tugas',
+        aliases: ['laptop', 'komputer', 'pc', 'file', 'dokumen'],
+        handDesc: 'Kedua telapak tangan merapat lalu tangan kanan diangkat membuka ke atas seperti layar laptop.',
+        faceDesc: 'Ekspresi netral.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'open_laptop'
+      },
+      {
+        id: 'perpustakaan',
+        word: 'Perpustakaan',
+        english: 'Library',
+        category: 'Waktu & Tempat',
+        aliases: ['perpustakaan', 'perpus', 'buku', 'rak'],
+        handDesc: 'Tangan kanan membentuk huruf L/P bergerak melingkar menggambarkan deretan rak buku.',
+        faceDesc: 'Ekspresi tenang dan informatif.',
+        brow: 'neutral',
+        mouth: 'neutral',
+        motion: 'library_circle'
+      },
+      {
+        id: 'selesai',
+        word: 'Selesai',
+        english: 'Finished / Done',
+        category: 'Interaksi & Respon',
+        aliases: ['selesai', 'beres', 'kelar', 'sudah', 'tamat'],
+        handDesc: 'Kedua telapak tangan terbuka menghadap ke dalam lalu dibalik cepat menghadap ke luar.',
+        faceDesc: 'Ekspresi lega dan senyum puas.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'flip_done'
+      },
+      {
+        id: 'terima_kasih',
+        word: 'Terima Kasih',
+        english: 'Thank You',
+        category: 'Interaksi & Respon',
+        aliases: ['terima kasih', 'terimakasih', 'makasih', 'thanks', 'syukur'],
+        handDesc: 'Ujung jari tangan kanan menyentuh dagu lalu digerakkan maju ke arah lawan bicara.',
+        faceDesc: 'Senyum tulus disertai anggukan ringan.',
+        brow: 'raised',
+        mouth: 'smile',
+        motion: 'chin_thankyou'
+      }
+    ];
+
+    const QUICK_KEYWORDS = [
+      'tugas', 'jam', 'berapa', 'kelompok', 'diskusi', 'kapan',
+      'di_mana', 'setuju', 'bantu', 'selesai', 'halo', 'terima_kasih'
+    ];
+
+    const CATEGORIES = [
+      'Semua (30)',
+      'Contoh Abstrak',
+      'Kata Tanya',
+      'Akademik & Tugas',
+      'Waktu & Tempat',
+      'Interaksi & Respon'
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      currentTab: 'companion',
+      transcript: 'Mau ngerjain tugas jam berapa?',
+      matchedSigns: [],
+      learnedIds: new Set(JSON.parse(localStorage.getItem('seesign_learned_ids') || '[]')),
+      playbackSpeed: 1.0,
+      isSequencePlaying: false,
+      sequenceIndex: 0,
+      sequenceTimer: null,
+      selectedCategory: 'Semua (30)',
+      activeModalSignId: null,
+      isListening: false,
+      recognition: null,
+      fontScale: localStorage.getItem('seesign_font_scale') || 'normal',
+      highContrast: localStorage.getItem('seesign_high_contrast') === 'true'
+    };
+
+    // =========================================================================
+    // 3. ACCESSIBILITY CONTROLS (GLOBAL FONT SCALE & HIGH CONTRAST)
+    // =========================================================================
+    function setFontScale(scale) {
+      state.fontScale = scale;
+      localStorage.setItem('seesign_font_scale', scale);
+
+      const rootEl = document.documentElement;
+      rootEl.classList.remove('font-scale-lg', 'font-scale-xl');
+      if (scale === 'lg') rootEl.classList.add('font-scale-lg');
+      if (scale === 'xl') rootEl.classList.add('font-scale-xl');
+
+      ['normal', 'lg', 'xl'].forEach(key => {
+        const btn = document.getElementById(`font-btn-${key}`);
+        if (!btn) return;
+        const isActive = key === scale;
+        if (isActive) {
+          btn.className = 'px-2.5 py-1 rounded-xl font-bold bg-[#006494] text-white shadow-2xs transition-colors ' +
+            (key === 'normal' ? 'text-xs' : key === 'lg' ? 'text-sm' : 'text-base');
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-xl font-bold text-[#042f49] hover:bg-sky-100 transition-colors ' +
+            (key === 'normal' ? 'text-xs' : key === 'lg' ? 'text-sm' : 'text-base');
+        }
+      });
+    }
+
+    function toggleHighContrast() {
+      state.highContrast = !state.highContrast;
+      localStorage.setItem('seesign_high_contrast', state.highContrast);
+      applyHighContrastUI();
+    }
+
+    function applyHighContrastUI() {
+      const btn = document.getElementById('contrastBtn');
+      const label = document.getElementById('contrastBtnLabel');
+      if (state.highContrast) {
+        document.body.classList.add('high-contrast');
+        if (btn) {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#006494] text-white border border-[#38bdf8] shadow-2xs transition-colors';
+        }
+        if (label) label.textContent = 'Kontras: Aktif';
+      } else {
+        document.body.classList.remove('high-contrast');
+        if (btn) {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold text-[#042f49] hover:bg-sky-100 transition-colors';
+        }
+        if (label) label.textContent = 'Kontras';
+      }
+    }
+
+    // =========================================================================
+    // 4. RELATIONAL KEYWORD MATCHING ENGINE
+    // =========================================================================
+    function analyzeText(rawText) {
+      const startTime = performance.now();
+      const text = (rawText || '').trim();
+      state.transcript = text;
+
+      if (!text) {
+        state.matchedSigns = [];
+        stopSequenceMode();
+        renderTranscriptAndSigns(0);
+        return;
+      }
+
+      const lowerText = text.toLowerCase();
+      const foundMap = new Map();
+
+      BISINDO_DB.forEach(item => {
+        let earliestPos = Infinity;
+        let matchedAlias = '';
+
+        item.aliases.forEach(alias => {
+          const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i');
+          const match = regex.exec(lowerText);
+          if (match) {
+            const actualIndex = match.index + (match[1] ? match[1].length : 0);
+            if (actualIndex < earliestPos) {
+              earliestPos = actualIndex;
+              matchedAlias = alias;
+            }
+          }
+        });
+
+        if (earliestPos !== Infinity) {
+          foundMap.set(item.id, {
+            sign: item,
+            position: earliestPos,
+            matchedAlias
+          });
+        }
+      });
+
+      const sortedMatches = Array.from(foundMap.values())
+        .sort((a, b) => a.position - b.position)
+        .map(entry => entry.sign);
+
+      state.matchedSigns = sortedMatches;
+      const elapsedSec = Math.max(0.01, ((performance.now() - startTime) / 1000)).toFixed(2);
+
+      stopSequenceMode();
+      renderTranscriptAndSigns(elapsedSec);
+    }
+
+    // =========================================================================
+    // 5. SVG ANIMATED GIF COMPANION RENDERER (BAJU POLOS TANPA HIASAN LEHER)
+    // =========================================================================
+    function buildSignAvatarSVG(sign, uniqueId, isLarge = false) {
+      const sizeClass = isLarge ? 'h-56 sm:h-64' : 'h-44';
+      const browLeftPath = sign.brow === 'furrowed'
+        ? 'M 86 44 Q 92 48 96 47'
+        : sign.brow === 'raised'
+          ? 'M 86 42 Q 91 39 96 42'
+          : 'M 86 44 Q 91 42 96 44';
+      const browRightPath = sign.brow === 'furrowed'
+        ? 'M 114 44 Q 108 48 104 47'
+        : sign.brow === 'raised'
+          ? 'M 114 42 Q 109 39 104 42'
+          : 'M 114 44 Q 109 42 104 44';
+
+      const mouthMarkup = sign.mouth === 'smile'
+        ? '<path d="M 94 64 Q 100 69 106 64" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />'
+        : sign.mouth === 'o'
+          ? '<ellipse cx="100" cy="65" rx="3.2" ry="4" fill="#0F172A" />'
+          : sign.mouth === 'open'
+            ? '<path d="M 95 63 Q 100 68 105 63 Z" fill="#0F172A" />'
+            : '<line x1="95" y1="65" x2="105" y2="65" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />';
+
+      return `
+        <div class="relative w-full ${sizeClass} flex items-center justify-center select-none overflow-hidden" data-sign-motion="${sign.motion}" data-avatar-id="${uniqueId}">
+          <div class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#022c43]/90 text-[#38bdf8] text-[10px] font-bold tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#ff7b5c] animate-ping"></span>
+            <span>GIF • LOOP</span>
+          </div>
+
+          <div class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-white/95 border border-[#fecdd3] !text-[#d94832] text-[10px] font-semibold">
+            ${sign.brow === 'furrowed' ? 'Ekspresi Tanya' : sign.mouth === 'smile' ? 'Ekspresi Ramah' : 'Fokus Visual'}
+          </div>
+
+          <svg viewBox="0 0 200 175" class="w-full h-full max-w-[240px]">
+            <defs>
+              <linearGradient id="shirtGrad-${uniqueId}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#005f8d" />
+                <stop offset="100%" stop-color="#0096c7" />
+              </linearGradient>
+              <marker id="arrowHead-${uniqueId}" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#f46049" />
+              </marker>
+            </defs>
+
+            <!-- Lingkaran Cahaya Laguna -->
+            <circle cx="100" cy="96" r="68" fill="#cdebfb" opacity="0.6" />
+
+            <!-- Gelembung Laut Kecil -->
+            <circle cx="34" cy="54" r="3" fill="#38bdf8" opacity="0.45" />
+            <circle cx="28" cy="70" r="2" fill="#f46049" opacity="0.4" />
+            <circle cx="168" cy="48" r="3.2" fill="#38bdf8" opacity="0.45" />
+
+            <!-- Siluet Terumbu Karang Kiri & Kanan di Dasar Panggung -->
+            <g opacity="0.72">
+              <path d="M26,166 L26,142 Q26,132 16,125 M26,148 Q36,139 40,128 M26,137 Q19,132 13,134"
+                    fill="none" stroke="#f46049" stroke-width="4.2" stroke-linecap="round" />
+              <path d="M46,166 Q42,152 47,140 Q51,130 45,120"
+                    fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" />
+
+              <path d="M174,166 C158,150 156,128 174,116 C192,128 190,150 174,166 Z" fill="#ff8a75" opacity="0.75" />
+              <path d="M174,166 L174,120 M174,150 L164,136 M174,150 L184,136"
+                    fill="none" stroke="#fff1ee" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M154,166 Q158,150 152,138"
+                    fill="none" stroke="#14b8a6" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Pasir & Dasar Laut -->
+            <ellipse cx="100" cy="167" rx="86" ry="5.5" fill="#7dd3fc" opacity="0.6" />
+
+            <!-- Baju Karakter Polos (Tanpa Hiasan Kerah/Dada agar Gerakan Tangan Jelas) -->
+            <path d="M 56 165 C 56 122, 68 102, 100 102 C 132 102, 144 122, 144 165 Z" fill="url(#shirtGrad-${uniqueId})" />
+
+            <rect x="91" y="78" width="18" height="26" rx="8" fill="#FDBA74" />
+
+            <g class="anim-head" transform="translate(0, 0)">
+              <path d="M 75 50 C 75 24, 125 24, 125 50 L 125 60 L 75 60 Z" fill="#042f49" />
+              <circle cx="76" cy="54" r="4.5" fill="#FB923C" />
+              <circle cx="124" cy="54" r="4.5" fill="#FB923C" />
+              <rect x="78" y="30" width="44" height="48" rx="21" fill="#FED7AA" stroke="#FDBA74" stroke-width="1.5" />
+              <path d="M 77 44 C 82 26, 118 26, 123 44 C 115 35, 92 35, 77 44 Z" fill="#042f49" />
+              <path d="${browLeftPath}" fill="none" stroke="#042f49" stroke-width="2.2" stroke-linecap="round" />
+              <path d="${browRightPath}" fill="none" stroke="#042f49" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="91" cy="52" r="2.6" fill="#042f49" />
+              <circle cx="109" cy="52" r="2.6" fill="#042f49" />
+              <circle cx="85" cy="59" r="3" fill="#FDA4AF" opacity="0.45" />
+              <circle cx="115" cy="59" r="3" fill="#FDA4AF" opacity="0.45" />
+              ${mouthMarkup}
+            </g>
+
+            <!-- Panah Lintasan Gerakan -->
+            <g class="anim-arrows" opacity="0.92">
+              <path class="motion-arc-1" d="M 65 110 Q 100 95 135 110" fill="none" stroke="#f46049" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowHead-${uniqueId})" />
+            </g>
+
+            <g class="anim-left-arm">
+              <path class="left-forearm" d="M 136 116 Q 152 136 126 138" fill="none" stroke="#005f8d" stroke-width="13" stroke-linecap="round" />
+              <g class="left-hand" transform="translate(122, 136)">
+                <rect x="-10" y="-9" width="20" height="18" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.5" />
+                <line x1="-5" y1="-9" x2="-5" y2="-15" stroke="#FED7AA" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="0" y1="-9" x2="0" y2="-16" stroke="#FED7AA" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="5" y1="-9" x2="5" y2="-15" stroke="#FED7AA" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <g class="anim-right-arm">
+              <path class="right-forearm" d="M 64 116 Q 48 136 78 132" fill="none" stroke="#005f8d" stroke-width="13" stroke-linecap="round" />
+              <g class="right-hand" transform="translate(80, 130)">
+                <rect x="-10" y="-9" width="20" height="18" rx="7" fill="#FED7AA" stroke="#EA580C" stroke-width="1.6" />
+                <line class="r-finger-1" x1="-5" y1="-9" x2="-5" y2="-16" stroke="#FED7AA" stroke-width="3.4" stroke-linecap="round" />
+                <line class="r-finger-2" x1="0" y1="-9" x2="0" y2="-17" stroke="#FED7AA" stroke-width="3.4" stroke-linecap="round" />
+                <line class="r-finger-3" x1="5" y1="-9" x2="5" y2="-15" stroke="#FED7AA" stroke-width="3.4" stroke-linecap="round" />
+                <line class="r-thumb" x1="10" y1="0" x2="15" y2="-3" stroke="#FED7AA" stroke-width="3.4" stroke-linecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    let animStartTimestamp = null;
+    function animateAllSignAvatars(timestamp) {
+      if (!animStartTimestamp) animStartTimestamp = timestamp;
+      const elapsedSec = ((timestamp - animStartTimestamp) / 1000) * state.playbackSpeed;
+      const phase = (elapsedSec % 1.8) / 1.8;
+      const wave = Math.sin(phase * Math.PI * 2);
+      const bounce = Math.abs(Math.sin(phase * Math.PI * 2));
+
+      const containers = document.querySelectorAll('[data-sign-motion]');
+      containers.forEach(container => {
+        const motion = container.getAttribute('data-sign-motion');
+        const head = container.querySelector('.anim-head');
+        const rHand = container.querySelector('.right-hand');
+        const lHand = container.querySelector('.left-hand');
+        const rArm = container.querySelector('.right-forearm');
+        const lArm = container.querySelector('.left-forearm');
+        const arc = container.querySelector('.motion-arc-1');
+
+        if (!rHand || !lHand) return;
+
+        let rx = 80, ry = 130, rRot = 0;
+        let lx = 122, ly = 136, lRot = 0;
+        let headX = 0, headY = 0, headRot = 0;
+        let arcPath = 'M 65 110 Q 100 95 135 110';
+
+        switch (motion) {
+          case 'write_palm':
+            lx = 112; ly = 138; lRot = -15;
+            rx = 104 + wave * 6; ry = 123 - bounce * 7; rRot = 15 + wave * 10;
+            headY = bounce * 1.5;
+            arcPath = 'M 94 112 L 116 112';
+            break;
+          case 'tap_wrist':
+            lx = 114; ly = 136; lRot = -25;
+            rx = 105; ry = 122 - bounce * 10; rRot = 25;
+            arcPath = 'M 105 104 L 105 118';
+            break;
+          case 'count_fingers':
+            lx = 136; ly = 148;
+            rx = 96 + wave * 8; ry = 122 - bounce * 5; rRot = wave * 18;
+            headRot = -3 + wave * 2;
+            arcPath = 'M 80 105 Q 98 96 116 105';
+            break;
+          case 'wave_hello':
+            lx = 136; ly = 148;
+            rx = 58 + wave * 11; ry = 76; rRot = -20 + wave * 28;
+            headRot = wave * 3;
+            arcPath = 'M 44 62 Q 60 52 76 62';
+            break;
+          case 'tap_fingers_cross':
+            lx = 110; ly = 132; lRot = -20;
+            rx = 94; ry = 122 - bounce * 9; rRot = 25;
+            arcPath = 'M 94 106 L 94 118';
+            break;
+          case 'circle_together':
+            rx = 74 + Math.cos(phase * Math.PI * 2) * 12;
+            ry = 126 + Math.sin(phase * Math.PI * 2) * 8;
+            lx = 126 - Math.cos(phase * Math.PI * 2) * 12;
+            ly = 126 + Math.sin(phase * Math.PI * 2) * 8;
+            arcPath = 'M 68 118 Q 100 102 132 118';
+            break;
+          case 'alternate_index':
+            rx = 82; ry = 122 + wave * 10;
+            lx = 118; ly = 122 - wave * 10;
+            headRot = wave * 2.5;
+            arcPath = 'M 82 104 L 82 124';
+            break;
+          case 'palm_to_forehead':
+            lx = 114; ly = 140;
+            rx = 96 - bounce * 16; ry = 132 - bounce * 56; rRot = -15;
+            arcPath = 'M 102 125 Q 82 100 84 74';
+            break;
+          case 'arc_campus':
+          case 'circle_class':
+            rx = 78 + Math.cos(phase * Math.PI * 2) * 14;
+            ry = 120 + Math.sin(phase * Math.PI * 2) * 7;
+            lx = 122 - Math.cos(phase * Math.PI * 2) * 14;
+            ly = 120 + Math.sin(phase * Math.PI * 2) * 7;
+            arcPath = 'M 64 112 Q 100 96 136 112';
+            break;
+          case 'lecturer_salute':
+            lx = 136; ly = 148;
+            rx = 74 - bounce * 10; ry = 76 + bounce * 6; rRot = -15;
+            arcPath = 'M 78 72 L 58 80';
+            break;
+          case 'present_forward':
+            rx = 76 - bounce * 8; ry = 124 - bounce * 6; rRot = -12;
+            lx = 124 + bounce * 8; ly = 124 - bounce * 6; lRot = 12;
+            arcPath = 'M 68 112 L 54 104';
+            break;
+          case 'stop_wall':
+            lx = 118; ly = 124; lRot = 0;
+            rx = 72 + bounce * 26; ry = 124; rRot = 0;
+            arcPath = 'M 68 110 L 104 110';
+            break;
+          case 'cheek_forward':
+            lx = 136; ly = 148;
+            rx = 74 - bounce * 16; ry = 72 + bounce * 12; rRot = -20;
+            arcPath = 'M 76 70 Q 60 76 54 88';
+            break;
+          case 'press_now':
+            rx = 80; ry = 122 + bounce * 12;
+            lx = 120; ly = 122 + bounce * 12;
+            headY = bounce * 2;
+            arcPath = 'M 80 112 L 80 132';
+            break;
+          case 'question_when':
+            lx = 114; ly = 136;
+            rx = 88 + Math.cos(phase * Math.PI * 2) * 8;
+            ry = 116 + Math.sin(phase * Math.PI * 2) * 8;
+            headRot = -3 + wave * 2;
+            arcPath = 'M 78 106 Q 92 96 102 110';
+            break;
+          case 'wave_where':
+            lx = 136; ly = 148;
+            rx = 82 + wave * 14; ry = 116; rRot = wave * 22;
+            headRot = wave * 3;
+            arcPath = 'M 66 102 L 102 102';
+            break;
+          case 'circle_chin':
+            lx = 136; ly = 148;
+            rx = 92 + Math.cos(phase * Math.PI * 2) * 6;
+            ry = 86 + Math.sin(phase * Math.PI * 2) * 6;
+            headRot = -2;
+            arcPath = 'M 84 78 Q 96 72 104 82';
+            break;
+          case 'palms_up_what':
+          case 'rotate_how':
+            rx = 76; ry = 126; rRot = wave * 25;
+            lx = 124; ly = 126; lRot = -wave * 25;
+            headRot = wave * 2;
+            arcPath = 'M 62 114 Q 76 104 90 114';
+            break;
+          case 'nod_agree':
+            lx = 136; ly = 148;
+            rx = 88; ry = 114 + bounce * 14; rRot = bounce * 18;
+            headY = bounce * 3.5;
+            arcPath = 'M 88 102 L 88 126';
+            break;
+          case 'shake_no':
+            lx = 136; ly = 148;
+            rx = 88 + wave * 15; ry = 116; rRot = wave * 20;
+            headX = -wave * 3;
+            arcPath = 'M 70 102 L 108 102';
+            break;
+          case 'fists_can':
+            rx = 82; ry = 116 + bounce * 14;
+            lx = 118; ly = 116 + bounce * 14;
+            headY = bounce * 3;
+            arcPath = 'M 82 104 L 82 126';
+            break;
+          case 'lift_help':
+            lx = 104; ly = 134 - bounce * 12;
+            rx = 98; ry = 120 - bounce * 12;
+            arcPath = 'M 100 132 L 100 110';
+            break;
+          case 'scan_read':
+            lx = 112; ly = 136; lRot = -15;
+            rx = 102; ry = 116 + bounce * 14;
+            headY = bounce * 2;
+            arcPath = 'M 102 108 L 102 128';
+            break;
+          case 'pinch_write':
+            lx = 112; ly = 138; lRot = -15;
+            rx = 100 + wave * 9; ry = 124; rRot = 12;
+            arcPath = 'M 90 112 L 114 112';
+            break;
+          case 'open_laptop':
+            lx = 106; ly = 136;
+            rx = 96; ry = 132 - bounce * 16; rRot = -bounce * 35;
+            arcPath = 'M 96 130 Q 86 116 96 106';
+            break;
+          case 'library_circle':
+            lx = 136; ly = 148;
+            rx = 84 + Math.cos(phase * Math.PI * 2) * 14;
+            ry = 118 + Math.sin(phase * Math.PI * 2) * 8;
+            arcPath = 'M 68 110 Q 86 96 104 110';
+            break;
+          case 'flip_done':
+            rx = 78 - bounce * 8; ry = 124; rRot = -wave * 30;
+            lx = 122 + bounce * 8; ly = 124; lRot = wave * 30;
+            arcPath = 'M 64 110 L 86 110';
+            break;
+          case 'chin_thankyou':
+            lx = 136; ly = 148;
+            rx = 94 - bounce * 14; ry = 76 + bounce * 24; rRot = -15;
+            headY = bounce * 2.5;
+            arcPath = 'M 94 74 Q 82 88 76 104';
+            break;
+        }
+
+        if (head) {
+          head.setAttribute('transform', `translate(${headX.toFixed(1)}, ${headY.toFixed(1)}) rotate(${headRot.toFixed(1)} 100 54)`);
+        }
+        rHand.setAttribute('transform', `translate(${rx.toFixed(1)}, ${ry.toFixed(1)}) rotate(${rRot.toFixed(1)})`);
+        lHand.setAttribute('transform', `translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) rotate(${lRot.toFixed(1)})`);
+
+        if (rArm) {
+          const ctrlX = Math.min(46, rx - 22);
+          const ctrlY = Math.max(120, ry + 10);
+          rArm.setAttribute('d', `M 64 116 Q ${ctrlX.toFixed(0)} ${ctrlY.toFixed(0)} ${rx.toFixed(0)} ${ry.toFixed(0)}`);
+        }
+        if (lArm) {
+          const ctrlX = Math.max(154, lx + 22);
+          const ctrlY = Math.max(120, ly + 10);
+          lArm.setAttribute('d', `M 136 116 Q ${ctrlX.toFixed(0)} ${ctrlY.toFixed(0)} ${lx.toFixed(0)} ${ly.toFixed(0)}`);
+        }
+        if (arc) {
+          arc.setAttribute('d', arcPath);
+        }
+      });
+
+      requestAnimationFrame(animateAllSignAvatars);
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING: TRANSCRIPT, SIGN CARDS, DICTIONARY & PROGRESS
+    // =========================================================================
+    function renderQuickKeywordButtons() {
+      const container = document.getElementById('quickKeywordContainer');
+      container.innerHTML = QUICK_KEYWORDS.map(id => {
+        const sign = BISINDO_DB.find(s => s.id === id);
+        if (!sign) return '';
+        return `
+          <button onclick="triggerQuickKeyword('${sign.word}')"
+            class="px-3 py-1.5 rounded-xl bg-[#f0f9ff] hover:bg-[#fff1ee] text-[#042f49] hover:text-[#d94832] border border-[#bfe3f7] hover:border-[#f46049] text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f46049]"></span>
+            <span>${sign.word}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTranscriptAndSigns(elapsedSec = '0.02') {
+      const transcriptBox = document.getElementById('highlightedTranscriptBox');
+      const matchStatsBadge = document.getElementById('matchStatsBadge');
+      const latencyBadge = document.getElementById('latencyBadge');
+      const grid = document.getElementById('matchedSignsGrid');
+      const emptyState = document.getElementById('emptySignsState');
+      const seqControls = document.getElementById('sequenceControlsBar');
+
+      matchStatsBadge.textContent = `${state.matchedSigns.length} Kata Kunci Ditemukan`;
+      latencyBadge.textContent = `Pencocokan Relasional: ${elapsedSec}s`;
+
+      if (!state.transcript) {
+        transcriptBox.innerHTML = `<span class="text-slate-400 text-sm italic">Belum ada teks. Tekan tombol mikrofon, ketik kalimat, atau pilih contoh abstrak di atas...</span>`;
+      } else {
+        const aliasToSign = new Map();
+        state.matchedSigns.forEach(sign => {
+          sign.aliases.forEach(alias => aliasToSign.set(alias.toLowerCase(), sign));
+        });
+
+        if (aliasToSign.size === 0) {
+          transcriptBox.textContent = state.transcript;
+        } else {
+          const allAliases = Array.from(aliasToSign.keys())
+            .sort((a, b) => b.length - a.length)
+            .map(a => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+          const splitRegex = new RegExp(`(${allAliases.join('|')})`, 'gi');
+          const parts = state.transcript.split(splitRegex);
+
+          transcriptBox.innerHTML = parts.map(part => {
+            const matchedSign = aliasToSign.get(part.toLowerCase());
+            if (matchedSign) {
+              return `
+                <button onclick="openSignModal('${matchedSign.id}')" title="Klik untuk detail isyarat ${matchedSign.word}"
+                  class="kw-highlight-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#ccf2ff] hover:bg-sky-200 text-[#004b70] border-b-2 border-[#f46049] font-bold transition-colors">
+                  <span>${part}</span>
+                  <span class="kw-tag text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#006494] text-white font-bold">${matchedSign.word}</span>
+                </button>
+              `;
+            }
+            return `<span>${escapeHtml(part)}</span>`;
+          }).join('');
+        }
+      }
+
+      if (state.matchedSigns.length === 0) {
+        grid.classList.add('hidden');
+        seqControls.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      seqControls.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = state.matchedSigns.map((sign, idx) => {
+        const isLearned = state.learnedIds.has(sign.id);
+        const isHighlightedSeq = state.isSequencePlaying && state.sequenceIndex === idx;
+        const cardBorder = isHighlightedSeq
+          ? 'border-[#f46049] ring-4 ring-[#fecdd3] shadow-md scale-[1.01]'
+          : 'border-[#bfe3f7] hover:border-[#f46049] shadow-2xs';
+
+        return `
+          <article id="sign-card-${idx}" class="rounded-2xl bg-white border ${cardBorder} overflow-hidden flex flex-col justify-between transition-all duration-200">
+            <div>
+              <div class="hc-subpanel px-4 py-3 bg-[#f0f9ff] border-b border-[#bfe3f7] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-[#f46049] text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                  <div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-[#042f49] leading-tight uppercase">${sign.word}</h3>
+                    <p class="text-xs font-medium text-slate-600">${sign.english}</p>
+                  </div>
+                </div>
+                <span class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
+                  ${sign.category}
+                </span>
+              </div>
+
+              <div class="gif-stage-bg border-b border-[#bfe3f7] cursor-pointer" onclick="openSignModal('${sign.id}')">
+                ${buildSignAvatarSVG(sign, `comp-${idx}-${sign.id}`, false)}
+              </div>
+
+              <div class="p-4 space-y-2 text-xs">
+                <div class="flex items-start gap-2">
+                  <i data-lucide="hand" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
+                  <p class="text-slate-700 leading-relaxed"><strong class="text-[#042f49]">Gerakan:</strong> ${sign.handDesc}</p>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i data-lucide="smile" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
+                  <p class="text-slate-600 leading-relaxed"><strong class="text-[#042f49]">Ekspresi:</strong> ${sign.faceDesc}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hc-subpanel px-4 py-3 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
+              <button onclick="toggleLearned('${sign.id}')"
+                class="hc-btn-secondary flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
+                  isLearned
+                    ? 'bg-[#fff1ee] text-[#d94832] border border-[#f46049]'
+                    : 'bg-white hover:bg-[#eefaff] text-[#042f49] hover:text-[#006494] border border-[#bfe3f7]'
+                }">
+                <i data-lucide="${isLearned ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${isLearned ? 'text-[#f46049]' : 'text-slate-400'}"></i>
+                <span>${isLearned ? 'Sudah Dipelajari' : 'Tandai Sudah Bisa'}</span>
+              </button>
+
+              <button onclick="openSignModal('${sign.id}')" title="Perbesar GIF"
+                class="hc-btn-secondary p-2 rounded-xl bg-white hover:bg-sky-50 text-[#006494] border border-[#bfe3f7] transition-colors">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. SEQUENCE PLAYER MODE ("PUTAR BERURUTAN") & SPEED CONTROL
+    // =========================================================================
+    function toggleSequenceMode() {
+      if (state.isSequencePlaying) {
+        stopSequenceMode();
+      } else {
+        startSequenceMode();
+      }
+    }
+
+    function startSequenceMode() {
+      if (state.matchedSigns.length === 0) return;
+      state.isSequencePlaying = true;
+      state.sequenceIndex = 0;
+
+      const btn = document.getElementById('seqPlayBtn');
+      const icon = document.getElementById('seqPlayIcon');
+      const label = document.getElementById('seqPlayLabel');
+      const banner = document.getElementById('sequenceBanner');
+
+      btn.classList.remove('bg-[#006494]', 'hover:bg-[#004b70]');
+      btn.classList.add('bg-[#f46049]', 'hover:bg-[#d94832]');
+      icon.setAttribute('data-lucide', 'pause');
+      label.textContent = 'Hentikan Urutan';
+      banner.classList.remove('hidden');
+
+      updateSequenceBanner();
+      renderTranscriptAndSigns();
+
+      const intervalMs = state.playbackSpeed === 1.0 ? 2200 : 3400;
+      state.sequenceTimer = setInterval(() => {
+        state.sequenceIndex = (state.sequenceIndex + 1) % state.matchedSigns.length;
+        updateSequenceBanner();
+        renderTranscriptAndSigns();
+      }, intervalMs);
+    }
+
+    function stepSequence(delta) {
+      if (state.matchedSigns.length === 0) return;
+      if (state.sequenceTimer) {
+        clearInterval(state.sequenceTimer);
+        state.sequenceTimer = null;
+      }
+      state.isSequencePlaying = true;
+      state.sequenceIndex = (state.sequenceIndex + delta + state.matchedSigns.length) % state.matchedSigns.length;
+
+      const icon = document.getElementById('seqPlayIcon');
+      const label = document.getElementById('seqPlayLabel');
+      const banner = document.getElementById('sequenceBanner');
+      if (icon) icon.setAttribute('data-lucide', 'play');
+      if (label) label.textContent = 'Lanjut Otomatis';
+      if (banner) banner.classList.remove('hidden');
+
+      updateSequenceBanner();
+      renderTranscriptAndSigns();
+    }
+
+    function stopSequenceMode() {
+      state.isSequencePlaying = false;
+      if (state.sequenceTimer) {
+        clearInterval(state.sequenceTimer);
+        state.sequenceTimer = null;
+      }
+      const btn = document.getElementById('seqPlayBtn');
+      const icon = document.getElementById('seqPlayIcon');
+      const label = document.getElementById('seqPlayLabel');
+      const banner = document.getElementById('sequenceBanner');
+
+      if (btn) {
+        btn.classList.add('bg-[#006494]', 'hover:bg-[#004b70]');
+        btn.classList.remove('bg-[#f46049]', 'hover:bg-[#d94832]');
+      }
+      if (icon) icon.setAttribute('data-lucide', 'play');
+      if (label) label.textContent = 'Putar Berurutan';
+      if (banner) banner.classList.add('hidden');
+      lucide.createIcons();
+    }
+
+    function updateSequenceBanner() {
+      const currentSign = state.matchedSigns[state.sequenceIndex];
+      if (!currentSign) return;
+      document.getElementById('seqStepCounter').textContent = `${state.sequenceIndex + 1} / ${state.matchedSigns.length}`;
+      document.getElementById('seqCurrentWordTitle').textContent = `${currentSign.word.toUpperCase()} (${currentSign.english})`;
+
+      const dotsContainer = document.getElementById('seqDotsContainer');
+      dotsContainer.innerHTML = state.matchedSigns.map((s, idx) => `
+        <span class="h-2 rounded-full transition-all ${idx === state.sequenceIndex ? 'w-6 bg-white' : 'w-2 bg-white/40'}"></span>
+      `).join('');
+    }
+
+    function togglePlaybackSpeed() {
+      state.playbackSpeed = state.playbackSpeed === 1.0 ? 0.6 : 1.0;
+      const speedLabel = document.getElementById('speedLabel');
+      speedLabel.textContent = state.playbackSpeed === 1.0
+        ? 'Kecepatan: 1.0x Normal'
+        : 'Kecepatan: 0.6x Lambat';
+
+      if (state.isSequencePlaying) {
+        stopSequenceMode();
+        startSequenceMode();
+      }
+      showToast(
+        'Kecepatan Animasi Diubah',
+        state.playbackSpeed === 0.6
+          ? 'Mode lambat (0.6x) aktif untuk memudahkan pembelajaran detail gerakan tangan.'
+          : 'Mode kecepatan normal (1.0x) aktif.'
+      );
+    }
+
+    // =========================================================================
+    // 8. SPEECH RECOGNITION (WEB SPEECH API id-ID) & INPUT HANDLERS
+    // =========================================================================
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'id-ID';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        state.isListening = true;
+        updateMicUI(true);
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += piece;
+          } else {
+            interimTranscript += piece;
+          }
+        }
+        const liveText = finalTranscript || interimTranscript;
+        document.getElementById('manualInput').value = liveText;
+        analyzeText(liveText);
+      };
+
+      recognition.onerror = (event) => {
+        state.isListening = false;
+        updateMicUI(false);
+        const reason = event.error === 'not-allowed'
+          ? 'Izin mikrofon diblokir oleh iframe Google Apps Script. Gunakan Input Teks Manual atau Tombol Kata Kunci Cepat.'
+          : `Pengenalan suara terhenti (${event.error}). Silakan ketik manual atau coba lagi.`;
+        showToast('Mikrofon Tidak Tersedia', reason);
+      };
+
+      recognition.onend = () => {
+        state.isListening = false;
+        updateMicUI(false);
+      };
+
+      return recognition;
+    }
+
+    function toggleSpeechRecognition() {
+      if (!state.recognition) {
+        state.recognition = initSpeechRecognition();
+      }
+
+      if (!state.recognition) {
+        showToast(
+          'Browser Tidak Mendukung Speech API',
+          'Gunakan Google Chrome untuk suara-ke-teks, atau gunakan Input Teks Manual & Tombol Cepat.'
+        );
+        return;
+      }
+
+      if (state.isListening) {
+        try { state.recognition.stop(); } catch (e) {}
+        state.isListening = false;
+        updateMicUI(false);
+      } else {
+        try {
+          state.recognition.start();
+        } catch (err) {
+          state.isListening = false;
+          updateMicUI(false);
+          showToast(
+            'Akses Mikrofon Terbatas',
+            'Lingkungan iframe memblokir mikrofon. Gunakan tombol "Coba Contoh Abstrak" atau Input Teks Manual.'
+          );
+        }
+      }
+    }
+
+    function updateMicUI(isListening) {
+      const btn = document.getElementById('micButton');
+      const pulse = document.getElementById('micPulseRing');
+      const wave = document.getElementById('audioWaveBars');
+      const title = document.getElementById('micStatusTitle');
+      const sub = document.getElementById('micStatusSub');
+
+      if (isListening) {
+        btn.classList.remove('bg-[#006494]', 'hover:bg-[#004b70]');
+        btn.classList.add('bg-[#f46049]', 'hover:bg-[#d94832]');
+        pulse.classList.remove('hidden');
+        wave.classList.remove('hidden');
+        wave.classList.add('flex');
+        title.textContent = 'Mendengarkan... Silakan Bicara';
+        title.classList.add('text-[#d94832]');
+        sub.textContent = 'Ucapkan pertanyaan kerja kelompok dalam Bahasa Indonesia';
+      } else {
+        btn.classList.add('bg-[#006494]', 'hover:bg-[#004b70]');
+        btn.classList.remove('bg-[#f46049]', 'hover:bg-[#d94832]');
+        pulse.classList.add('hidden');
+        wave.classList.add('hidden');
+        wave.classList.remove('flex');
+        title.textContent = 'Ketuk untuk Bicara (Bahasa Indonesia)';
+        title.classList.remove('text-[#d94832]');
+        sub.innerHTML = 'Google Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)';
+      }
+    }
+
+    function runAbstractDemo() {
+      const demoSentence = 'Mau ngerjain tugas jam berapa?';
+      document.getElementById('manualInput').value = demoSentence;
+      analyzeText(demoSentence);
+      showToast(
+        'Contoh Abstrak Dimuat',
+        'Mendeteksi 3 kata kunci BISINDO: "Tugas", "Jam", dan "Berapa".'
+      );
+    }
+
+    function handleManualSubmit() {
+      const input = document.getElementById('manualInput').value;
+      analyzeText(input);
+    }
+
+    function clearTranscript() {
+      document.getElementById('manualInput').value = '';
+      analyzeText('');
+    }
+
+    function triggerQuickKeyword(word) {
+      const inputEl = document.getElementById('manualInput');
+      const current = inputEl.value.trim();
+      const nextText = current ? `${current} ${word}` : word;
+      inputEl.value = nextText;
+      analyzeText(nextText);
+    }
+
+    // =========================================================================
+    // 9. TAB 2: TAMAN 30 KOSAKATA BISINDO
+    // =========================================================================
+    function renderCategoryFilters() {
+      const bar = document.getElementById('categoryFilterBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+              active
+                ? 'bg-[#006494] text-white shadow-2xs'
+                : 'bg-[#f0f9ff] hover:bg-sky-100 text-[#042f49] border border-[#bfe3f7]'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryFilters();
+      renderDictionary();
+    }
+
+    function renderDictionary() {
+      const query = (document.getElementById('dictSearchInput')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('dictionaryGrid');
+
+      const filtered = BISINDO_DB.filter(item => {
+        const matchCat = state.selectedCategory === 'Semua (30)' || item.category === state.selectedCategory;
+        const matchQuery = !query
+          || item.word.toLowerCase().includes(query)
+          || item.english.toLowerCase().includes(query)
+          || item.aliases.some(a => a.includes(query));
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="ocean-card col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center">
+            <p class="text-sm font-bold text-[#042f49]">Kosakata tidak ditemukan</p>
+            <p class="text-xs text-slate-600 mt-1">Coba kata kunci pencarian lain atau pilih kategori "Semua (30)".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((sign, index) => {
+        const isLearned = state.learnedIds.has(sign.id);
+        return `
+          <article class="rounded-2xl border ${isLearned ? 'bg-[#fff1ee]/40 border-[#f46049]' : 'bg-white border-[#bfe3f7]'} hover:border-[#f46049] shadow-2xs overflow-hidden flex flex-col justify-between transition-all">
+            <div>
+              <div class="hc-subpanel px-4 py-3 ${isLearned ? 'bg-[#fff1ee]' : 'bg-[#f0f9ff]'} border-b border-[#bfe3f7] flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#042f49] uppercase">${sign.word}</h3>
+                  <p class="text-xs text-slate-600">${sign.english}</p>
+                </div>
+                <span class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
+                  ${sign.category}
+                </span>
+              </div>
+
+              <div class="gif-stage-bg border-b border-[#bfe3f7] cursor-pointer" onclick="openSignModal('${sign.id}')">
+                ${buildSignAvatarSVG(sign, `dict-${index}-${sign.id}`, false)}
+              </div>
+
+              <div class="p-3.5 text-xs text-slate-700 leading-relaxed">
+                <strong class="text-[#042f49]">Gerakan:</strong> ${sign.handDesc}
+              </div>
+            </div>
+
+            <div class="hc-subpanel px-3.5 py-2.5 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
+              <button onclick="toggleLearned('${sign.id}')"
+                class="hc-btn-secondary flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                  isLearned
+                    ? 'bg-[#fff1ee] text-[#d94832] border border-[#f46049]'
+                    : 'bg-white hover:bg-[#eefaff] text-[#042f49] border border-[#bfe3f7]'
+                }">
+                <i data-lucide="${isLearned ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${isLearned ? 'text-[#f46049]' : 'text-slate-400'}"></i>
+                <span>${isLearned ? 'Dikuasai' : 'Tandai Bisa'}</span>
+              </button>
+              <button onclick="openSignModal('${sign.id}')"
+                class="py-1.5 px-3 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs font-semibold">
+                Detail
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. LEARNING PROGRESS TRACKER & MODAL PREVIEW
+    // =========================================================================
+    function toggleLearned(signId) {
+      if (state.learnedIds.has(signId)) {
+        state.learnedIds.delete(signId);
+      } else {
+        state.learnedIds.add(signId);
+        if (state.learnedIds.size === 5) {
+          showToast(
+            'Target Terumbu Kosakata Tercapai!',
+            'Selamat! Anda telah menguasai 5 isyarat dasar BISINDO sesuai target studi pendahuluan Tim CoralX.'
+          );
+        }
+      }
+      localStorage.setItem('seesign_learned_ids', JSON.stringify(Array.from(state.learnedIds)));
+      updateProgressUI();
+      renderTranscriptAndSigns();
+      renderDictionary();
+      if (state.activeModalSignId === signId) {
+        updateModalLearnButton(signId);
+      }
+    }
+
+    function updateProgressUI() {
+      const count = state.learnedIds.size;
+      const pct = Math.min(100, Math.round((count / 30) * 100));
+      document.getElementById('learnedCountText').textContent = `${count}/30`;
+      document.getElementById('learnedProgressBar').style.width = `${pct}%`;
+
+      const targetBadge = document.getElementById('targetBadge');
+      if (count >= 5) {
+        targetBadge.textContent = 'Target 5 ✓';
+        targetBadge.className = 'text-[11px] font-bold text-[#d94832]';
+      } else {
+        targetBadge.textContent = 'Target: 5';
+        targetBadge.className = 'text-[11px] font-medium text-slate-600';
+      }
+    }
+
+    function openSignModal(signId) {
+      const sign = BISINDO_DB.find(s => s.id === signId);
+      if (!sign) return;
+      state.activeModalSignId = signId;
+
+      document.getElementById('modalCategoryBadge').textContent = sign.category;
+      document.getElementById('modalWordTitle').textContent = `${sign.word.toUpperCase()} (${sign.english})`;
+      document.getElementById('modalHandDesc').textContent = sign.handDesc;
+      document.getElementById('modalFaceDesc').textContent = sign.faceDesc;
+      document.getElementById('modalCanvasContainer').innerHTML = buildSignAvatarSVG(sign, `modal-${sign.id}`, true);
+
+      updateModalLearnButton(signId);
+      document.getElementById('signModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateModalLearnButton(signId) {
+      const isLearned = state.learnedIds.has(signId);
+      const btn = document.getElementById('modalLearnBtn');
+      btn.className = `flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+        isLearned
+          ? 'bg-[#0096c7] text-white'
+          : 'bg-[#006494] hover:bg-[#004b70] text-white'
+      }`;
+      btn.innerHTML = `
+        <i data-lucide="${isLearned ? 'check-circle-2' : 'award'}" class="w-4 h-4"></i>
+        <span>${isLearned ? 'Sudah Dipelajari ✓' : 'Tandai Sudah Bisa'}</span>
+      `;
+      lucide.createIcons();
+    }
+
+    function toggleLearnedFromModal() {
+      if (state.activeModalSignId) {
+        toggleLearned(state.activeModalSignId);
+      }
+    }
+
+    function useWordInCompanionFromModal() {
+      const sign = BISINDO_DB.find(s => s.id === state.activeModalSignId);
+      closeSignModal();
+      if (sign) {
+        switchTab('companion');
+        document.getElementById('manualInput').value = sign.word;
+        analyzeText(sign.word);
+      }
+    }
+
+    function closeSignModal() {
+      state.activeModalSignId = null;
+      document.getElementById('signModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 11. NAVIGATION, TOAST & INITIALIZATION
+    // =========================================================================
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      ['companion', 'dictionary', 'about'].forEach(name => {
+        const view = document.getElementById(`view-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (name === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.add('bg-[#006494]', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-sky-50', 'hover:text-[#006494]');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('bg-[#006494]', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-sky-50', 'hover:text-[#006494]');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    let toastTimeout = null;
+    function showToast(title, message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+
+      banner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4500);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      banner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      banner.classList.remove('translate-y-0', 'opacity-100');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('manualInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleManualSubmit();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setFontScale(state.fontScale);
+      applyHighContrastUI();
+      renderQuickKeywordButtons();
+      renderCategoryFilters();
+      renderDictionary();
+      updateProgressUI();
+
+      const initialAbstractExample = 'Mau ngerjain tugas jam berapa?';
+      document.getElementById('manualInput').value = initialAbstractExample;
+      analyzeText(initialAbstractExample);
+
+      lucide.createIcons();
+      requestAnimationFrame(animateAllSignAvatars);
+    });
+  </script>
+</body>
+</html>
