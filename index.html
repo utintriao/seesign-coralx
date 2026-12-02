@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language | Team CoralX</title>
-  <!-- Favicon menggunakan logo fix.jpg -->
   <link rel="icon" type="image/jpeg" href="fix.jpg" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -16,32 +15,41 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              bg: '#dff4fc',
-              surface: '#FFFFFF',
-              ink: '#042f49',
-              ocean: '#006494',
-              oceanDark: '#004b70',
-              coral: '#f46049',
-              coralDark: '#d94832',
-              coralLight: '#fff1ee',
-              aqua: '#00b4d8',
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'sans-serif'],
+            },
+            colors: {
+              brand: {
+                bg: '#dff4fc',
+                surface: '#FFFFFF',
+                ink: '#042f49',
+                ocean: '#006494',
+                oceanDark: '#004b70',
+                coral: '#f46049',
+                coralDark: '#d94832',
+                coralLight: '#fff1ee',
+                aqua: '#00b4d8',
+              }
             }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <style>
+    /* =====================================================================
+       BASE & FALLBACK CSS (MENJAMIN TAMPILAN RAPI DI HP TANPA CDN EKSTERNAL)
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html {
       font-size: 16px;
       transition: font-size 0.2s ease;
@@ -54,14 +62,257 @@
     }
 
     body {
+      margin: 0;
+      padding: 0;
       background: linear-gradient(180deg, #dcf3fc 0%, #bfe8f9 52%, #9ad9f4 100%);
       color: #042f49;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
       transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
+
     h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Penjaga Ukuran Logo & SVG agar tidak pernah membesar raksasa */
+    .brand-logo-wrap {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #oceanBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #oceanBackdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #bae6fd;
+      padding: 12px 16px;
+    }
+
+    .app-container {
+      max-width: 1152px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #a11yToolbar, #progressPillBox {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 6px 10px;
+    }
+
+    nav.app-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e0f2fe;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background: transparent;
+      color: #475569;
+    }
+
+    main.app-main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    .section-stack > * + * {
+      margin-top: 20px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      color: #ffffff;
+      padding: 20px;
+      background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);
+      box-shadow: 0 8px 20px rgba(2, 30, 58, 0.16);
+    }
+
+    .hero-card svg.hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ocean-card {
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1px solid #93c5fd;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 26px -4px rgba(3, 62, 94, 0.10);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .input-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .hc-subpanel {
+      background: #f0f9ff;
+      border: 1px solid #bfe3f7;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    textarea#manualInput {
+      width: 100%;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: #042f49;
+      resize: none;
+    }
+
+    #quickKeywordContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #highlightedTranscriptBox {
+      padding: 14px;
+      border-radius: 16px;
+      background: #f0f9ff;
+      border: 1px solid #bfe3f7;
+      min-height: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .gif-stage-bg {
@@ -72,10 +323,68 @@
       background-size: 16px 16px, 100% 100%;
     }
 
-    .ocean-card {
-      background-color: rgba(255, 255, 255, 0.96);
-      border-color: #93c5fd;
-      box-shadow: 0 10px 26px -4px rgba(3, 62, 94, 0.10);
+    .avatar-stage-box {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .avatar-stage-box.is-large {
+      height: 230px;
+    }
+    .avatar-stage-box svg {
+      width: 100%;
+      height: 100%;
+      max-width: 250px;
+    }
+
+    /* Ukuran ikon SVG Lucide agar tidak membesar jika CDN lambat */
+    svg.lucide {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    #micIcon {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* Modal Fallback */
+    #signModal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 30, 58, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Toast Fallback */
+    #toastBanner {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 380px;
+      margin-left: auto;
+      z-index: 50;
+      transition: all 0.3s ease;
+    }
+
+    footer.app-footer {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #bae6fd;
+      padding: 16px;
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: #475569;
     }
 
     /* =====================================================================
@@ -224,8 +533,8 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-950 relative">
 
   <!-- HIASAN VISUAL LATAR BELAKANG -->
-  <div id="oceanBackdrop" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <div id="oceanBackdrop" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
       <defs>
         <linearGradient id="sunRayGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
@@ -283,17 +592,18 @@
   </div>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#bae6fd] shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <header class="app-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#bae6fd] shadow-xs">
+    <div class="app-container max-w-6xl mx-auto px-2 sm:px-6">
+      <div class="header-top-row flex flex-wrap items-center justify-between gap-3">
         <!-- Brand Logo (fix.jpg) & Subtitle -->
-        <div class="flex items-center gap-3">
-          <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-[#7dd3fc] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
+        <div class="header-brand-group flex items-center gap-3">
+          <div class="brand-logo-wrap w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-[#7dd3fc] shadow-sm overflow-hidden shrink-0 flex items-center justify-center">
             <img src="fix.jpg" alt="Logo SeeSign BISINDO" class="w-full h-full object-cover scale-[1.03]" />
           </div>
           <div class="flex flex-col justify-center">
             <div class="flex items-center gap-2">
-              <span id="brandPillBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e0f4fc] text-[#005f8d] border border-[#bae6fd]">
+              <span id="brandPillBadge" style="background:#e0f4fc;color:#005f8d;border:1px solid #bae6fd;padding:2px 10px;border-radius:9999px;font-size:12px;font-weight:700;"
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e0f4fc] text-[#005f8d] border border-[#bae6fd]">
                 BISINDO GIF
               </span>
             </div>
@@ -302,7 +612,7 @@
         </div>
 
         <!-- Right Controls: Accessibility & Vocabulary Progress -->
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="header-controls-group flex flex-wrap items-center gap-2.5">
           <div id="a11yToolbar" class="flex items-center gap-1.5 bg-[#f0f9ff] border border-[#bae6fd] rounded-2xl p-1.5" role="group" aria-label="Pengaturan Aksesibilitas Tampilan">
             <span class="text-xs font-bold text-[#042f49] px-1.5 hidden md:inline">Ukuran Teks:</span>
             <button onclick="setFontScale('normal')" id="font-btn-normal" title="Ukuran Teks Normal (100%)"
@@ -334,8 +644,8 @@
                 <span>Kosakata Dipelajari: <span id="learnedCountText" class="text-[#006494] font-bold">0/30</span></span>
               </div>
               <div class="flex items-center gap-2 mt-1">
-                <div class="w-20 sm:w-24 h-1.5 bg-[#cdebfb] rounded-full overflow-hidden">
-                  <div id="learnedProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #006494, #00b4d8, #f46049);"></div>
+                <div style="width:88px;height:6px;background:#cdebfb;border-radius:9999px;overflow:hidden;" class="w-20 sm:w-24 h-1.5 bg-[#cdebfb] rounded-full overflow-hidden">
+                  <div id="learnedProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; height: 100%; background: linear-gradient(90deg, #006494, #00b4d8, #f46049);"></div>
                 </div>
                 <span id="targetBadge" class="text-[11px] font-medium text-slate-600">Target: 5</span>
               </div>
@@ -345,8 +655,9 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 mt-3 pt-2 border-t border-sky-100 overflow-x-auto no-scrollbar" role="tablist">
+      <nav class="app-nav flex items-center gap-1.5 mt-3 pt-2 border-t border-sky-100 overflow-x-auto no-scrollbar" role="tablist">
         <button onclick="switchTab('companion')" id="tab-btn-companion" role="tab" aria-selected="true"
+          style="background:#006494;color:#ffffff;"
           class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-[#006494] text-white shadow-xs">
           <i data-lucide="mic" class="w-4 h-4"></i>
           <span>Penerjemah & Isyarat</span>
@@ -367,7 +678,8 @@
 
   <!-- Notification Toast Banner -->
   <div id="toastBanner" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
-    <div class="bg-[#022c43] text-white rounded-2xl p-4 shadow-xl border border-[#38bdf8] flex items-start gap-3">
+    <div style="background:#022c43;color:#ffffff;border-radius:16px;padding:14px;border:1px solid #38bdf8;display:flex;align-items:flex-start;gap:10px;"
+         class="bg-[#022c43] text-white rounded-2xl p-4 shadow-xl border border-[#38bdf8] flex items-start gap-3">
       <div id="toastIcon" class="w-8 h-8 rounded-xl bg-[#f46049]/25 text-[#fda4af] flex items-center justify-center shrink-0 mt-0.5">
         <i data-lucide="sparkles" class="w-4 h-4"></i>
       </div>
@@ -375,26 +687,26 @@
         <p id="toastTitle" class="text-sm font-semibold text-white">Notifikasi</p>
         <p id="toastMessage" class="text-xs text-sky-100 mt-0.5 leading-relaxed">Pesan sistem.</p>
       </div>
-      <button onclick="hideToast()" class="text-sky-300 hover:text-white p-1" aria-label="Tutup notifikasi">
+      <button onclick="hideToast()" style="background:transparent;border:none;color:#7dd3fc;" class="text-sky-300 hover:text-white p-1" aria-label="Tutup notifikasi">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
   </div>
 
   <!-- Main Content Container -->
-  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+  <main class="app-main relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
 
     <!-- ========================================================= -->
     <!-- TAB 1: PENERJEMAH & ISYARAT (MAIN COMPANION)              -->
     <!-- ========================================================= -->
-    <section id="view-companion" class="space-y-6">
+    <section id="view-companion" class="section-stack space-y-6">
 
       <!-- Hero Banner -->
-      <div class="relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
+      <div class="hero-card relative rounded-3xl overflow-hidden text-white shadow-md p-5 sm:p-7"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 54%, #0096c7 100%);">
 
         <!-- Hiasan Visual Ilustrasi Laut -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+        <svg class="hero-bg-svg absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
           <polygon points="140,0 240,0 320,220 90,220" fill="#7dd3fc" opacity="0.06" />
           <polygon points="520,0 640,0 740,220 450,220" fill="#bae6fd" opacity="0.05" />
 
@@ -422,19 +734,21 @@
           <path fill="#021e3a" opacity="0.45" d="M0,188 C280,164 560,210 860,184 C1040,168 1130,192 1200,186 L1200,220 L0,220 Z" />
         </svg>
 
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="hero-content relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-2 backdrop-blur-xs">
-              <span class="w-2 h-2 rounded-full bg-[#ff7b5c]"></span>
+            <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.15);border:1px solid rgba(254,205,211,0.4);color:#ffe4e6;font-size:12px;font-weight:600;margin-bottom:8px;"
+                 class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-2 backdrop-blur-xs">
+              <span style="width:8px;height:8px;border-radius:9999px;background:#ff7b5c;display:inline-block;" class="w-2 h-2 rounded-full bg-[#ff7b5c]"></span>
               Case 2: Stronger Communities and Services
             </div>
-            <h1 class="text-lg sm:text-xl font-bold text-white">GIF Companion for Speech-to-Text and BISINDO Sign Language</h1>
-            <p class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
+            <h1 style="font-size:1.2rem;font-weight:800;color:#ffffff;" class="text-lg sm:text-xl font-bold text-white">GIF Companion for Speech-to-Text and BISINDO Sign Language</h1>
+            <p style="font-size:0.875rem;color:#e0f2fe;margin-top:6px;max-width:672px;line-height:1.5;" class="text-xs sm:text-sm text-sky-100 mt-1 max-w-2xl">
               Aplikasi web yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
             </p>
           </div>
 
           <button onclick="runAbstractDemo()"
+            style="display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:16px;background:#f46049;color:#ffffff;font-weight:700;font-size:0.875rem;border:1px solid rgba(253,164,175,0.4);"
             class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#f46049] hover:bg-[#e04f38] text-white font-bold text-xs sm:text-sm transition-all shadow-md active:scale-[0.99] shrink-0 border border-[#fda4af]/40">
             <i data-lucide="play-circle" class="w-4 h-4 text-white shrink-0"></i>
             <span>"Mau ngerjain tugas jam berapa?"</span>
@@ -444,12 +758,14 @@
 
       <!-- Top Input & Speech-to-Text Panel -->
       <div class="ocean-card rounded-3xl border p-4 sm:p-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="input-grid grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           <!-- Microphone Box (Web Speech API id-ID) -->
-          <div class="hc-subpanel lg:col-span-5 bg-[#f0f9ff] rounded-2xl border border-[#bfe3f7] p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
+          <div style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;"
+               class="hc-subpanel lg:col-span-5 bg-[#f0f9ff] rounded-2xl border border-[#bfe3f7] p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
             <div class="relative flex items-center justify-center my-1">
               <span id="micPulseRing" class="hidden absolute w-16 h-16 rounded-full bg-[#f46049] mic-ring"></span>
               <button id="micButton" onclick="toggleSpeechRecognition()"
+                style="width:64px;height:64px;border-radius:16px;background:#006494;color:#ffffff;border:none;display:flex;align-items:center;justify-content:center;"
                 class="relative z-10 w-16 h-16 rounded-2xl bg-[#006494] hover:bg-[#004b70] text-white flex items-center justify-center shadow-md transition-all active:scale-95 focus:outline-none focus:ring-4 focus:ring-sky-200"
                 aria-label="Mulai rekam suara Bahasa Indonesia">
                 <i id="micIcon" data-lucide="mic" class="w-7 h-7"></i>
@@ -464,32 +780,34 @@
               <span class="w-1 h-4 bg-[#0096c7] rounded-full wave-bar"></span>
             </div>
 
-            <p id="micStatusTitle" class="text-sm font-bold text-[#042f49] mt-2.5">Ketuk untuk Bicara (Bahasa Indonesia)</p>
-            <p id="micStatusSub" class="text-xs text-slate-600 mt-0.5">Google Chrome Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)</p>
+            <p id="micStatusTitle" style="font-size:0.9rem;font-weight:700;color:#042f49;margin-top:10px;" class="text-sm font-bold text-[#042f49] mt-2.5">Ketuk untuk Bicara (Bahasa Indonesia)</p>
+            <p id="micStatusSub" style="font-size:0.75rem;color:#475569;margin-top:4px;" class="text-xs text-slate-600 mt-0.5">Google Chrome Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)</p>
           </div>
 
           <!-- Manual Text Input Box -->
           <div class="hc-subpanel lg:col-span-7 bg-[#f0f9ff] rounded-2xl border border-[#bfe3f7] p-4 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="manualInput" class="text-xs font-bold uppercase tracking-wider text-[#004b70] flex items-center gap-1.5">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;" class="flex items-center justify-between mb-2">
+                <label for="manualInput" style="font-size:0.75rem;font-weight:700;color:#004b70;display:flex;align-items:center;gap:6px;" class="text-xs font-bold uppercase tracking-wider text-[#004b70] flex items-center gap-1.5">
                   <i data-lucide="keyboard" class="w-3.5 h-3.5 text-[#f46049]"></i>
                   Input Teks Manual
                 </label>
-                <span class="text-xs text-slate-500">30 kosakata BISINDO</span>
+                <span style="font-size:0.75rem;color:#64748b;" class="text-xs text-slate-500">30 kosakata BISINDO</span>
               </div>
               <textarea id="manualInput" rows="2"
                 placeholder="Ketik kalimat di sini (misal: Kapan kita diskusi kelompok di perpustakaan?)..."
                 class="w-full rounded-xl bg-white border border-[#93c5fd] px-3.5 py-2.5 text-sm text-[#042f49] placeholder:text-slate-400 focus:outline-none focus:border-[#006494] focus:ring-2 focus:ring-sky-200 resize-none"></textarea>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;" class="flex flex-wrap items-center justify-between gap-2 mt-3">
               <button onclick="clearTranscript()"
+                style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#ffffff;color:#475569;border:1px solid #bfe3f7;font-size:0.75rem;font-weight:600;"
                 class="hc-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-sky-50 text-slate-600 hover:text-[#006494] border border-[#bfe3f7] text-xs font-semibold transition-colors">
                 <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                 <span>Bersihkan</span>
               </button>
               <button onclick="handleManualSubmit()"
+                style="display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:12px;background:#006494;color:#ffffff;border:none;font-size:0.85rem;font-weight:600;"
                 class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all active:scale-98">
                 <i data-lucide="sparkles" class="w-4 h-4 text-[#ff9e8a]"></i>
                 <span>Terjemahkan ke BISINDO</span>
@@ -499,9 +817,9 @@
         </div>
 
         <!-- Frequently Used Keyword Buttons -->
-        <div class="mt-5 pt-4 border-t border-sky-100">
-          <div class="flex items-center justify-between mb-2.5">
-            <span class="text-xs font-bold text-[#042f49] flex items-center gap-1.5">
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e0f2fe;" class="mt-5 pt-4 border-t border-sky-100">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;" class="flex items-center justify-between mb-2.5">
+            <span style="font-size:0.75rem;font-weight:700;color:#042f49;display:flex;align-items:center;gap:6px;" class="text-xs font-bold text-[#042f49] flex items-center gap-1.5">
               <i data-lucide="zap" class="w-3.5 h-3.5 text-[#f46049]"></i>
               Kata Kunci:
             </span>
@@ -513,16 +831,16 @@
 
       <!-- Transcribed Text & Keyword Highlighting Output -->
       <div class="ocean-card rounded-3xl border p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#f46049]"></span>
-            <h2 class="text-sm font-bold text-[#042f49] uppercase tracking-wide">Hasil Transkripsi & Pencocokan Kata Kunci</h2>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;" class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div style="display:flex;align-items:center;gap:8px;" class="flex items-center gap-2">
+            <span style="width:10px;height:10px;border-radius:9999px;background:#f46049;display:inline-block;" class="w-2.5 h-2.5 rounded-full bg-[#f46049]"></span>
+            <h2 style="font-size:0.875rem;font-weight:700;color:#042f49;" class="text-sm font-bold text-[#042f49] uppercase tracking-wide">Hasil Transkripsi & Pencocokan Kata Kunci</h2>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span id="matchStatsBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] font-semibold border border-[#fecdd3]">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.75rem;" class="flex items-center gap-2 text-xs">
+            <span id="matchStatsBadge" style="padding:4px 10px;border-radius:9999px;background:#fff1ee;color:#d94832;font-weight:600;border:1px solid #fecdd3;" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] font-semibold border border-[#fecdd3]">
               3 Kata Kunci Ditemukan
             </span>
-            <span id="latencyBadge" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#f0f9ff] text-slate-600 border border-[#bfe3f7] font-medium">
+            <span id="latencyBadge" style="padding:4px 10px;border-radius:9999px;background:#f0f9ff;color:#475569;border:1px solid #bfe3f7;font-weight:500;" class="hc-subpanel px-2.5 py-1 rounded-full bg-[#f0f9ff] text-slate-600 border border-[#bfe3f7] font-medium">
               Database Relasional: 0.02s
             </span>
           </div>
@@ -535,32 +853,36 @@
 
       <!-- BISINDO Animated GIF Companion Stage -->
       <div class="ocean-card rounded-3xl border p-4 sm:p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-100">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #e0f2fe;" class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-100">
           <div>
-            <h2 class="text-lg font-bold text-[#042f49] flex items-center gap-2">
+            <h2 style="font-size:1.1rem;font-weight:700;color:#042f49;display:flex;align-items:center;gap:8px;" class="text-lg font-bold text-[#042f49] flex items-center gap-2">
               <i data-lucide="film" class="w-5 h-5 text-[#f46049]"></i>
               <span>Peragaan Animasi GIF BISINDO</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Membantu pengguna dengar mempelajari dasar isyarat dan teman Tuli memvisualisasikan informasi.</p>
+            <p style="font-size:0.85rem;color:#475569;margin-top:4px;" class="text-xs sm:text-sm text-slate-600 mt-0.5">Membantu pengguna dengar mempelajari dasar isyarat dan teman Tuli memvisualisasikan informasi.</p>
           </div>
 
-          <div id="sequenceControlsBar" class="flex flex-wrap items-center gap-2">
+          <div id="sequenceControlsBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;" class="flex flex-wrap items-center gap-2">
             <button id="seqPlayBtn" onclick="toggleSequenceMode()"
+              style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#006494;color:#ffffff;border:none;font-size:0.75rem;font-weight:600;"
               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs font-semibold transition-all shadow-2xs">
               <i id="seqPlayIcon" data-lucide="play" class="w-3.5 h-3.5"></i>
               <span id="seqPlayLabel">Putar Berurutan</span>
             </button>
 
             <button onclick="stepSequence(-1)" title="Isyarat Sebelumnya"
+              style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:12px;background:#f0f9ff;color:#004b70;border:1px solid #bfe3f7;"
               class="hc-btn-secondary inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold">
               <i data-lucide="skip-back" class="w-3.5 h-3.5"></i>
             </button>
             <button onclick="stepSequence(1)" title="Isyarat Berikutnya"
+              style="display:inline-flex;align-items:center;padding:8px 10px;border-radius:12px;background:#f0f9ff;color:#004b70;border:1px solid #bfe3f7;"
               class="hc-btn-secondary inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold">
               <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
             </button>
 
             <button id="speedToggleBtn" onclick="togglePlaybackSpeed()"
+              style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:#f0f9ff;color:#004b70;border:1px solid #bfe3f7;font-size:0.75rem;font-weight:600;"
               class="hc-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#004b70] border border-[#bfe3f7] text-xs font-semibold transition-colors">
               <i data-lucide="gauge" class="w-3.5 h-3.5 text-[#f46049]"></i>
               <span id="speedLabel">Kecepatan: 1.0x Normal</span>
@@ -581,17 +903,17 @@
         </div>
 
         <!-- Matched Sign Cards Grid -->
-        <div id="matchedSignsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
+        <div id="matchedSignsGrid" class="cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"></div>
 
-        <div id="emptySignsState" class="hidden py-12 px-4 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-[#fff1ee] text-[#f46049] flex items-center justify-center mx-auto mb-3 border border-[#fecdd3]">
+        <div id="emptySignsState" style="padding:40px 16px;text-align:center;" class="hidden py-12 px-4 text-center">
+          <div style="width:56px;height:56px;border-radius:16px;background:#fff1ee;color:#f46049;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:1px solid #fecdd3;" class="w-14 h-14 rounded-2xl bg-[#fff1ee] text-[#f46049] flex items-center justify-center mx-auto mb-3 border border-[#fecdd3]">
             <i data-lucide="hand" class="w-7 h-7"></i>
           </div>
           <h3 class="text-base font-bold text-[#042f49]">Belum Ada Kata Kunci BISINDO Terdeteksi</h3>
           <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-1">
             Coba gunakan kata dari 30 kosakata kerja kelompok seperti <strong>Tugas, Jam, Berapa, Kelompok, Diskusi, Kapan,</strong> atau ketuk kata kunci di atas.
           </p>
-          <button onclick="runAbstractDemo()" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f46049] text-white text-xs font-semibold hover:bg-[#d94832] transition-colors">
+          <button onclick="runAbstractDemo()" style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:#f46049;color:#ffffff;border:none;font-size:0.75rem;font-weight:600;" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#f46049] text-white text-xs font-semibold hover:bg-[#d94832] transition-colors">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
             "Mau ngerjain tugas jam berapa?"
           </button>
@@ -602,11 +924,11 @@
     <!-- ========================================================= -->
     <!-- TAB 2: KAMUS 30 KOSAKATA BISINDO                          -->
     <!-- ========================================================= -->
-    <section id="view-dictionary" class="hidden space-y-5">
+    <section id="view-dictionary" class="hidden section-stack space-y-5">
       <div class="ocean-card rounded-3xl border p-4 sm:p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;" class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span class="hc-subpanel inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold mb-1.5">
+            <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:9999px;background:#fff1ee;color:#d94832;border:1px solid #fecdd3;font-size:0.75rem;font-weight:600;margin-bottom:6px;" class="hc-subpanel inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold mb-1.5">
               Edisi Pertama • Situasi Kerja Kelompok
             </span>
             <h2 class="text-xl font-bold text-[#042f49]">Kamus 30 Kosakata BISINDO</h2>
@@ -614,103 +936,79 @@
           </div>
 
           <div class="relative w-full md:w-72 shrink-0">
-            <i data-lucide="search" class="w-4 h-4 text-[#f46049] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input id="dictSearchInput" type="text" oninput="renderDictionary()"
               placeholder="Cari kosakata (misal: Tugas, Dosen)..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-sm text-[#042f49] focus:outline-none focus:bg-white focus:border-[#006494] focus:ring-2 focus:ring-sky-200" />
+              style="width:100%;padding:10px 14px;border-radius:12px;background:#f0f9ff;border:1px solid #bfe3f7;font-size:0.875rem;color:#042f49;"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-sm text-[#042f49] focus:outline-none focus:bg-white focus:border-[#006494] focus:ring-2 focus:ring-sky-200" />
           </div>
         </div>
 
-        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 mt-4 pt-4 border-t border-sky-100"></div>
+        <div id="categoryFilterBar" style="display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:14px;padding-top:14px;border-top:1px solid #e0f2fe;" class="flex items-center gap-2 overflow-x-auto pb-1 mt-4 pt-4 border-t border-sky-100"></div>
       </div>
 
-      <div id="dictionaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="dictionaryGrid" class="cards-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- ========================================================= -->
     <!-- TAB 3: TENTANG SEESIGN & TIM CORALX                       -->
     <!-- ========================================================= -->
-    <section id="view-about" class="hidden space-y-6">
-      <div class="text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden"
+    <section id="view-about" class="hidden section-stack space-y-6">
+      <div class="hero-card text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden"
            style="background: linear-gradient(135deg, #021e3a 0%, #005f8d 56%, #0096c7 100%);">
-        <!-- Hiasan Visual Ilustrasi Laut -->
-        <svg class="absolute bottom-0 right-0 w-72 h-36 pointer-events-none opacity-30" viewBox="0 0 300 150" aria-hidden="true">
-          <path d="M220,150 C190,115 185,65 220,38 C255,65 250,115 220,150 Z" fill="#f46049" />
-          <path d="M135,150 L135,95 Q135,72 115,56 M135,108 Q155,90 164,66" fill="none" stroke="#ff9e8a" stroke-width="8" stroke-linecap="round" />
-          <path d="M270,150 Q260,118 272,90 Q282,66 268,42" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" />
-        </svg>
-
         <div class="relative z-10 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-3">
+          <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:rgba(255,255,255,0.15);border:1px solid rgba(254,205,211,0.4);color:#ffe4e6;font-size:12px;font-weight:600;margin-bottom:10px;"
+               class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-[#fecdd3]/40 text-[#ffe4e6] text-xs font-semibold mb-3">
             <span>Case 2: Stronger Communities and Services</span>
             <span>•</span>
             <span>Google Developer Group Bandung Institute of Technology</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          <h2 style="font-size:1.5rem;font-weight:800;line-height:1.25;" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
             SeeSign: GIF Companion for Speech-to-Text and BISINDO Sign Language
           </h2>
-          <p class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
+          <p style="font-size:0.925rem;color:#e0f2fe;margin-top:12px;line-height:1.6;" class="text-sm sm:text-base text-sky-100 mt-3 leading-relaxed">
             Aplikasi web yang menampilkan animasi GIF BISINDO berdasarkan kata kunci yang dikenali dan menerjemahkan ucapan Bahasa Indonesia menjadi teks secara instan untuk mendukung komunikasi inklusif di lingkungan kampus.
           </p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="cards-grid grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-2xl bg-[#fff1ee] text-[#f46049] border border-[#fecdd3] flex items-center justify-center mb-4">
-              <i data-lucide="users" class="w-5 h-5"></i>
-            </div>
             <h3 class="text-base font-bold text-[#042f49]">1. Masalah & Target Pengguna</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               Karena banyak mahasiswa dengar belum menguasai BISINDO (Yohans et al., 2019; Ratih, 2020), komunikasi dengan mahasiswa Tuli saat kerja kelompok masih sulit dan sering hanya mengandalkan isyarat tangan sederhana atau catatan ponsel.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#f0f9ff] border border-[#bfe3f7] text-xs text-slate-700 space-y-1">
               <p><strong>Pengguna Utama:</strong> Mahasiswa dengar dan mahasiswa Tuli yang berkolaborasi dalam tugas akademik.</p>
-              <p><strong>Pengguna Sekunder:</strong> Staf universitas yang berinteraksi dengan tamu Tuli.</p>
+              <p style="margin-top:6px;"><strong>Pengguna Sekunder:</strong> Staf universitas yang berinteraksi dengan tamu Tuli.</p>
             </div>
           </div>
         </div>
 
         <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-2xl bg-[#ccf2ff] text-[#006494] flex items-center justify-center mb-4">
-              <i data-lucide="cpu" class="w-5 h-5"></i>
-            </div>
             <h3 class="text-base font-bold text-[#042f49]">2. Teknologi & Perbedaan Solusi</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               Menggabungkan transkripsi suara-ke-teks dan peragaan animasi BISINDO otomatis dalam satu platform, berbeda dari aplikasi catatan yang hanya menampilkan teks maupun kamus isyarat yang memerlukan pencarian manual:
             </p>
-            <ul class="mt-3 space-y-1.5 text-xs text-slate-700">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
-                <span><strong>Google Chrome Web Speech API:</strong> Untuk pengenalan ucapan Bahasa Indonesia.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
-                <span><strong>Database Relasional:</strong> Pencocokan kata kunci sederhana yang terhubung ke 30 GIF BISINDO tanpa memerlukan AI pada edisi pertama.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#14b8a6] shrink-0 mt-0.5"></i>
-                <span><strong>Mitigasi Kebisingan:</strong> Input teks manual dan tombol kata kunci yang sering digunakan.</span>
-              </li>
+            <ul style="padding-left:18px;margin-top:10px;font-size:0.8rem;color:#334155;" class="mt-3 space-y-1.5 text-xs text-slate-700">
+              <li><strong>Google Chrome Web Speech API:</strong> Untuk pengenalan ucapan Bahasa Indonesia.</li>
+              <li><strong>Database Relasional:</strong> Pencocokan kata kunci sederhana yang terhubung ke 30 GIF BISINDO tanpa memerlukan AI pada edisi pertama.</li>
+              <li><strong>Mitigasi Kebisingan:</strong> Input teks manual dan tombol kata kunci yang sering digunakan.</li>
             </ul>
           </div>
         </div>
 
         <div class="ocean-card rounded-3xl border p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="w-10 h-10 rounded-2xl bg-[#ccfbf1] text-[#0f766e] flex items-center justify-center mb-4">
-              <i data-lucide="trending-up" class="w-5 h-5"></i>
-            </div>
             <h3 class="text-base font-bold text-[#042f49]">3. Manfaat & Rencana Pengembangan</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
               Berdasarkan studi pendahuluan selama 2 minggu dengan <strong>20 mahasiswa</strong>, pengguna dengar berhasil mempelajari minimal <strong>5 isyarat dasar</strong> dan menyampaikan pertanyaan umum dalam waktu kurang dari <strong>10 detik</strong>.
             </p>
             <div class="hc-subpanel mt-3 p-3 rounded-xl bg-[#eefaff] border border-[#93c5fd] text-xs text-[#042f49] space-y-1">
               <p><strong>Minggu 1:</strong> Mengumpulkan GIF dan membangun database kata kunci.</p>
-              <p><strong>Minggu 2:</strong> Menerapkan pengenalan suara dan pencocokan kata kunci.</p>
-              <p><strong>Minggu 3:</strong> Melakukan pengujian pengguna dan penyempurnaan sistem.</p>
+              <p style="margin-top:4px;"><strong>Minggu 2:</strong> Menerapkan pengenalan suara dan pencocokan kata kunci.</p>
+              <p style="margin-top:4px;"><strong>Minggu 3:</strong> Melakukan pengujian pengguna dan penyempurnaan sistem.</p>
             </div>
           </div>
         </div>
@@ -718,41 +1016,41 @@
 
       <!-- Team CoralX Section -->
       <div class="ocean-card rounded-3xl border p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sky-100">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:14px;border-bottom:1px solid #e0f2fe;" class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sky-100">
           <div>
             <h3 class="text-lg font-bold text-[#042f49]">Team CoralX</h3>
             <p class="text-xs text-slate-600">Case 2: Stronger Communities and Services</p>
           </div>
-          <span class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">Google Developer Group Bandung Institute of Technology</span>
+          <span style="padding:4px 12px;border-radius:9999px;background:#fff1ee;color:#d94832;border:1px solid #fecdd3;font-size:0.75rem;font-weight:600;" class="hc-subpanel px-3 py-1 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3] text-xs font-semibold">Google Developer Group Bandung Institute of Technology</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-          <div class="hc-subpanel p-4 rounded-2xl bg-[#fff1ee] border border-[#f46049] flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-[#f46049] text-white font-bold flex items-center justify-center shrink-0">UT</div>
+        <div class="cards-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          <div style="display:flex;align-items:center;gap:12px;" class="hc-subpanel p-4 rounded-2xl bg-[#fff1ee] border border-[#f46049] flex items-center gap-3">
+            <div style="width:40px;height:40px;border-radius:9999px;background:#f46049;color:#ffffff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;" class="w-10 h-10 rounded-full bg-[#f46049] text-white font-bold flex items-center justify-center shrink-0">UT</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Utin Tria Oktari Ramadhani</p>
               <span class="inline-block text-xs font-semibold text-[#d94832] mt-0.5">Leader</span>
             </div>
           </div>
 
-          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">AP</div>
+          <div style="display:flex;align-items:center;gap:12px;" class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div style="width:40px;height:40px;border-radius:9999px;background:#006494;color:#ffffff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;" class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">AP</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Ariel Pratama</p>
               <span class="text-xs text-slate-600">Member</span>
             </div>
           </div>
 
-          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">CD</div>
+          <div style="display:flex;align-items:center;gap:12px;" class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div style="width:40px;height:40px;border-radius:9999px;background:#006494;color:#ffffff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;" class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">CD</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Cinta Dela Puspita</p>
               <span class="text-xs text-slate-600">Member</span>
             </div>
           </div>
 
-          <div class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">RP</div>
+          <div style="display:flex;align-items:center;gap:12px;" class="hc-subpanel p-4 rounded-2xl bg-[#f0f9ff] border border-[#bfe3f7] flex items-center gap-3">
+            <div style="width:40px;height:40px;border-radius:9999px;background:#006494;color:#ffffff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;" class="w-10 h-10 rounded-full bg-[#006494] text-white font-bold flex items-center justify-center shrink-0">RP</div>
             <div>
               <p class="text-sm font-bold text-[#042f49]">Rahmadyah Puspitaloka</p>
               <span class="text-xs text-slate-600">Member</span>
@@ -760,9 +1058,9 @@
           </div>
         </div>
 
-        <div class="mt-6 pt-4 border-t border-sky-100">
+        <div style="margin-top:20px;padding-top:14px;border-top:1px solid #e0f2fe;" class="mt-6 pt-4 border-t border-sky-100">
           <h4 class="text-xs font-bold uppercase tracking-wider text-[#006494] mb-2">Source Acknowledgments</h4>
-          <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
+          <ol style="padding-left:18px;font-size:0.75rem;color:#475569;line-height:1.6;" class="list-decimal list-inside space-y-1 text-xs text-slate-600 leading-relaxed">
             <li>Yohans, J. A., Suka Arjawa, I. G. P. B., &amp; Punia, I. N. (2019). Bahasa Isyarat Indonesia dalam proses interaksi sosial Tuli dan masyarakat dengar di Kota Denpasar. <em>Jurnal Ilmiah Sosiologi: Sorot</em>, 1(2).</li>
             <li>Ratih, D. (2020). Evaluasi pelatihan BISINDO di Program Studi Pendidikan Khusus. <em>Pedagogia: Jurnal Ilmu Pendidikan</em>, 18(1), 13-25. https://doi.org/10.17509/pdgia.v18i1.23392</li>
             <li>Putri, H. M., Fadlisyah, &amp; Fuadi, W. (2022). Pendeteksian Bahasa Isyarat Indonesia secara real-time menggunakan Long Short-Term Memory (LSTM). <em>Jurnal Teknologi Terapan dan Sains</em>, 3(1). https://doi.org/10.29103/tts.v3i1.6853</li>
@@ -774,37 +1072,38 @@
   </main>
 
   <!-- Modal Preview for Dictionary Item -->
-  <div id="signModal" class="hidden fixed inset-0 z-50 bg-[#021e3a]/75 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeSignModal()">
-    <div class="ocean-card rounded-3xl max-w-md w-full border overflow-hidden" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-sky-100">
+  <div id="signModal" class="hidden" onclick="closeSignModal()">
+    <div style="max-width:440px;width:100%;border-radius:24px;overflow:hidden;" class="ocean-card rounded-3xl max-w-md w-full border overflow-hidden" onclick="event.stopPropagation()">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #e0f2fe;" class="flex items-center justify-between px-5 py-4 border-b border-sky-100">
         <div>
-          <span id="modalCategoryBadge" class="hc-subpanel text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3]">Kategori</span>
+          <span id="modalCategoryBadge" style="font-size:12px;font-weight:600;padding:2px 10px;border-radius:9999px;background:#fff1ee;color:#d94832;border:1px solid #fecdd3;" class="hc-subpanel text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#fff1ee] text-[#d94832] border border-[#fecdd3]">Kategori</span>
           <h3 id="modalWordTitle" class="text-lg font-extrabold text-[#042f49] mt-1">TUGAS (Assignment)</h3>
         </div>
-        <button onclick="closeSignModal()" class="hc-btn-secondary w-9 h-9 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#006494] flex items-center justify-center">
+        <button onclick="closeSignModal()" style="width:36px;height:36px;border-radius:12px;background:#f0f9ff;color:#006494;border:1px solid #bfe3f7;display:flex;align-items:center;justify-content:center;" class="hc-btn-secondary w-9 h-9 rounded-xl bg-[#f0f9ff] hover:bg-sky-100 text-[#006494] flex items-center justify-center">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div class="p-5 space-y-4">
-        <div id="modalCanvasContainer" class="rounded-2xl gif-stage-bg border border-[#bfe3f7] overflow-hidden relative"></div>
+      <div style="padding:18px;" class="p-5 space-y-4">
+        <div id="modalCanvasContainer" style="border-radius:16px;border:1px solid #bfe3f7;overflow:hidden;position:relative;" class="rounded-2xl gif-stage-bg border border-[#bfe3f7] overflow-hidden relative"></div>
 
-        <div class="hc-subpanel space-y-2.5 bg-[#f0f9ff] p-3.5 rounded-2xl border border-[#bfe3f7] text-xs sm:text-sm">
+        <div style="margin-top:14px;" class="hc-subpanel space-y-2.5 bg-[#f0f9ff] p-3.5 rounded-2xl border border-[#bfe3f7] text-xs sm:text-sm">
           <div>
             <span class="font-bold text-[#042f49] block">Cara Peragaan (Gerakan Tangan):</span>
             <p id="modalHandDesc" class="text-slate-700 mt-0.5"></p>
           </div>
-          <div class="pt-2 border-t border-sky-200/70">
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid #bae6fd;" class="pt-2 border-t border-sky-200/70">
             <span class="font-bold text-[#042f49] block">Ekspresi Wajah (Isyarat Non-Manual):</span>
             <p id="modalFaceDesc" class="text-slate-700 mt-0.5"></p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div style="display:flex;align-items:center;gap:10px;margin-top:14px;" class="flex items-center gap-2.5">
           <button id="modalLearnBtn" onclick="toggleLearnedFromModal()"
             class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all">
           </button>
           <button onclick="useWordInCompanionFromModal()"
+            style="padding:10px 16px;border-radius:12px;background:#f46049;color:#ffffff;border:none;font-weight:600;font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;"
             class="py-2.5 px-4 rounded-xl bg-[#f46049] hover:bg-[#d94832] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
             <i data-lucide="send" class="w-3.5 h-3.5"></i>
             <span>Pakai</span>
@@ -815,10 +1114,10 @@
   </div>
 
   <!-- Footer -->
-  <footer class="relative z-10 bg-white/95 border-t border-[#bae6fd] py-4 px-4 sm:px-6 mt-auto">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+  <footer class="app-footer relative z-10 bg-white/95 border-t border-[#bae6fd] py-4 px-4 sm:px-6 mt-auto">
+    <div class="app-container max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
       <p class="flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-[#f46049]"></span>
+        <span style="width:8px;height:8px;border-radius:9999px;background:#f46049;display:inline-block;" class="w-2 h-2 rounded-full bg-[#f46049]"></span>
         <span><strong class="text-[#042f49]">SeeSign</strong> • GIF Companion for Speech-to-Text and BISINDO Sign Language</span>
       </p>
       <p>Dikembangkan oleh <strong class="text-[#006494]">Team CoralX</strong> • Google Developer Group Bandung Institute of Technology</p>
@@ -826,6 +1125,14 @@
   </footer>
 
   <script>
+    function safeRenderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try {
+          window.lucide.createIcons();
+        } catch (e) {}
+      }
+    }
+
     // =========================================================================
     // 1. RELATIONAL DATABASE: 30 BISINDO STUDY-GROUP VOCABULARY ITEMS
     // =========================================================================
@@ -1362,13 +1669,12 @@
         const btn = document.getElementById(`font-btn-${key}`);
         if (!btn) return;
         const isActive = key === scale;
-        if (isActive) {
-          btn.className = 'px-2.5 py-1 rounded-xl font-bold bg-[#006494] text-white shadow-2xs transition-colors ' +
-            (key === 'normal' ? 'text-xs' : key === 'lg' ? 'text-sm' : 'text-base');
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-xl font-bold text-[#042f49] hover:bg-sky-100 transition-colors ' +
-            (key === 'normal' ? 'text-xs' : key === 'lg' ? 'text-sm' : 'text-base');
-        }
+        btn.style.background = isActive ? '#006494' : 'transparent';
+        btn.style.color = isActive ? '#ffffff' : '#042f49';
+        btn.style.border = 'none';
+        btn.style.borderRadius = '10px';
+        btn.style.padding = '4px 10px';
+        btn.style.fontWeight = '700';
       });
     }
 
@@ -1384,13 +1690,20 @@
       if (state.highContrast) {
         document.body.classList.add('high-contrast');
         if (btn) {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#006494] text-white border border-[#38bdf8] shadow-2xs transition-colors';
+          btn.style.background = '#006494';
+          btn.style.color = '#ffffff';
+          btn.style.border = '1px solid #38bdf8';
+          btn.style.borderRadius = '10px';
+          btn.style.padding = '4px 10px';
         }
         if (label) label.textContent = 'Kontras: Aktif';
       } else {
         document.body.classList.remove('high-contrast');
         if (btn) {
-          btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold text-[#042f49] hover:bg-sky-100 transition-colors';
+          btn.style.background = 'transparent';
+          btn.style.color = '#042f49';
+          btn.style.border = 'none';
+          btn.style.padding = '4px 10px';
         }
         if (label) label.textContent = 'Kontras';
       }
@@ -1573,7 +1886,7 @@
     // 6. SVG ANIMATED GIF COMPANION RENDERER
     // =========================================================================
     function buildSignAvatarSVG(sign, uniqueId, isLarge = false) {
-      const sizeClass = isLarge ? 'h-56 sm:h-64' : 'h-44';
+      const sizeClass = isLarge ? 'is-large h-56 sm:h-64' : 'h-44';
       const browLeftPath = sign.brow === 'furrowed'
         ? 'M 86 44 Q 92 48 96 47'
         : sign.brow === 'raised'
@@ -1597,13 +1910,15 @@
       const rightHandMarkup = buildHandMarkup('right', sign.rightShape || 'open', sign.rightDir || 'up');
 
       return `
-        <div class="relative w-full ${sizeClass} flex items-center justify-center select-none overflow-hidden" data-sign-motion="${sign.motion}" data-avatar-id="${uniqueId}">
-          <div class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#022c43]/90 text-[#38bdf8] text-[10px] font-bold tracking-wider">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#ff7b5c] animate-ping"></span>
+        <div class="avatar-stage-box relative w-full ${sizeClass} flex items-center justify-center select-none overflow-hidden" data-sign-motion="${sign.motion}" data-avatar-id="${uniqueId}">
+          <div style="position:absolute;top:10px;left:10px;z-index:10;display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:6px;background:rgba(2,44,67,0.92);color:#38bdf8;font-size:10px;font-weight:700;"
+               class="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#022c43]/90 text-[#38bdf8] text-[10px] font-bold tracking-wider">
+            <span style="width:6px;height:6px;border-radius:9999px;background:#ff7b5c;display:inline-block;" class="w-1.5 h-1.5 rounded-full bg-[#ff7b5c] animate-ping"></span>
             <span>GIF • LOOP</span>
           </div>
 
-          <div class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-white/95 border border-[#fecdd3] !text-[#d94832] text-[10px] font-semibold">
+          <div style="position:absolute;top:10px;right:10px;z-index:10;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,0.95);border:1px solid #fecdd3;color:#d94832;font-size:10px;font-weight:600;"
+               class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-white/95 border border-[#fecdd3] !text-[#d94832] text-[10px] font-semibold">
             ${sign.brow === 'furrowed' ? 'Ekspresi Tanya' : sign.mouth === 'smile' ? 'Ekspresi Ramah' : 'Fokus Visual'}
           </div>
 
@@ -1618,7 +1933,6 @@
               </marker>
             </defs>
 
-            <!-- Hiasan Visual Lingkaran -->
             <circle cx="100" cy="96" r="68" fill="#cdebfb" opacity="0.6" />
             <circle cx="34" cy="54" r="3" fill="#38bdf8" opacity="0.45" />
             <circle cx="28" cy="70" r="2" fill="#f46049" opacity="0.4" />
@@ -1639,7 +1953,6 @@
 
             <ellipse cx="100" cy="167" rx="86" ry="5.5" fill="#7dd3fc" opacity="0.6" />
 
-            <!-- Baju Karakter Polos -->
             <path d="M 56 165 C 56 122, 68 102, 100 102 C 132 102, 144 122, 144 165 Z" fill="url(#shirtGrad-${uniqueId})" />
 
             <rect x="91" y="78" width="18" height="26" rx="8" fill="#FDBA74" />
@@ -1659,12 +1972,10 @@
               ${mouthMarkup}
             </g>
 
-            <!-- Panah Lintasan Gerakan -->
             <g class="anim-arrows" opacity="0.92">
               <path class="motion-arc-1" d="M 65 110 Q 100 95 135 110" fill="none" stroke="#f46049" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrowHead-${uniqueId})" />
             </g>
 
-            <!-- Lengan & Tangan Kiri Karakter -->
             <g class="anim-left-arm">
               <path class="left-forearm" d="M 136 116 Q 152 136 126 138" fill="none" stroke="#005f8d" stroke-width="13" stroke-linecap="round" />
               <g class="left-hand" transform="translate(122, 136)">
@@ -1672,7 +1983,6 @@
               </g>
             </g>
 
-            <!-- Lengan & Tangan Kanan Karakter -->
             <g class="anim-right-arm">
               <path class="right-forearm" d="M 64 116 Q 48 136 78 132" fill="none" stroke="#005f8d" stroke-width="13" stroke-linecap="round" />
               <g class="right-hand" transform="translate(80, 130)">
@@ -1909,8 +2219,9 @@
         if (!sign) return '';
         return `
           <button onclick="triggerQuickKeyword('${sign.word}')"
+            style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:#f0f9ff;color:#042f49;border:1px solid #bfe3f7;font-size:0.75rem;font-weight:600;"
             class="px-3 py-1.5 rounded-xl bg-[#f0f9ff] hover:bg-[#fff1ee] text-[#042f49] hover:text-[#d94832] border border-[#bfe3f7] hover:border-[#f46049] text-xs font-semibold transition-all active:scale-95 flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#f46049]"></span>
+            <span style="width:6px;height:6px;border-radius:9999px;background:#f46049;display:inline-block;" class="w-1.5 h-1.5 rounded-full bg-[#f46049]"></span>
             <span>${sign.word}</span>
           </button>
         `;
@@ -1924,17 +2235,19 @@
         : 'border-[#bfe3f7] hover:border-[#f46049] shadow-2xs';
 
       return `
-        <article id="sign-card-${idx}" class="rounded-2xl bg-white border ${cardBorder} overflow-hidden flex flex-col justify-between transition-all duration-200 ${isSingleFrame ? 'w-full' : ''}">
+        <article id="sign-card-${idx}" style="border-radius:18px;background:#ffffff;border:1.5px solid ${isSingleFrame ? '#f46049' : '#bfe3f7'};overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;"
+                 class="rounded-2xl bg-white border ${cardBorder} overflow-hidden flex flex-col justify-between transition-all duration-200 ${isSingleFrame ? 'w-full' : ''}">
           <div>
-            <div class="hc-subpanel px-4 py-3 bg-[#f0f9ff] border-b border-[#bfe3f7] flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-[#f46049] text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <div style="padding:12px 16px;background:#f0f9ff;border-bottom:1px solid #bfe3f7;display:flex;align-items:center;justify-content:space-between;gap:8px;"
+                 class="hc-subpanel px-4 py-3 bg-[#f0f9ff] border-b border-[#bfe3f7] flex items-center justify-between gap-2">
+              <div style="display:flex;align-items:center;gap:8px;" class="flex items-center gap-2">
+                <span style="width:24px;height:24px;border-radius:8px;background:#f46049;color:#ffffff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;" class="w-6 h-6 rounded-lg bg-[#f46049] text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
                 <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#042f49] leading-tight uppercase">${sign.word}</h3>
-                  <p class="text-xs font-medium text-slate-600">${sign.english}</p>
+                  <h3 style="font-size:0.95rem;font-weight:800;color:#042f49;text-transform:uppercase;" class="text-sm sm:text-base font-extrabold text-[#042f49] leading-tight uppercase">${sign.word}</h3>
+                  <p style="font-size:0.75rem;color:#475569;" class="text-xs font-medium text-slate-600">${sign.english}</p>
                 </div>
               </div>
-              <span class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
+              <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:9999px;background:#ffffff;border:1px solid #bfe3f7;color:#005f8d;" class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
                 ${sign.category}
               </span>
             </div>
@@ -1943,32 +2256,29 @@
               ${buildSignAvatarSVG(sign, `comp-${isSingleFrame ? 'single' : 'grid'}-${idx}-${sign.id}`, isSingleFrame)}
             </div>
 
-            <div class="p-4 space-y-2 text-xs sm:text-sm">
-              <div class="flex items-start gap-2">
-                <i data-lucide="hand" class="w-4 h-4 text-[#f46049] shrink-0 mt-0.5"></i>
-                <p class="text-slate-700 leading-relaxed"><strong class="text-[#042f49]">Gerakan:</strong> ${sign.handDesc}</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="smile" class="w-4 h-4 text-[#0096c7] shrink-0 mt-0.5"></i>
-                <p class="text-slate-600 leading-relaxed"><strong class="text-[#042f49]">Ekspresi:</strong> ${sign.faceDesc}</p>
-              </div>
+            <div style="padding:14px;font-size:0.82rem;line-height:1.5;color:#334155;" class="p-4 space-y-2 text-xs sm:text-sm">
+              <p><strong style="color:#042f49;">Gerakan:</strong> ${sign.handDesc}</p>
+              <p style="margin-top:6px;color:#475569;"><strong style="color:#042f49;">Ekspresi:</strong> ${sign.faceDesc}</p>
             </div>
           </div>
 
-          <div class="hc-subpanel px-4 py-3 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
+          <div style="padding:10px 14px;background:#f8fcff;border-top:1px solid #e0f2fe;display:flex;align-items:center;justify-content:space-between;gap:8px;"
+               class="hc-subpanel px-4 py-3 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
             <button onclick="toggleLearned('${sign.id}')"
+              style="flex:1;padding:8px 12px;border-radius:12px;font-size:0.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;background:${isLearned ? '#fff1ee' : '#ffffff'};color:${isLearned ? '#d94832' : '#042f49'};border:1px solid ${isLearned ? '#f46049' : '#bfe3f7'};"
               class="hc-btn-secondary flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all ${
                 isLearned
                   ? 'bg-[#fff1ee] text-[#d94832] border border-[#f46049]'
                   : 'bg-white hover:bg-[#eefaff] text-[#042f49] hover:text-[#006494] border border-[#bfe3f7]'
               }">
               <i data-lucide="${isLearned ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${isLearned ? 'text-[#f46049]' : 'text-slate-400'}"></i>
-              <span>${isLearned ? 'Sudah Dipelajari' : 'Tandai Sudah Bisa'}</span>
+              <span>${isLearned ? 'Sudah Dipelajari ✓' : 'Tandai Sudah Bisa'}</span>
             </button>
 
             <button onclick="openSignModal('${sign.id}')" title="Perbesar GIF"
+              style="padding:8px 10px;border-radius:12px;background:#ffffff;color:#006494;border:1px solid #bfe3f7;font-size:0.75rem;font-weight:600;"
               class="hc-btn-secondary p-2 rounded-xl bg-white hover:bg-sky-50 text-[#006494] border border-[#bfe3f7] transition-colors">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              Detail
             </button>
           </div>
         </article>
@@ -1987,7 +2297,7 @@
       latencyBadge.textContent = `Database Relasional: ${elapsedSec}s`;
 
       if (!state.transcript) {
-        transcriptBox.innerHTML = `<span class="text-slate-400 text-sm italic">Belum ada teks. Tekan tombol mikrofon, ketik kalimat, atau pilih contoh kalimat di atas...</span>`;
+        transcriptBox.innerHTML = `<span style="color:#94a3b8;font-style:italic;font-size:0.875rem;" class="text-slate-400 text-sm italic">Belum ada teks. Tekan tombol mikrofon, ketik kalimat, atau pilih contoh kalimat di atas...</span>`;
       } else {
         const aliasToSign = new Map();
         state.matchedSigns.forEach(sign => {
@@ -2009,9 +2319,10 @@
               const isActiveInSeq = state.isSequencePlaying && state.matchedSigns[state.sequenceIndex]?.id === matchedSign.id;
               return `
                 <button onclick="openSignModal('${matchedSign.id}')" title="Klik untuk detail isyarat ${matchedSign.word}"
+                  style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:#ccf2ff;color:#004b70;border:none;border-bottom:2.5px solid #f46049;font-weight:700;font-size:0.95rem;"
                   class="kw-highlight-btn inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#ccf2ff] hover:bg-sky-200 text-[#004b70] border-b-2 border-[#f46049] font-bold transition-all ${isActiveInSeq ? 'ring-2 ring-[#f46049] scale-105' : ''}">
                   <span>${part}</span>
-                  <span class="kw-tag text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#006494] text-white font-bold">${matchedSign.word}</span>
+                  <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#006494;color:#ffffff;font-weight:700;text-transform:uppercase;" class="kw-tag text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#006494] text-white font-bold">${matchedSign.word}</span>
                 </button>
               `;
             }
@@ -2035,15 +2346,21 @@
         const activeIdx = Math.min(state.sequenceIndex, state.matchedSigns.length - 1);
         const activeSign = state.matchedSigns[activeIdx];
         grid.className = 'max-w-lg mx-auto mt-5';
+        grid.style.display = 'block';
+        grid.style.maxWidth = '512px';
+        grid.style.margin = '18px auto 0';
         grid.innerHTML = renderSignCardHTML(activeSign, activeIdx, true);
       } else {
-        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5';
+        grid.className = 'cards-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5';
+        grid.style.display = '';
+        grid.style.maxWidth = '';
+        grid.style.margin = '';
         grid.innerHTML = state.matchedSigns
           .map((sign, idx) => renderSignCardHTML(sign, idx, false))
           .join('');
       }
 
-      lucide.createIcons();
+      safeRenderIcons();
     }
 
     // =========================================================================
@@ -2067,11 +2384,18 @@
       const label = document.getElementById('seqPlayLabel');
       const banner = document.getElementById('sequenceBanner');
 
-      btn.classList.remove('bg-[#006494]', 'hover:bg-[#004b70]');
-      btn.classList.add('bg-[#f46049]', 'hover:bg-[#d94832]');
-      icon.setAttribute('data-lucide', 'pause');
-      label.textContent = 'Hentikan Urutan';
-      banner.classList.remove('hidden');
+      if (btn) btn.style.background = '#f46049';
+      if (icon) icon.setAttribute('data-lucide', 'pause');
+      if (label) label.textContent = 'Hentikan Urutan';
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.style.display = 'flex';
+        banner.style.alignItems = 'center';
+        banner.style.justifyContent = 'space-between';
+        banner.style.padding = '14px';
+        banner.style.borderRadius = '16px';
+        banner.style.marginTop = '16px';
+      }
 
       updateSequenceBanner();
       renderTranscriptAndSigns();
@@ -2097,13 +2421,18 @@
       const icon = document.getElementById('seqPlayIcon');
       const label = document.getElementById('seqPlayLabel');
       const banner = document.getElementById('sequenceBanner');
-      if (btn) {
-        btn.classList.remove('bg-[#006494]', 'hover:bg-[#004b70]');
-        btn.classList.add('bg-[#f46049]', 'hover:bg-[#d94832]');
-      }
+      if (btn) btn.style.background = '#f46049';
       if (icon) icon.setAttribute('data-lucide', 'x-circle');
       if (label) label.textContent = 'Tutup Mode 1 Frame';
-      if (banner) banner.classList.remove('hidden');
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.style.display = 'flex';
+        banner.style.alignItems = 'center';
+        banner.style.justifyContent = 'space-between';
+        banner.style.padding = '14px';
+        banner.style.borderRadius = '16px';
+        banner.style.marginTop = '16px';
+      }
 
       updateSequenceBanner();
       renderTranscriptAndSigns();
@@ -2120,17 +2449,17 @@
       const label = document.getElementById('seqPlayLabel');
       const banner = document.getElementById('sequenceBanner');
 
-      if (btn) {
-        btn.classList.add('bg-[#006494]', 'hover:bg-[#004b70]');
-        btn.classList.remove('bg-[#f46049]', 'hover:bg-[#d94832]');
-      }
+      if (btn) btn.style.background = '#006494';
       if (icon) icon.setAttribute('data-lucide', 'play');
       if (label) label.textContent = 'Putar Berurutan';
-      if (banner) banner.classList.add('hidden');
+      if (banner) {
+        banner.classList.add('hidden');
+        banner.style.display = '';
+      }
       if (shouldRender) {
         renderTranscriptAndSigns();
       } else {
-        lucide.createIcons();
+        safeRenderIcons();
       }
     }
 
@@ -2142,7 +2471,7 @@
 
       const dotsContainer = document.getElementById('seqDotsContainer');
       dotsContainer.innerHTML = state.matchedSigns.map((s, idx) => `
-        <span class="h-2 rounded-full transition-all ${idx === state.sequenceIndex ? 'w-6 bg-white' : 'w-2 bg-white/40'}"></span>
+        <span style="height:8px;width:${idx === state.sequenceIndex ? '24px' : '8px'};border-radius:9999px;background:${idx === state.sequenceIndex ? '#ffffff' : 'rgba(255,255,255,0.4)'};display:inline-block;"></span>
       `).join('');
     }
 
@@ -2258,23 +2587,21 @@
       const sub = document.getElementById('micStatusSub');
 
       if (isListening) {
-        btn.classList.remove('bg-[#006494]', 'hover:bg-[#004b70]');
-        btn.classList.add('bg-[#f46049]', 'hover:bg-[#d94832]');
+        btn.style.background = '#f46049';
         pulse.classList.remove('hidden');
         wave.classList.remove('hidden');
-        wave.classList.add('flex');
+        wave.style.display = 'flex';
         title.textContent = 'Mendengarkan... Silakan Bicara';
-        title.classList.add('text-[#d94832]');
+        title.style.color = '#d94832';
         sub.textContent = 'Ucapkan pertanyaan kerja kelompok dalam Bahasa Indonesia';
       } else {
-        btn.classList.add('bg-[#006494]', 'hover:bg-[#004b70]');
-        btn.classList.remove('bg-[#f46049]', 'hover:bg-[#d94832]');
+        btn.style.background = '#006494';
         pulse.classList.add('hidden');
         wave.classList.add('hidden');
-        wave.classList.remove('flex');
+        wave.style.display = '';
         title.textContent = 'Ketuk untuk Bicara (Bahasa Indonesia)';
-        title.classList.remove('text-[#d94832]');
-        sub.innerHTML = 'Google Chrome Web Speech API (<code class="text-[#006494] font-semibold">id-ID</code>)';
+        title.style.color = '#042f49';
+        sub.innerHTML = 'Google Chrome Web Speech API (<code style="color:#006494;font-weight:600;">id-ID</code>)';
       }
     }
 
@@ -2315,6 +2642,7 @@
         const active = state.selectedCategory === cat;
         return `
           <button onclick="selectCategory('${cat}')"
+            style="padding:6px 14px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap;background:${active ? '#006494' : '#f0f9ff'};color:${active ? '#ffffff' : '#042f49'};border:1px solid ${active ? '#006494' : '#bfe3f7'};"
             class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
               active
                 ? 'bg-[#006494] text-white shadow-2xs'
@@ -2347,7 +2675,7 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="ocean-card col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center">
+          <div style="grid-column:1/-1;text-align:center;padding:36px;" class="ocean-card col-span-full bg-white rounded-3xl border border-slate-200 p-10 text-center">
             <p class="text-sm font-bold text-[#042f49]">Kosakata tidak ditemukan</p>
             <p class="text-xs text-slate-600 mt-1">Coba kata kunci pencarian lain atau pilih kategori "Semua (30)".</p>
           </div>
@@ -2358,14 +2686,16 @@
       grid.innerHTML = filtered.map((sign, index) => {
         const isLearned = state.learnedIds.has(sign.id);
         return `
-          <article class="rounded-2xl border ${isLearned ? 'bg-[#fff1ee]/40 border-[#f46049]' : 'bg-white border-[#bfe3f7]'} hover:border-[#f46049] shadow-2xs overflow-hidden flex flex-col justify-between transition-all">
+          <article style="border-radius:18px;background:#ffffff;border:1.5px solid ${isLearned ? '#f46049' : '#bfe3f7'};overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;"
+                   class="rounded-2xl border ${isLearned ? 'bg-[#fff1ee]/40 border-[#f46049]' : 'bg-white border-[#bfe3f7]'} hover:border-[#f46049] shadow-2xs overflow-hidden flex flex-col justify-between transition-all">
             <div>
-              <div class="hc-subpanel px-4 py-3 ${isLearned ? 'bg-[#fff1ee]' : 'bg-[#f0f9ff]'} border-b border-[#bfe3f7] flex items-center justify-between gap-2">
+              <div style="padding:12px 16px;background:${isLearned ? '#fff1ee' : '#f0f9ff'};border-bottom:1px solid #bfe3f7;display:flex;align-items:center;justify-content:space-between;gap:8px;"
+                   class="hc-subpanel px-4 py-3 ${isLearned ? 'bg-[#fff1ee]' : 'bg-[#f0f9ff]'} border-b border-[#bfe3f7] flex items-center justify-between gap-2">
                 <div>
-                  <h3 class="text-sm font-extrabold text-[#042f49] uppercase">${sign.word}</h3>
-                  <p class="text-xs text-slate-600">${sign.english}</p>
+                  <h3 style="font-size:0.9rem;font-weight:800;color:#042f49;text-transform:uppercase;" class="text-sm font-extrabold text-[#042f49] uppercase">${sign.word}</h3>
+                  <p style="font-size:0.75rem;color:#475569;" class="text-xs text-slate-600">${sign.english}</p>
                 </div>
-                <span class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
+                <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:9999px;background:#ffffff;border:1px solid #bfe3f7;color:#005f8d;" class="hc-subpanel text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-[#bfe3f7] text-[#005f8d]">
                   ${sign.category}
                 </span>
               </div>
@@ -2374,22 +2704,25 @@
                 ${buildSignAvatarSVG(sign, `dict-${index}-${sign.id}`, false)}
               </div>
 
-              <div class="p-3.5 text-xs text-slate-700 leading-relaxed">
-                <strong class="text-[#042f49]">Gerakan:</strong> ${sign.handDesc}
+              <div style="padding:14px;font-size:0.8rem;color:#334155;line-height:1.5;" class="p-3.5 text-xs text-slate-700 leading-relaxed">
+                <strong style="color:#042f49;">Gerakan:</strong> ${sign.handDesc}
               </div>
             </div>
 
-            <div class="hc-subpanel px-3.5 py-2.5 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
+            <div style="padding:10px 14px;background:#f8fcff;border-top:1px solid #e0f2fe;display:flex;align-items:center;justify-content:space-between;gap:8px;"
+                 class="hc-subpanel px-3.5 py-2.5 bg-[#f0f9ff]/70 border-t border-sky-100 flex items-center justify-between gap-2">
               <button onclick="toggleLearned('${sign.id}')"
+                style="flex:1;padding:6px 10px;border-radius:12px;font-size:0.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;background:${isLearned ? '#fff1ee' : '#ffffff'};color:${isLearned ? '#d94832' : '#042f49'};border:1px solid ${isLearned ? '#f46049' : '#bfe3f7'};"
                 class="hc-btn-secondary flex-1 py-1.5 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                   isLearned
                     ? 'bg-[#fff1ee] text-[#d94832] border border-[#f46049]'
                     : 'bg-white hover:bg-[#eefaff] text-[#042f49] border border-[#bfe3f7]'
                 }">
                 <i data-lucide="${isLearned ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5 ${isLearned ? 'text-[#f46049]' : 'text-slate-400'}"></i>
-                <span>${isLearned ? 'Dikuasai' : 'Tandai Bisa'}</span>
+                <span>${isLearned ? 'Dikuasai ✓' : 'Tandai Bisa'}</span>
               </button>
               <button onclick="openSignModal('${sign.id}')"
+                style="padding:6px 12px;border-radius:12px;background:#006494;color:#ffffff;border:none;font-size:0.75rem;font-weight:600;"
                 class="py-1.5 px-3 rounded-xl bg-[#006494] hover:bg-[#004b70] text-white text-xs font-semibold">
                 Detail
               </button>
@@ -2398,7 +2731,7 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      safeRenderIcons();
     }
 
     // =========================================================================
@@ -2434,10 +2767,12 @@
       const targetBadge = document.getElementById('targetBadge');
       if (count >= 5) {
         targetBadge.textContent = 'Target 5 ✓';
-        targetBadge.className = 'text-[11px] font-bold text-[#d94832]';
+        targetBadge.style.color = '#d94832';
+        targetBadge.style.fontWeight = '700';
       } else {
         targetBadge.textContent = 'Target: 5';
-        targetBadge.className = 'text-[11px] font-medium text-slate-600';
+        targetBadge.style.color = '#475569';
+        targetBadge.style.fontWeight = '500';
       }
     }
 
@@ -2454,22 +2789,29 @@
 
       updateModalLearnButton(signId);
       document.getElementById('signModal').classList.remove('hidden');
-      lucide.createIcons();
+      safeRenderIcons();
     }
 
     function updateModalLearnButton(signId) {
       const isLearned = state.learnedIds.has(signId);
       const btn = document.getElementById('modalLearnBtn');
-      btn.className = `flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
-        isLearned
-          ? 'bg-[#0096c7] text-white'
-          : 'bg-[#006494] hover:bg-[#004b70] text-white'
-      }`;
+      btn.style.flex = '1';
+      btn.style.padding = '10px 16px';
+      btn.style.borderRadius = '12px';
+      btn.style.border = 'none';
+      btn.style.background = isLearned ? '#0096c7' : '#006494';
+      btn.style.color = '#ffffff';
+      btn.style.fontWeight = '600';
+      btn.style.fontSize = '0.85rem';
+      btn.style.display = 'flex';
+      btn.style.alignItems = 'center';
+      btn.style.justifyContent = 'center';
+      btn.style.gap = '8px';
       btn.innerHTML = `
         <i data-lucide="${isLearned ? 'check-circle-2' : 'award'}" class="w-4 h-4"></i>
         <span>${isLearned ? 'Sudah Dipelajari ✓' : 'Tandai Sudah Bisa'}</span>
       `;
-      lucide.createIcons();
+      safeRenderIcons();
     }
 
     function toggleLearnedFromModal() {
@@ -2503,17 +2845,17 @@
         const btn = document.getElementById(`tab-btn-${name}`);
         if (name === tabName) {
           view.classList.remove('hidden');
-          btn.classList.add('bg-[#006494]', 'text-white', 'shadow-xs');
-          btn.classList.remove('text-slate-600', 'hover:bg-sky-50', 'hover:text-[#006494]');
+          btn.style.background = '#006494';
+          btn.style.color = '#ffffff';
           btn.setAttribute('aria-selected', 'true');
         } else {
           view.classList.add('hidden');
-          btn.classList.remove('bg-[#006494]', 'text-white', 'shadow-xs');
-          btn.classList.add('text-slate-600', 'hover:bg-sky-50', 'hover:text-[#006494]');
+          btn.style.background = 'transparent';
+          btn.style.color = '#475569';
           btn.setAttribute('aria-selected', 'false');
         }
       });
-      lucide.createIcons();
+      safeRenderIcons();
     }
 
     let toastTimeout = null;
@@ -2524,6 +2866,9 @@
 
       banner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
       banner.classList.add('translate-y-0', 'opacity-100');
+      banner.style.opacity = '1';
+      banner.style.pointerEvents = 'auto';
+      banner.style.transform = 'translateY(0)';
 
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(hideToast, 4500);
@@ -2533,6 +2878,9 @@
       const banner = document.getElementById('toastBanner');
       banner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
       banner.classList.remove('translate-y-0', 'opacity-100');
+      banner.style.opacity = '0';
+      banner.style.pointerEvents = 'none';
+      banner.style.transform = 'translateY(96px)';
     }
 
     function escapeHtml(str) {
@@ -2560,7 +2908,7 @@
       document.getElementById('manualInput').value = initialAbstractExample;
       analyzeText(initialAbstractExample);
 
-      lucide.createIcons();
+      safeRenderIcons();
       requestAnimationFrame(animateAllSignAvatars);
     });
   </script>
